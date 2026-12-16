@@ -24,19 +24,19 @@ const config: Config = {
         foreground: "var(--foreground)",
         // NYX design tokens: black and white. Red is only for errors and overdue dates.
         nyx: {
-          bg: "#F8F6F1", // paper; the grain lives on <body> in globals.css
-          card: "#EEEBE3",
-          "card-alt": "#F2F0EA",
-          menu: "#FBFAF7",
-          border: "#DBD7CC",
+          bg: "#F4F3F2", // paper; the grain lives on <body> in globals.css
+          card: "#ECEAE6",
+          "card-alt": "#F0EEEB",
+          menu: "#FAFAF9",
+          border: "#DAD7D1",
           ink: "#0A0A0A", // primary actions, focus rings, links
           text: "#0A0A0A",
           muted: "#5E5E59",
           danger: "#C42B1C",
           // Grey ramp for user-picked tints (note colours, avatars).
-          "tone-1": "#E5E1D7",
-          "tone-2": "#D6D2C6",
-          "tone-3": "#B9B4A7",
+          "tone-1": "#E4E1DC",
+          "tone-2": "#D5D2CC",
+          "tone-3": "#B8B5AE",
         },
       },
     },
