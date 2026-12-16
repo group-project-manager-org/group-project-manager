@@ -1,6 +1,6 @@
 -- verify.sql: run in the Supabase SQL editor after each migration. Returns one table; every row should be PASS.
 -- Changes nothing: the behaviour tests run inside a block that rolls itself back.
--- Covers migrations up to 0009 (invite responses). Later migrations add their own checks here.
+-- Covers migrations up to 0010 (folders). Later migrations add their own checks here.
 
 create temp table if not exists _verify (n serial, check_name text, ok boolean, detail text);
 truncate _verify;
@@ -8,7 +8,7 @@ truncate _verify;
 -- Tables exist and have RLS on
 insert into _verify (check_name, ok)
 select 'rls on: ' || t, coalesce((select c.relrowsecurity from pg_class c where c.oid = to_regclass('public.' || t)), false)
-from unnest(array['projects', 'project_members', 'polls', 'poll_options', 'votes', 'comments', 'tasks', 'subtasks', 'notes', 'files', 'notifications', 'member_summaries', 'project_invitations']) t;
+from unnest(array['projects', 'project_members', 'polls', 'poll_options', 'votes', 'comments', 'tasks', 'subtasks', 'notes', 'files', 'notifications', 'member_summaries', 'project_invitations', 'folders']) t;
 
 -- Functions exist
 insert into _verify (check_name, ok)
@@ -36,7 +36,8 @@ from (values
   ('subtasks', 'subtasks_all'),
   ('comments', 'comments_select'), ('comments', 'comments_insert'), ('comments', 'comments_delete'),
   ('notes', 'notes_select'), ('notes', 'notes_insert'), ('notes', 'notes_update'), ('notes', 'notes_delete'),
-  ('files', 'files_select'), ('files', 'files_insert'), ('files', 'files_delete'),
+  ('files', 'files_select'), ('files', 'files_insert'), ('files', 'files_delete'), ('files', 'files_update'),
+  ('folders', 'folders_select'), ('folders', 'folders_insert'), ('folders', 'folders_delete'),
   ('notifications', 'notifications_select'), ('notifications', 'notifications_update'),
   ('member_summaries', 'member_summaries_select'),
   ('project_invitations', 'project_invitations_select'), ('project_invitations', 'project_invitations_insert'),
@@ -69,8 +70,13 @@ values
      not has_function_privilege('authenticated', 'public.create_due_reminders(date)', 'execute')
      and not has_function_privilege('anon', 'public.create_due_reminders(date)', 'execute')),
   ('realtime publication has project tables',
-     (select count(*) = 7 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public'
-        and tablename in ('tasks', 'subtasks', 'comments', 'notes', 'polls', 'votes', 'files'))),
+     (select count(*) = 8 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public'
+        and tablename in ('tasks', 'subtasks', 'comments', 'notes', 'polls', 'votes', 'files', 'folders'))),
+  ('constraint: files_folder_fk',       exists (select 1 from pg_constraint where conname = 'files_folder_fk')),
+  ('constraint: folders_parent_fk',     exists (select 1 from pg_constraint where conname = 'folders_parent_fk')),
+  ('files: only folder_id is updatable',
+     has_column_privilege('authenticated', 'public.files', 'folder_id', 'UPDATE')
+     and not has_column_privilege('authenticated', 'public.files', 'file_name', 'UPDATE')),
   ('members join only via invitations',
      not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'project_members' and cmd = 'INSERT')),
   ('trigger: project_invitations_notify', exists (select 1 from pg_trigger where tgname = 'project_invitations_notify')),
@@ -136,6 +142,7 @@ begin
          + (select count(*) from public.votes) + (select count(*) from public.tasks)
          + (select count(*) from public.comments) + (select count(*) from public.notes)
          + (select count(*) from public.files) + (select count(*) from public.notifications)
+         + (select count(*) from public.folders)
       into stranger_rows;
     begin
       insert into public.polls (project_id, question) values (v_pid, 'hijack');

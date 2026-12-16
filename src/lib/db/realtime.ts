@@ -17,7 +17,7 @@ export function subscribeToProject(
   const byProject = `project_id=eq.${projectId}`;
 
   // Tables with project_id: filter inserts/updates to this project; deletes can't be filtered.
-  const scoped: [string, RealtimeTable][] = [['tasks', 'tasks'], ['notes', 'notes'], ['files', 'files'], ['polls', 'votes']];
+  const scoped: [string, RealtimeTable][] = [['tasks', 'tasks'], ['notes', 'notes'], ['files', 'files'], ['folders', 'files'], ['polls', 'votes']];
   for (const [table, tab] of scoped) {
     channel
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table, filter: byProject }, () => onChange(tab))

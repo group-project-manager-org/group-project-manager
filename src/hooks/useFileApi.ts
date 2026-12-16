@@ -2,9 +2,18 @@
 
 import { useMemo } from 'react';
 import { useProjectContext } from '@/components/project/ProjectContext';
-import { deleteFile, getDownloadUrl, listFiles, uploadFile } from '@/lib/db/files';
+import {
+  createFolder,
+  deleteFile,
+  deleteFolder,
+  getDownloadUrl,
+  listFiles,
+  listFolders,
+  moveFile,
+  uploadFile,
+} from '@/lib/db/files';
 import { useSupabase } from '@/lib/supabaseClient';
-import type { Actor, ProjectFile } from '@/lib/types';
+import type { Actor, Folder, ID, ProjectFile } from '@/lib/types';
 import { USE_MOCKS } from './mocks';
 import * as m from './mockFiles';
 
@@ -16,10 +25,15 @@ export function useFileApi() {
   return useMemo(
     () => ({
       listFiles: () => (USE_MOCKS ? m.mockListFiles(project.id, members) : listFiles(sb, project.id)),
-      uploadFile: (file: File, a: Actor) =>
-        USE_MOCKS ? m.mockUploadFile(project.id, file, a, members) : uploadFile(sb, project.id, file, a),
+      uploadFile: (file: File, a: Actor, folderId: ID | null) =>
+        USE_MOCKS ? m.mockUploadFile(project.id, file, a, members, folderId) : uploadFile(sb, project.id, file, a, folderId),
       getDownloadUrl: (file: ProjectFile) => (USE_MOCKS ? m.mockGetDownloadUrl(file) : getDownloadUrl(sb, file)),
       deleteFile: (file: ProjectFile) => (USE_MOCKS ? m.mockDeleteFile(file) : deleteFile(sb, file)),
+      moveFile: (file: ProjectFile, folderId: ID | null) => (USE_MOCKS ? m.mockMoveFile(file, folderId) : moveFile(sb, file, folderId)),
+      listFolders: () => (USE_MOCKS ? m.mockListFolders(project.id) : listFolders(sb, project.id)),
+      createFolder: (name: string, parentId: ID | null, a: Actor) =>
+        USE_MOCKS ? m.mockCreateFolder(project.id, name, parentId, a) : createFolder(sb, project.id, name, parentId),
+      deleteFolder: (folder: Folder) => (USE_MOCKS ? m.mockDeleteFolder(folder) : deleteFolder(sb, folder)),
     }),
     [sb, project.id, members],
   );

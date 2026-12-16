@@ -155,12 +155,12 @@ export default function NoteCard({ note, isMine, canDelete, onTogglePin, onSave,
             type="button"
             onClick={() => setEditing(true)}
             aria-label="Edit note"
-            className="flex-1 whitespace-pre-wrap break-words rounded text-left text-[15px] leading-relaxed text-nyx-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
+            className="min-w-0 flex-1 whitespace-pre-wrap [overflow-wrap:anywhere] rounded text-left text-[15px] leading-relaxed text-nyx-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
           >
             {note.content}
           </button>
         ) : (
-          <p className="flex-1 whitespace-pre-wrap break-words text-[15px] leading-relaxed text-nyx-text">{note.content}</p>
+          <p className="min-w-0 flex-1 whitespace-pre-wrap [overflow-wrap:anywhere] text-[15px] leading-relaxed text-nyx-text">{note.content}</p>
         )}
         <button
           type="button"

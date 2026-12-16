@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { Actor, ID, ProjectFile } from '../types';
+import type { Actor, Folder, ID, ProjectFile } from '../types';
 import { DbError, toDbError } from './errors';
 
 export const MAX_FILE_BYTES = 25 * 1024 * 1024;
@@ -21,8 +21,14 @@ export async function listFiles(sb: SupabaseClient, projectId: ID): Promise<Proj
   return data as ProjectFile[];
 }
 
-/** Max 25 MB; throws DbError code 'FILE_TOO_LARGE'. */
-export async function uploadFile(sb: SupabaseClient, projectId: ID, file: File, actor: Actor): Promise<ProjectFile> {
+/** Max 25 MB; throws DbError code 'FILE_TOO_LARGE'. `folderId` null = top level. */
+export async function uploadFile(
+  sb: SupabaseClient,
+  projectId: ID,
+  file: File,
+  actor: Actor,
+  folderId: ID | null = null,
+): Promise<ProjectFile> {
   if (file.size > MAX_FILE_BYTES) throw new DbError('Files must be 25 MB or smaller', 'FILE_TOO_LARGE');
 
   const path = `${projectId}/${crypto.randomUUID()}-${safeName(file.name)}`;
@@ -40,6 +46,7 @@ export async function uploadFile(sb: SupabaseClient, projectId: ID, file: File, 
       storage_path: path,
       size_bytes: file.size,
       mime_type: file.type || null,
+      folder_id: folderId,
     })
     .select()
     .single();
@@ -66,4 +73,45 @@ export async function deleteFile(sb: SupabaseClient, file: ProjectFile): Promise
   const { data, error } = await sb.from('files').delete().eq('id', file.id).select('id');
   if (error) throw toDbError(error);
   if (!data || data.length === 0) throw new DbError('File not found, or only its uploader or the owner can delete it', 'NOT_FOUND');
+}
+
+/** Any member. `folderId` null = top level. */
+export async function moveFile(sb: SupabaseClient, file: ProjectFile, folderId: ID | null): Promise<ProjectFile> {
+  const { data, error } = await sb.from('files').update({ folder_id: folderId }).eq('id', file.id).select().maybeSingle();
+  if (error) throw toDbError(error);
+  if (!data) throw new DbError('File not found', 'NOT_FOUND');
+  return data as ProjectFile;
+}
+
+/** Every folder in the project, by name. Build the tree client-side from parent_id. */
+export async function listFolders(sb: SupabaseClient, projectId: ID): Promise<Folder[]> {
+  const { data, error } = await sb.from('folders').select('*').eq('project_id', projectId).order('name');
+  if (error) throw toDbError(error);
+  return data as Folder[];
+}
+
+/** Throws DbError code 'FOLDER_EXISTS' when the name is taken in that place (any case). */
+export async function createFolder(sb: SupabaseClient, projectId: ID, name: string, parentId: ID | null): Promise<Folder> {
+  const clean = name.trim();
+  if (!clean || clean.length > 100) throw new DbError('Folder names must be 1-100 characters', 'INVALID');
+  const { data, error } = await sb
+    .from('folders')
+    .insert({ project_id: projectId, parent_id: parentId, name: clean })
+    .select()
+    .single();
+  if (error) {
+    if (error.code === '23505') throw new DbError(`There's already a folder called "${clean}" here`, 'FOLDER_EXISTS');
+    throw toDbError(error);
+  }
+  return data as Folder;
+}
+
+/** Creator or owner, and only when empty; throws DbError code 'FOLDER_NOT_EMPTY' otherwise. */
+export async function deleteFolder(sb: SupabaseClient, folder: Folder): Promise<void> {
+  const { data, error } = await sb.from('folders').delete().eq('id', folder.id).select('id');
+  if (error) {
+    if (error.code === '23503') throw new DbError('Move or delete everything inside the folder first', 'FOLDER_NOT_EMPTY');
+    throw toDbError(error);
+  }
+  if (!data || data.length === 0) throw new DbError('Folder not found, or only its creator or the owner can delete it', 'NOT_FOUND');
 }

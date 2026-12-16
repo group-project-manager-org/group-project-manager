@@ -88,6 +88,18 @@ export interface ProjectFile {
   storage_path: string;
   size_bytes: number;
   mime_type: string | null;
+  /** null = top level of the Files tab. */
+  folder_id: ID | null;
+  created_at: string;
+}
+
+/** A folder in the Files tab. Folders nest via parent_id (null = top level). */
+export interface Folder {
+  id: ID;
+  project_id: ID;
+  parent_id: ID | null;
+  name: string;
+  user_id: string;
   created_at: string;
 }
 

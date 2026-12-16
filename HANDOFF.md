@@ -195,6 +195,13 @@
   - A delete trigger on `project_invitations` sends them, and only when the invitee deleted the row. Being a member afterwards means it was an accept; otherwise it was a decline. An owner cancel or a project delete sends nothing.
   - The bell shows a mint icon for accepted and a coral icon for declined.
   - Tested on local PostgREST: accept, decline, owner cancel and project delete.
+- [2026-12-16] **Folders in the Files tab.** The user must run `supabase/migrations/0010_folders.sql`, then `supabase/verify.sql`.
+  - New `folders` table (`id, project_id, parent_id, name, user_id, created_at`) with membership RLS. Any member can create a folder. Its creator or the owner can delete it, but only while it is empty (FK error 23503 → `DbError` code `FOLDER_NOT_EMPTY`).
+  - `files.folder_id` (null = top level). Composite FKs `(folder_id, project_id)` and `(parent_id, project_id)` keep files and subfolders in the same project. Both are NO ACTION, not RESTRICT, so deleting a project still cascades.
+  - Any member can move a file: `update` is granted on `files.folder_id` only, through the new `files_update` policy.
+  - Folder names are unique per parent, ignoring case (`DbError` code `FOLDER_EXISTS`). Folders can't be renamed yet.
+  - `src/lib/db/files.ts`: `uploadFile(..., folderId)`, `moveFile`, `listFolders`, `createFolder`, `deleteFolder`. `types.ts`: `Folder`, and `ProjectFile.folder_id`.
+  - Realtime: `folders` is published, and its changes reload the Files tab.
 
 ## Frontend
 - [2026-11-14] **F0 done.**
@@ -264,5 +271,6 @@ Both fixed in F0; `npm run build` passes.
 - Fix owners shown as "Owner": add `SUPABASE_SECRET_KEY` to `.env.local`, then run `node --env-file=.env.local scripts/backfill-member-names.mjs`. It copies real names and avatars from Clerk into the `project_members` rows that 0001 backfilled as 'Owner'. Projects created through the current form already store the real name.
 - For reminders: set `CRON_SECRET` and `SUPABASE_SECRET_KEY` (Supabase Dashboard → Project Settings → API keys → Secret key) in `.env.local` and in the Vercel project env. Never expose the secret key to the browser.
 - Run `supabase/migrations/0004_files.sql`, then `supabase/verify.sql` again. It creates the `project-files` storage bucket, so you don't need to create it in the dashboard.
+- Run `supabase/migrations/0010_folders.sql`, then `supabase/verify.sql`. The Files tab's folders need it: until then, loading files shows an error.
 - After 0001: check that Supabase sees your Clerk id (`supabase/README.md` step 4).
 - `npm run lint` does not work: Next 16 removed `next lint`, and ESLint is not installed. Until that is fixed, `npm run build` is the only check. Proposed fix (needs agreement since `package.json` is shared): add `eslint` + `eslint-config-next` dev deps, an `eslint.config.mjs`, and change the script to `"lint": "eslint ."`.
