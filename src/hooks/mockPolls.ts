@@ -127,3 +127,12 @@ export async function mockDeletePoll(pollId: ID): Promise<void> {
   await delay();
   for (const [pid, list] of pollsByProject) pollsByProject.set(pid, list.filter((p) => p.id !== pollId));
 }
+
+export async function mockUpdatePoll(pollId: ID, question: string, options: { id: ID | null; name: string }[]): Promise<void> {
+  await delay();
+  const p = findPoll(pollId);
+  const kept = new Set(options.map((o) => o.id).filter((id): id is ID => id !== null));
+  for (const [user, opt] of p.votes) if (!kept.has(opt)) p.votes.delete(user); // votes on removed options go too
+  p.question = question.trim();
+  p.options = options.map((o) => ({ id: o.id ?? newId(), option_name: o.name.trim() }));
+}

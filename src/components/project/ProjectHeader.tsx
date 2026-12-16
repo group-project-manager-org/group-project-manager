@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { RiArrowLeftLine, RiTeamLine } from 'react-icons/ri';
+import { RiArrowLeftLine, RiPencilLine, RiTeamLine } from 'react-icons/ri';
 import { AvatarStack, Button, DueBadge } from '@/components/ui';
 import UserNav from '@/components/UseNav';
 import MembersModal from './MembersModal';
@@ -36,6 +36,16 @@ export default function ProjectHeader() {
 
         <div className="flex items-center gap-3">
           <AvatarStack people={project.members} max={4} />
+          {/* Owner and admins can edit the details; the edit page enforces the same rule. */}
+          {project.my_role !== 'member' && (
+            <Link
+              href={`/edit-group-assignment/${project.id}`}
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-nyx-border px-3.5 font-geist-mono text-xs font-semibold text-nyx-text transition-colors hover:border-nyx-ink hover:text-nyx-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
+            >
+              <RiPencilLine aria-hidden />
+              Edit
+            </Link>
+          )}
           <Button variant="ghost" size="sm" onClick={() => setMembersOpen(true)} aria-label="Manage members">
             <RiTeamLine aria-hidden />
             Members

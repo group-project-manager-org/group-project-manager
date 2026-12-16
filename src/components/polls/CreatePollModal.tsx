@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { RiCloseLine } from 'react-icons/ri';
 import { Button, ErrorBanner, FIELD_CLASS, Modal } from '@/components/ui';
-import type { Poll } from '@/lib/types';
+import type { ID, Poll } from '@/lib/types';
 
 const MIN_OPTIONS = 2;
 const MAX_OPTIONS = 6;
@@ -13,37 +13,44 @@ export interface CreatePollModalProps {
   onClose: () => void;
   onCreate: (question: string, options: string[], anonymous: boolean) => Promise<Poll>;
   onCreated: (poll: Poll) => void;
+  /** When set, the modal edits this poll instead of creating one. */
+  editing?: Poll | null;
+  onUpdate?: (pollId: ID, question: string, options: { id: ID | null; name: string }[]) => Promise<void>;
 }
 
-export default function CreatePollModal({ open, onClose, onCreate, onCreated }: CreatePollModalProps) {
+/** id: an existing option (kept and maybe renamed); null: a new one. */
+type Opt = { id: ID | null; name: string };
+
+export default function CreatePollModal({ open, onClose, onCreate, onCreated, editing, onUpdate }: CreatePollModalProps) {
   const [question, setQuestion] = useState('');
-  const [options, setOptions] = useState<string[]>(['', '']);
+  const [options, setOptions] = useState<Opt[]>([]);
   const [anonymous, setAnonymous] = useState(true);
   const [error, setError] = useState<unknown>(null);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (open) {
-      setQuestion('');
-      setOptions(['', '']);
-      setAnonymous(true);
+      setQuestion(editing?.question ?? '');
+      setOptions(editing ? editing.options.map((o) => ({ id: o.id, name: o.option_name })) : [{ id: null, name: '' }, { id: null, name: '' }]);
+      setAnonymous(editing?.anonymous ?? true);
       setError(null);
       setSaving(false);
     }
-  }, [open]);
+  }, [open, editing]);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     const q = question.trim();
-    const opts = options.map((o) => o.trim()).filter(Boolean);
+    const opts = options.map((o) => ({ ...o, name: o.name.trim() })).filter((o) => o.name);
     if (!q) return setError('Write a question.');
     if (opts.length < MIN_OPTIONS) return setError(`Add at least ${MIN_OPTIONS} options.`);
-    if (new Set(opts.map((o) => o.toLowerCase())).size !== opts.length) return setError('Each option must be different.');
+    if (new Set(opts.map((o) => o.name.toLowerCase())).size !== opts.length) return setError('Each option must be different.');
 
     setSaving(true);
     setError(null);
     try {
-      onCreated(await onCreate(q, opts, anonymous));
+      if (editing && onUpdate) await onUpdate(editing.id, q, opts);
+      else onCreated(await onCreate(q, opts.map((o) => o.name), anonymous));
       onClose();
     } catch (err) {
       setError(err);
@@ -57,7 +64,7 @@ export default function CreatePollModal({ open, onClose, onCreate, onCreated }: 
     <Modal
       open={open}
       onClose={onClose}
-      title="New poll"
+      title={editing ? 'Edit poll' : 'New poll'}
       dismissible={!saving}
       footer={
         <>
@@ -65,7 +72,7 @@ export default function CreatePollModal({ open, onClose, onCreate, onCreated }: 
             Cancel
           </Button>
           <Button type="submit" form={formId} loading={saving}>
-            Create poll
+            {editing ? 'Save changes' : 'Create poll'}
           </Button>
         </>
       }
@@ -92,9 +99,9 @@ export default function CreatePollModal({ open, onClose, onCreate, onCreated }: 
           {options.map((opt, i) => (
             <div key={i} className="flex gap-2">
               <input
-                value={opt}
+                value={opt.name}
                 maxLength={120}
-                onChange={(e) => setOptions((prev) => prev.map((o, j) => (j === i ? e.target.value : o)))}
+                onChange={(e) => setOptions((prev) => prev.map((o, j) => (j === i ? { ...o, name: e.target.value } : o)))}
                 placeholder={`Option ${i + 1}`}
                 aria-label={`Option ${i + 1}`}
                 className={FIELD_CLASS}
@@ -111,10 +118,13 @@ export default function CreatePollModal({ open, onClose, onCreate, onCreated }: 
               )}
             </div>
           ))}
+          {editing && editing.total_votes > 0 && (
+            <p className="text-xs text-nyx-muted">Removing an option also removes the votes on it.</p>
+          )}
           {options.length < MAX_OPTIONS && (
             <button
               type="button"
-              onClick={() => setOptions((prev) => [...prev, ''])}
+              onClick={() => setOptions((prev) => [...prev, { id: null, name: '' }])}
               className="self-start rounded font-geist-mono text-xs text-nyx-muted transition-colors hover:text-nyx-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
             >
               + Add option
@@ -126,8 +136,9 @@ export default function CreatePollModal({ open, onClose, onCreate, onCreated }: 
           <input
             type="checkbox"
             checked={anonymous}
+            disabled={!!editing}
             onChange={(e) => setAnonymous(e.target.checked)}
-            className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-nyx-ink"
+            className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-nyx-ink disabled:cursor-not-allowed"
           />
           <span className="flex flex-col gap-0.5">
             <span className="text-sm font-medium">Anonymous votes</span>
@@ -135,7 +146,7 @@ export default function CreatePollModal({ open, onClose, onCreate, onCreated }: 
               {anonymous
                 ? 'Everyone sees the totals, but not who voted for what.'
                 : 'Everyone sees who voted for each option.'}{' '}
-              This can&apos;t be changed after the poll is created.
+              {editing ? 'This was set when the poll was created and can’t be changed.' : 'This can’t be changed after the poll is created.'}
             </span>
           </span>
         </label>

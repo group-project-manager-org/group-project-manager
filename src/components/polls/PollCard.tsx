@@ -1,6 +1,6 @@
 'use client';
 
-import { RiDeleteBinLine } from 'react-icons/ri';
+import { RiDeleteBinLine, RiPencilLine } from 'react-icons/ri';
 import { Avatar, AvatarStack, Badge, Card, Menu, cx, timeAgo } from '@/components/ui';
 import type { ID, Member, Poll } from '@/lib/types';
 
@@ -10,14 +10,17 @@ export interface PollCardProps {
   /** To show who voted on polls that aren't anonymous. */
   membersById: Map<string, Member>;
   canDelete: boolean;
+  /** Only the poll's author can edit it. */
+  canEdit: boolean;
   /** True while a vote for this poll is being saved. */
   voting: boolean;
   onVote: (poll: Poll, optionId: ID) => void;
   onDelete: (poll: Poll) => void;
+  onEdit: (poll: Poll) => void;
 }
 
 /** One poll: each option is a bar with its share of the votes. Your vote is violet; click another to change it. */
-export default function PollCard({ poll, author, membersById, canDelete, voting, onVote, onDelete }: PollCardProps) {
+export default function PollCard({ poll, author, membersById, canDelete, canEdit, voting, onVote, onDelete, onEdit }: PollCardProps) {
   const total = poll.total_votes;
 
   return (
@@ -33,10 +36,13 @@ export default function PollCard({ poll, author, membersById, canDelete, voting,
             </Badge>
           </p>
         </div>
-        {canDelete && (
+        {(canEdit || canDelete) && (
           <Menu
             label={`Options for poll "${poll.question}"`}
-            items={[{ label: 'Delete poll', icon: <RiDeleteBinLine />, danger: true, onSelect: () => onDelete(poll) }]}
+            items={[
+              ...(canEdit ? [{ label: 'Edit poll', icon: <RiPencilLine />, onSelect: () => onEdit(poll) }] : []),
+              ...(canDelete ? [{ label: 'Delete poll', icon: <RiDeleteBinLine />, danger: true, onSelect: () => onDelete(poll) }] : []),
+            ]}
           />
         )}
       </div>

@@ -207,6 +207,9 @@
   - **Admin role:** `MemberRole` is now `'owner' | 'admin' | 'member'`. The owner calls the `set_member_role` RPC (`setMemberRole` in `db/members.ts`) to make a member an admin or back. Admins can update `project_name`, `description` and `due_date`: `projects_update` now uses `is_project_admin`, and update is granted on those three columns only, so `user_id` can't change. Delete, invites and role changes stay owner-only. Admins can leave, or be removed like members.
   - **Anonymous polls:** `polls.anonymous` (default true, and existing polls become anonymous). It's set at creation and has no update grant. `votes_select` now shows other people's votes only on polls that aren't anonymous. Totals come from the new `poll_option_counts` view, which runs as its owner and is filtered to the caller's projects. `PollOption.voter_ids` lists voters (only your own on anonymous polls). `createPoll(..., anonymous)`.
   - **Folder rename:** `renameFolder` in `db/files.ts`. Update is granted on `folders.name` only, through the `folders_update` policy (creator or owner).
+- [2026-12-16] **Poll editing.** The user must run `supabase/migrations/0012_edit_polls.sql`, then `supabase/verify.sql`.
+  - `update_poll(p_poll_id, p_question, p_option_ids, p_option_names)` is a security definer function that only the poll's author can run. It applies the same rules as creating a poll (2-6 distinct options, each 1-120 characters, a question of 1-300 characters) in one transaction. A null id adds an option, and any existing option left out is deleted along with its votes. `anonymous` can't be changed.
+  - Direct `update` on `polls` and `poll_options` is now revoked; before, it was only blocked because no policy allowed it. `updatePoll` in `db/polls.ts`.
 ## Frontend
 - [2026-11-14] **F0 done.**
   - `src/components/ui/`: Button, Card, AddButton, Modal, Menu, Avatar, AvatarStack, Badge, StatusBadge (also a status dropdown when given `onChange`), PriorityTag, DueBadge, Spinner/LoadingBlock, EmptyState, ErrorBanner, ConfirmDialog. Import from `@/components/ui`.
@@ -277,5 +280,6 @@ Both fixed in F0; `npm run build` passes.
 - Run `supabase/migrations/0004_files.sql`, then `supabase/verify.sql` again. It creates the `project-files` storage bucket, so you don't need to create it in the dashboard.
 - Run `supabase/migrations/0010_folders.sql`, then `supabase/verify.sql`. The Files tab's folders need it: until then, loading files shows an error.
 - Run `supabase/migrations/0011_admins_anon_polls_folder_rename.sql`, then `supabase/verify.sql`. Polls, roles and folder rename need it.
+- Run `supabase/migrations/0012_edit_polls.sql`, then `supabase/verify.sql`. Editing polls needs it.
 - After 0001: check that Supabase sees your Clerk id (`supabase/README.md` step 4).
 - `npm run lint` does not work: Next 16 removed `next lint`, and ESLint is not installed. Until that is fixed, `npm run build` is the only check. Proposed fix (needs agreement since `package.json` is shared): add `eslint` + `eslint-config-next` dev deps, an `eslint.config.mjs`, and change the script to `"lint": "eslint ."`.

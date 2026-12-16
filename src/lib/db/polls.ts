@@ -82,6 +82,25 @@ export async function createPoll(
   return toPoll({ ...(poll as PollRow), poll_options: rows as PollRow['poll_options'], votes: [] }, poll.user_id, new Map());
 }
 
+/**
+ * Author only (RPC). `options` in display order: `id` keeps (and renames) an existing option, null adds one.
+ * Existing options left out are deleted with their votes. Same rules as createPoll; `anonymous` can't change.
+ */
+export async function updatePoll(
+  sb: SupabaseClient,
+  pollId: ID,
+  question: string,
+  options: { id: ID | null; name: string }[],
+): Promise<void> {
+  const { error } = await sb.rpc('update_poll', {
+    p_poll_id: pollId,
+    p_question: question,
+    p_option_ids: options.map((o) => o.id),
+    p_option_names: options.map((o) => o.name),
+  });
+  if (error) throw toDbError(error);
+}
+
 /** Upsert: changes the vote if one exists. */
 export async function vote(sb: SupabaseClient, pollId: ID, optionId: ID): Promise<void> {
   const { error } = await sb

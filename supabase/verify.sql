@@ -1,6 +1,6 @@
 -- verify.sql: run in the Supabase SQL editor after each migration. Returns one table; every row should be PASS.
 -- Changes nothing: the behaviour tests run inside a block that rolls itself back.
--- Covers migrations up to 0011 (admins, anonymous polls, folder rename). Later migrations add their own checks here.
+-- Covers migrations up to 0012 (edit polls). Later migrations add their own checks here.
 
 create temp table if not exists _verify (n serial, check_name text, ok boolean, detail text);
 truncate _verify;
@@ -20,7 +20,8 @@ from unnest(array[
   'public.create_project(text,text,date,text,text)',
   'public.accept_invitation(bigint)',
   'public.is_project_admin(bigint)',
-  'public.set_member_role(bigint,text,text)'
+  'public.set_member_role(bigint,text,text)',
+  'public.update_poll(bigint,text,bigint[],text[])'
 ]) f;
 
 -- Expected policies are present
@@ -75,6 +76,9 @@ values
      (select count(*) = 8 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public'
         and tablename in ('tasks', 'subtasks', 'comments', 'notes', 'polls', 'votes', 'files', 'folders'))),
   ('view: poll_option_counts',         to_regclass('public.poll_option_counts') is not null),
+  ('polls: no direct updates',
+     not has_table_privilege('authenticated', 'public.polls', 'UPDATE')
+     and not has_table_privilege('authenticated', 'public.poll_options', 'UPDATE')),
   ('column: polls.anonymous',           exists (select 1 from information_schema.columns
                                           where table_schema = 'public' and table_name = 'polls' and column_name = 'anonymous')),
   ('roles allow admin',                 exists (select 1 from pg_constraint where conname = 'project_members_role_check'

@@ -39,6 +39,7 @@ export default function PollsPage() {
     useRealtime(['votes'], reload)
 
     const [createOpen, setCreateOpen] = useState(false)
+    const [editing, setEditing] = useState<Poll | null>(null)
     const [deleting, setDeleting] = useState<Poll | null>(null)
     const [votingId, setVotingId] = useState<ID | null>(null)
     const [actionError, setActionError] = useState<unknown>(null)
@@ -84,6 +85,8 @@ export default function PollsPage() {
                         author={membersById.get(poll.user_id)}
                         membersById={membersById}
                         canDelete={poll.user_id === actor?.user_id || myRole === 'owner'}
+                        canEdit={poll.user_id === actor?.user_id}
+                        onEdit={setEditing}
                         voting={votingId === poll.id}
                         onVote={handleVote}
                         onDelete={setDeleting}
@@ -104,10 +107,18 @@ export default function PollsPage() {
             {body}
 
             <CreatePollModal
-                open={createOpen}
-                onClose={() => setCreateOpen(false)}
+                open={createOpen || editing !== null}
+                onClose={() => {
+                    setCreateOpen(false)
+                    setEditing(null)
+                }}
                 onCreate={api.createPoll}
                 onCreated={(poll) => setData((prev) => [poll, ...(prev ?? [])])}
+                editing={editing}
+                onUpdate={async (pollId, question, options) => {
+                    await api.updatePoll(pollId, question, options)
+                    await reload() // options may have been added, removed or lost votes
+                }}
             />
             <ConfirmDialog
                 open={deleting !== null}
