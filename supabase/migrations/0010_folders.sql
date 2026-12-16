@@ -77,3 +77,6 @@ begin
     alter publication supabase_realtime add table public.folders;
   end if;
 end $$;
+
+-- Make the API (PostgREST) see the new table and column straight away.
+notify pgrst, 'reload schema';
