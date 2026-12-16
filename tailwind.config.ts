@@ -24,14 +24,14 @@ const config: Config = {
         foreground: "var(--foreground)",
         // NYX design tokens: black and white. Red is only for errors and overdue dates.
         nyx: {
-          bg: "#F4F3F2", // paper; the grain lives on <body> in globals.css
+          bg: "#F4F3F2", // light surface (inputs, swatches); the paper photo is on <body> in globals.css
           card: "#ECEAE6",
           "card-alt": "#F0EEEB",
           menu: "#FAFAF9",
           border: "#DAD7D1",
           ink: "#0A0A0A", // primary actions, focus rings, links
           text: "#0A0A0A",
-          muted: "#5E5E59",
+          muted: "#4F4E4B",
           danger: "#C42B1C",
           // Grey ramp for user-picked tints (note colours, avatars).
           "tone-1": "#E4E1DC",
