@@ -22,12 +22,14 @@ export interface StatusBadgeProps {
   /** When provided, the badge becomes a dropdown for changing the status. */
   onChange?: (status: TaskStatus) => void;
   disabled?: boolean;
+  /** Plain text trigger in the surrounding font (handwritten task cards) instead of a pill. */
+  plain?: boolean;
   className?: string;
 }
 
 const PILL = 'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px]';
 
-export default function StatusBadge({ status, onChange, disabled, className }: StatusBadgeProps) {
+export default function StatusBadge({ status, onChange, disabled, plain = false, className }: StatusBadgeProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setOpen(false), []);
@@ -60,14 +62,15 @@ export default function StatusBadge({ status, onChange, disabled, className }: S
         aria-label={`Status: ${meta.label}. Change status`}
         onClick={() => setOpen((v) => !v)}
         className={cx(
-          PILL,
-          TONES[meta.tone],
-          'transition-colors hover:brightness-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink disabled:cursor-not-allowed disabled:opacity-50',
+          plain
+            ? 'inline-flex items-center gap-1 rounded text-nyx-ink decoration-dotted underline-offset-4 hover:underline'
+            : cx(PILL, TONES[meta.tone], 'hover:brightness-125'),
+          'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink disabled:cursor-not-allowed disabled:opacity-50',
         )}
       >
-        <span aria-hidden>{meta.icon}</span>
+        {!plain && <span aria-hidden>{meta.icon}</span>}
         {meta.label}
-        <span aria-hidden className="text-[9px] opacity-70">▾</span>
+        <span aria-hidden className={plain ? 'text-[12px] opacity-60' : 'text-[9px] opacity-70'}>▾</span>
       </button>
 
       {open && (

@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { RiDeleteBinLine, RiPencilLine } from 'react-icons/ri';
-import { Avatar, DueBadge, Menu, PriorityTag, StatusBadge, cx } from '@/components/ui';
+import { Menu, PRIORITIES, StatusBadge, cx } from '@/components/ui';
+import { formatDue, isUrgent } from '@/lib/utils/dates';
 import CommentsSection from '@/components/tasks/CommentsSection';
 import SubtaskList from '@/components/tasks/SubtaskList';
 import type { Member, MemberRole, Task, TaskStatus } from '@/lib/types';
@@ -68,10 +69,10 @@ export default function TaskCard({
   const [showComments, setShowComments] = useState(false);
 
   const assignee = task.assignee_id ? membersById.get(task.assignee_id) : undefined;
-  const creator = membersById.get(task.created_by);
   const canManage =
     myRole === 'owner' || (myUserId !== null && (task.created_by === myUserId || task.assignee_id === myUserId));
   const isDone = task.status === 'done';
+  const priority = PRIORITIES.find((p) => p.key === task.priority) ?? PRIORITIES[1];
   const seed = hash(String(task.id));
   const tapes = TAPE_LAYOUTS[seed % TAPE_LAYOUTS.length];
 
@@ -115,18 +116,22 @@ export default function TaskCard({
         )}
       </div>
 
-      {/* Pills, avatars and the progress bar sit midway between two rules; text sits on them. */}
-      <div className="relative -top-[9px] flex flex-wrap items-center gap-x-1.5">
-        <span className="flex h-8 items-center">
-          <StatusBadge status={task.status} onChange={(s) => onStatusChange(task, s)} />
+      <div className="relative flex flex-wrap gap-x-5 font-hand text-[20px] text-nyx-ink">
+        <span className="flex h-8 items-center gap-1.5">
+          <span className="text-nyx-text/70">Status:</span>
+          <StatusBadge plain status={task.status} onChange={(s) => onStatusChange(task, s)} />
         </span>
-        <span className="flex h-8 items-center">
-          <PriorityTag priority={task.priority} />
+        <span className="flex h-8 items-center gap-1.5">
+          <span className="text-nyx-text/70">Priority:</span>
+          {priority.label}
         </span>
         {task.due_date && (
-          <span className="flex h-8 items-center">
-            <DueBadge date={task.due_date} calmTone="muted" />
-          </span>
+          <time
+            dateTime={task.due_date}
+            className={cx('flex h-8 items-center', isUrgent(task.due_date) && 'underline decoration-2 underline-offset-4')}
+          >
+            {formatDue(task.due_date)}
+          </time>
         )}
       </div>
 
@@ -137,18 +142,9 @@ export default function TaskCard({
       <div className="relative flex h-8 items-center gap-2 font-hand text-[20px] text-nyx-ink">
         <span className="text-nyx-text/70">Assigned to</span>
         {task.assignee_id ? (
-          <span className="flex min-w-0 items-center gap-1.5">
-            <Avatar
-              name={assignee?.display_name ?? 'Former member'}
-              imageUrl={assignee?.image_url}
-              seed={task.assignee_id}
-              size="xs"
-              className="relative -top-[9px]"
-            />
-            <span className="truncate">
-              {assignee?.display_name ?? 'Former member'}
-              {task.assignee_id === myUserId && <span className="text-nyx-text/70"> (you)</span>}
-            </span>
+          <span className="truncate">
+            {assignee?.display_name ?? 'Former member'}
+            {task.assignee_id === myUserId && <span className="text-nyx-text/70"> (you)</span>}
           </span>
         ) : (
           <span>Unassigned</span>
@@ -160,10 +156,7 @@ export default function TaskCard({
       </div>
 
       <div className="relative mt-8 flex h-8 items-center justify-between gap-2">
-        <span className="flex min-w-0 items-center gap-1.5 font-hand text-[19px] text-nyx-text/80" title={`Created by ${task.created_by_name}`}>
-          <Avatar name={task.created_by_name} imageUrl={creator?.image_url} seed={task.created_by} size="xs" className="relative -top-[9px]" />
-          <span className="truncate">{task.created_by_name}</span>
-        </span>
+        <span className="min-w-0 truncate font-hand text-[19px] text-nyx-text/70">Added by {task.created_by_name}</span>
         <button
           type="button"
           onClick={() => setShowComments((v) => !v)}

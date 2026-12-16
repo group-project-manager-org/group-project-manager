@@ -114,23 +114,32 @@ export default function SubtaskList({ task, canDelete, onChange }: SubtaskListPr
       )}
 
       {showInput ? (
-        <form onSubmit={add} className="flex h-8 gap-1.5">
+        // Written straight onto the paper: an empty box, then the text on the ruled line.
+        <form onSubmit={add} className="flex h-8 items-start gap-2 px-1">
+          <span aria-hidden className="mt-[9px] h-3.5 w-3.5 shrink-0 rounded-[3px] border border-nyx-ink/50" />
           <input
             autoFocus
             value={draft}
             maxLength={200}
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => e.key === 'Escape' && (setShowInput(false), setDraft(''))}
-            placeholder="New subtask…"
+            placeholder="Write a subtask…"
             aria-label="New subtask title"
-            className="min-w-0 flex-1 rounded-lg border border-nyx-border bg-nyx-bg px-2.5 text-[12px] text-nyx-text placeholder:text-nyx-muted outline-none focus:border-nyx-ink"
+            className="h-8 min-w-0 flex-1 rounded-sm border-0 bg-transparent p-0 font-hand text-[20px] leading-8 text-nyx-ink outline-none placeholder:text-nyx-text/40 focus:bg-nyx-ink/[0.04]"
           />
           <button
             type="submit"
             disabled={adding || !draft.trim()}
-            className="rounded-lg bg-nyx-ink px-2.5 text-[11.5px] font-semibold text-white disabled:opacity-40"
+            className="h-8 rounded font-hand text-[19px] leading-8 text-nyx-ink underline decoration-dotted underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink disabled:no-underline disabled:opacity-40"
           >
-            Add
+            {adding ? 'adding…' : 'add'}
+          </button>
+          <button
+            type="button"
+            onClick={() => (setShowInput(false), setDraft(''))}
+            className="h-8 rounded font-hand text-[19px] leading-8 text-nyx-text/60 hover:text-nyx-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
+          >
+            cancel
           </button>
         </form>
       ) : (
