@@ -11,12 +11,13 @@
 
 body {
   color: var(--foreground);
-  /* Crumpled paper photo, supplied by the project owner. Not tileable, so it covers the viewport. */
+  /* Crumpled paper photo, supplied by the project owner. The file stacks the photo on a
+     vertically flipped copy, so it repeats down the page without a seam and scrolls with it. */
   background-color: var(--background);
   background-image: url("/textures/paper.webp");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+  background-position: top center;
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 

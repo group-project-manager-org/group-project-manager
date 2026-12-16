@@ -33,7 +33,7 @@ export default function GroupAssignment({ project, onDelete, onMembersChanged }:
       onKeyDown={(e) => {
         if (e.target === e.currentTarget && e.key === 'Enter') router.push(href);
       }}
-      className="mb-3 flex w-full cursor-pointer flex-wrap items-center gap-4 rounded-3xl bg-nyx-card px-5 py-4 transition-colors hover:bg-nyx-tone-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink sm:flex-nowrap sm:px-6"
+      className="mb-3 flex w-full cursor-pointer flex-wrap items-center gap-4 rounded-3xl border border-white/60 bg-white/35 px-5 py-4 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)] backdrop-blur-md backdrop-saturate-150 transition-colors hover:bg-white/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink sm:flex-nowrap sm:px-6"
     >
       <div className="min-w-0 flex-1">
         <h3 className="truncate text-lg font-semibold text-nyx-text">{project.project_name}</h3>
