@@ -11,13 +11,14 @@ const MAX_OPTIONS = 6;
 export interface CreatePollModalProps {
   open: boolean;
   onClose: () => void;
-  onCreate: (question: string, options: string[]) => Promise<Poll>;
+  onCreate: (question: string, options: string[], anonymous: boolean) => Promise<Poll>;
   onCreated: (poll: Poll) => void;
 }
 
 export default function CreatePollModal({ open, onClose, onCreate, onCreated }: CreatePollModalProps) {
   const [question, setQuestion] = useState('');
   const [options, setOptions] = useState<string[]>(['', '']);
+  const [anonymous, setAnonymous] = useState(true);
   const [error, setError] = useState<unknown>(null);
   const [saving, setSaving] = useState(false);
 
@@ -25,6 +26,7 @@ export default function CreatePollModal({ open, onClose, onCreate, onCreated }: 
     if (open) {
       setQuestion('');
       setOptions(['', '']);
+      setAnonymous(true);
       setError(null);
       setSaving(false);
     }
@@ -41,7 +43,7 @@ export default function CreatePollModal({ open, onClose, onCreate, onCreated }: 
     setSaving(true);
     setError(null);
     try {
-      onCreated(await onCreate(q, opts));
+      onCreated(await onCreate(q, opts, anonymous));
       onClose();
     } catch (err) {
       setError(err);
@@ -119,6 +121,24 @@ export default function CreatePollModal({ open, onClose, onCreate, onCreated }: 
             </button>
           )}
         </fieldset>
+
+        <label className="flex items-start gap-3 rounded-xl border border-nyx-border p-3">
+          <input
+            type="checkbox"
+            checked={anonymous}
+            onChange={(e) => setAnonymous(e.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-nyx-ink"
+          />
+          <span className="flex flex-col gap-0.5">
+            <span className="text-sm font-medium">Anonymous votes</span>
+            <span className="text-xs text-nyx-muted">
+              {anonymous
+                ? 'Everyone sees the totals, but not who voted for what.'
+                : 'Everyone sees who voted for each option.'}{' '}
+              This can&apos;t be changed after the poll is created.
+            </span>
+          </span>
+        </label>
 
         <ErrorBanner error={error} />
       </form>

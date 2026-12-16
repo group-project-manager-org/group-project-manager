@@ -115,3 +115,16 @@ export async function deleteFolder(sb: SupabaseClient, folder: Folder): Promise<
   }
   if (!data || data.length === 0) throw new DbError('Folder not found, or only its creator or the owner can delete it', 'NOT_FOUND');
 }
+
+/** Creator or owner. Throws DbError code 'FOLDER_EXISTS' when the name is taken in that place (any case). */
+export async function renameFolder(sb: SupabaseClient, folder: Folder, name: string): Promise<Folder> {
+  const clean = name.trim();
+  if (!clean || clean.length > 100) throw new DbError('Folder names must be 1-100 characters', 'INVALID');
+  const { data, error } = await sb.from('folders').update({ name: clean }).eq('id', folder.id).select().maybeSingle();
+  if (error) {
+    if (error.code === '23505') throw new DbError(`There's already a folder called "${clean}" here`, 'FOLDER_EXISTS');
+    throw toDbError(error);
+  }
+  if (!data) throw new DbError('Folder not found, or only its creator or the owner can rename it', 'NOT_FOUND');
+  return data as Folder;
+}

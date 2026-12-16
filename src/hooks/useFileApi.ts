@@ -10,6 +10,7 @@ import {
   listFiles,
   listFolders,
   moveFile,
+  renameFolder,
   uploadFile,
 } from '@/lib/db/files';
 import { useSupabase } from '@/lib/supabaseClient';
@@ -33,6 +34,8 @@ export function useFileApi() {
       listFolders: () => (USE_MOCKS ? m.mockListFolders(project.id) : listFolders(sb, project.id)),
       createFolder: (name: string, parentId: ID | null, a: Actor) =>
         USE_MOCKS ? m.mockCreateFolder(project.id, name, parentId, a) : createFolder(sb, project.id, name, parentId),
+      renameFolder: (folder: Folder, name: string) =>
+        USE_MOCKS ? m.mockRenameFolder(folder, name) : renameFolder(sb, folder, name),
       deleteFolder: (folder: Folder) => (USE_MOCKS ? m.mockDeleteFolder(folder) : deleteFolder(sb, folder)),
     }),
     [sb, project.id, members],

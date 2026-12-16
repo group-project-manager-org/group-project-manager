@@ -19,8 +19,10 @@ export function usePollApi() {
     () => ({
       listPolls: () =>
         USE_MOCKS ? m.mockListPolls(project.id, members, actor) : listPolls(sb, project.id, actor?.user_id ?? ''),
-      createPoll: (question: string, options: string[]) =>
-        USE_MOCKS ? m.mockCreatePoll(project.id, question, options, members, actor) : createPoll(sb, project.id, question, options),
+      createPoll: (question: string, options: string[], anonymous: boolean) =>
+        USE_MOCKS
+          ? m.mockCreatePoll(project.id, question, options, members, actor, anonymous)
+          : createPoll(sb, project.id, question, options, anonymous),
       vote: (pollId: ID, optionId: ID) => (USE_MOCKS ? m.mockVote(pollId, optionId, actor) : vote(sb, pollId, optionId)),
       deletePoll: (pollId: ID) => (USE_MOCKS ? m.mockDeletePoll(pollId) : deletePoll(sb, pollId)),
     }),

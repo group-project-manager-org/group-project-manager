@@ -130,3 +130,17 @@ export async function mockDeleteFolder(folder: Folder): Promise<void> {
   if (used) throw new DbError('Move or delete everything inside the folder first', 'FOLDER_NOT_EMPTY');
   foldersByProject.set(folder.project_id, list.filter((f) => f.id !== folder.id));
 }
+
+export async function mockRenameFolder(folder: Folder, name: string): Promise<Folder> {
+  await delay(200);
+  const clean = name.trim();
+  if (!clean || clean.length > 100) throw new DbError('Folder names must be 1-100 characters', 'INVALID');
+  const list = folders(folder.project_id);
+  if (list.some((f) => f.id !== folder.id && f.parent_id === folder.parent_id && f.name.toLowerCase() === clean.toLowerCase())) {
+    throw new DbError(`There's already a folder called "${clean}" here`, 'FOLDER_EXISTS');
+  }
+  const row = list.find((f) => f.id === folder.id);
+  if (!row) throw new DbError('Folder not found', 'NOT_FOUND');
+  row.name = clean;
+  return { ...row };
+}

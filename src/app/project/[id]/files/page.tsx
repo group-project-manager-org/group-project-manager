@@ -7,6 +7,7 @@ import {
     RiDownload2Line,
     RiFolder3Fill,
     RiFolderTransferLine,
+    RiPencilLine,
 } from 'react-icons/ri'
 import DropZone from '@/components/files/DropZone'
 import FileIcon from '@/components/files/FileIcon'
@@ -76,6 +77,7 @@ export default function FilesPage() {
     const [downloadingId, setDownloadingId] = useState<ID | null>(null)
     const [actionError, setActionError] = useState<unknown>(null)
     const [newFolderOpen, setNewFolderOpen] = useState(false)
+    const [renamingId, setRenamingId] = useState<ID | null>(null)
 
     // If the open folder disappears (deleted elsewhere), fall back to the top level.
     const current = currentId === null ? null : folders.find((f) => f.id === currentId) ?? null
@@ -160,7 +162,24 @@ export default function FilesPage() {
             <Card className="divide-y divide-nyx-border overflow-hidden">
                 {subfolders.map((folder) => {
                     const count = countIn(folder.id)
+                    // Same rule for rename and delete: the folder's creator or the owner.
                     const canDelete = folder.user_id === actor?.user_id || myRole === 'owner'
+                    if (renamingId === folder.id) {
+                        return (
+                            <div key={folder.id} className="px-4 py-3">
+                                <FolderNameForm
+                                    initial={folder.name}
+                                    submitLabel="Rename"
+                                    onCancel={() => setRenamingId(null)}
+                                    onSubmit={async (name) => {
+                                        const row = await api.renameFolder(folder, name)
+                                        folderState.setData((prev) => prev?.map((f) => (f.id === row.id ? row : f)) ?? prev)
+                                        setRenamingId(null)
+                                    }}
+                                />
+                            </div>
+                        )
+                    }
                     return (
                         <div key={folder.id} className="flex items-center gap-1 pr-4">
                             <button
@@ -179,6 +198,17 @@ export default function FilesPage() {
                                 </span>
                                 <RiArrowRightSLine size={18} aria-hidden className="shrink-0 text-nyx-muted" />
                             </button>
+                            {canDelete && (
+                                <button
+                                    type="button"
+                                    onClick={() => setRenamingId(folder.id)}
+                                    aria-label={`Rename folder ${folder.name}`}
+                                    title="Rename"
+                                    className={`${ICON_BUTTON} hover:bg-nyx-tone-1 hover:text-nyx-ink`}
+                                >
+                                    <RiPencilLine size={18} aria-hidden />
+                                </button>
+                            )}
                             {canDelete && (
                                 <button
                                     type="button"
@@ -278,9 +308,10 @@ export default function FilesPage() {
             </div>
 
             {newFolderOpen && actor && (
-                <NewFolderForm
+                <FolderNameForm
+                    submitLabel="Create folder"
                     onCancel={() => setNewFolderOpen(false)}
-                    onCreate={async (name) => {
+                    onSubmit={async (name) => {
                         const folder = await api.createFolder(name, viewId, actor)
                         folderState.setData((prev) => [...(prev ?? []), folder])
                         setNewFolderOpen(false)
@@ -340,8 +371,19 @@ function Crumb({ label, active, onClick }: { label: string; active: boolean; onC
     )
 }
 
-function NewFolderForm({ onCreate, onCancel }: { onCreate: (name: string) => Promise<void>; onCancel: () => void }) {
-    const [name, setName] = useState('')
+/** Name input for creating or renaming a folder. */
+function FolderNameForm({
+    initial = '',
+    submitLabel,
+    onSubmit,
+    onCancel,
+}: {
+    initial?: string
+    submitLabel: string
+    onSubmit: (name: string) => Promise<void>
+    onCancel: () => void
+}) {
+    const [name, setName] = useState(initial)
     const [saving, setSaving] = useState(false)
     const [error, setError] = useState<unknown>(null)
 
@@ -351,7 +393,7 @@ function NewFolderForm({ onCreate, onCancel }: { onCreate: (name: string) => Pro
         setSaving(true)
         setError(null)
         try {
-            await onCreate(name)
+            await onSubmit(name)
         } catch (err) {
             setError(err)
             setSaving(false)
@@ -378,7 +420,7 @@ function NewFolderForm({ onCreate, onCancel }: { onCreate: (name: string) => Pro
                     Cancel
                 </Button>
                 <Button type="submit" size="md" loading={saving}>
-                    Create folder
+                    {submitLabel}
                 </Button>
             </div>
             <ErrorBanner error={error} />

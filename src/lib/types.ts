@@ -2,7 +2,8 @@ export type ID = number; // bigint identity columns (safe as JS number at our sc
 
 export type TaskStatus = 'not_started' | 'in_progress' | 'review' | 'done';
 export type TaskPriority = 'low' | 'medium' | 'high';
-export type MemberRole = 'owner' | 'member';
+/** admin: can edit the project's details. Only the owner can delete it, invite or change roles. */
+export type MemberRole = 'owner' | 'admin' | 'member';
 
 export interface Member {
   project_id: ID;
@@ -103,12 +104,21 @@ export interface Folder {
   created_at: string;
 }
 
-export interface PollOption { id: ID; poll_id: ID; option_name: string; vote_count: number; }
+export interface PollOption {
+  id: ID;
+  poll_id: ID;
+  option_name: string;
+  vote_count: number;
+  /** Who voted for it. Empty on anonymous polls (except your own vote). */
+  voter_ids: string[];
+}
 export interface Poll {
   id: ID;
   project_id: ID;
   question: string;
   user_id: string;
+  /** Set by the author at creation and fixed after; hides who voted for what. */
+  anonymous: boolean;
   created_at: string;
   options: PollOption[];
   my_vote_option_id: ID | null;

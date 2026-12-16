@@ -2,22 +2,29 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ID, Poll } from '../types';
 import { DbError, toDbError } from './errors';
 
+// `votes` holds only the rows RLS lets the caller see: their own, plus everyone's on non-anonymous polls.
 const POLL_SELECT =
-  'id, project_id, question, user_id, created_at, poll_options(id, poll_id, option_name), votes(poll_option_id, user_id)';
+  'id, project_id, question, user_id, anonymous, created_at, poll_options(id, poll_id, option_name), votes(poll_option_id, user_id)';
 
 type PollRow = Omit<Poll, 'options' | 'my_vote_option_id' | 'total_votes'> & {
   poll_options: { id: ID; poll_id: ID; option_name: string }[];
   votes: { poll_option_id: ID; user_id: string }[];
 };
 
-function toPoll({ poll_options, votes, ...poll }: PollRow, currentUserId: string): Poll {
+/** counts: poll_option_id -> votes, from the poll_option_counts view (it sees votes RLS hides). */
+function toPoll({ poll_options, votes, ...poll }: PollRow, currentUserId: string, counts: Map<ID, number>): Poll {
+  const options = [...poll_options]
+    .sort((a, b) => a.id - b.id)
+    .map((o) => ({
+      ...o,
+      vote_count: counts.get(o.id) ?? 0,
+      voter_ids: votes.filter((v) => v.poll_option_id === o.id).map((v) => v.user_id),
+    }));
   return {
     ...poll,
-    options: [...poll_options]
-      .sort((a, b) => a.id - b.id)
-      .map((o) => ({ ...o, vote_count: votes.filter((v) => v.poll_option_id === o.id).length })),
+    options,
     my_vote_option_id: votes.find((v) => v.user_id === currentUserId)?.poll_option_id ?? null,
-    total_votes: votes.length,
+    total_votes: options.reduce((n, o) => n + o.vote_count, 0),
   };
 }
 
@@ -29,11 +36,29 @@ export async function listPolls(sb: SupabaseClient, projectId: ID, currentUserId
     .eq('project_id', projectId)
     .order('created_at', { ascending: true });
   if (error) throw toDbError(error);
-  return (data as PollRow[]).map((p) => toPoll(p, currentUserId));
+  const rows = data as PollRow[];
+
+  const optionIds = rows.flatMap((p) => p.poll_options.map((o) => o.id));
+  const counts = new Map<ID, number>();
+  if (optionIds.length) {
+    const { data: countRows, error: countError } = await sb
+      .from('poll_option_counts')
+      .select('poll_option_id, vote_count')
+      .in('poll_option_id', optionIds);
+    if (countError) throw toDbError(countError);
+    for (const c of countRows as { poll_option_id: ID; vote_count: number }[]) counts.set(c.poll_option_id, c.vote_count);
+  }
+  return rows.map((p) => toPoll(p, currentUserId, counts));
 }
 
-/** Question required; 2-6 non-empty options. */
-export async function createPoll(sb: SupabaseClient, projectId: ID, question: string, options: string[]): Promise<Poll> {
+/** Question required; 2-6 non-empty options. `anonymous` can't be changed afterwards. */
+export async function createPoll(
+  sb: SupabaseClient,
+  projectId: ID,
+  question: string,
+  options: string[],
+  anonymous = true,
+): Promise<Poll> {
   const q = question.trim();
   const opts = options.map((o) => o.trim()).filter(Boolean);
   if (!q) throw new DbError('Poll question is required', 'INVALID_INPUT');
@@ -41,8 +66,8 @@ export async function createPoll(sb: SupabaseClient, projectId: ID, question: st
 
   const { data: poll, error } = await sb
     .from('polls')
-    .insert({ project_id: projectId, question: q })
-    .select('id, project_id, question, user_id, created_at')
+    .insert({ project_id: projectId, question: q, anonymous })
+    .select('id, project_id, question, user_id, anonymous, created_at')
     .single();
   if (error) throw toDbError(error);
 
@@ -54,7 +79,7 @@ export async function createPoll(sb: SupabaseClient, projectId: ID, question: st
     await sb.from('polls').delete().eq('id', poll.id); // don't leave a poll with no options
     throw toDbError(optError);
   }
-  return toPoll({ ...(poll as PollRow), poll_options: rows as PollRow['poll_options'], votes: [] }, poll.user_id);
+  return toPoll({ ...(poll as PollRow), poll_options: rows as PollRow['poll_options'], votes: [] }, poll.user_id, new Map());
 }
 
 /** Upsert: changes the vote if one exists. */

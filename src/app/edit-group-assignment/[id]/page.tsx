@@ -25,8 +25,8 @@ export default function EditGroupAssignmentPage({ params }: { params: Promise<{ 
         body = <LoadingBlock label="Loading project" />
     } else if (!project) {
         body = <Message title="Project not found" text="It may have been deleted, or you aren't a member of this project." />
-    } else if (project.my_role !== 'owner') {
-        body = <Message title="Only the owner can edit this project" text="Ask the project owner to make changes." />
+    } else if (project.my_role === 'member') {
+        body = <Message title="Only the owner or an admin can edit this project" text="Ask the project owner to make changes, or to make you an admin." />
     } else {
         body = (
             <ProjectForm

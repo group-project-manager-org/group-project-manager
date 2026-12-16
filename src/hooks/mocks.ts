@@ -138,7 +138,7 @@ export async function mockUpdateProject(
   await delay();
   const p = store?.find((x) => x.id === id);
   if (!p) throw new Error('Project not found.');
-  if (p.my_role !== 'owner') throw new Error('Only the project owner can edit it.');
+  if (p.my_role === 'member') throw new Error('Only the owner or an admin can edit it.');
   Object.assign(p, patch);
   return { ...p };
 }
@@ -196,6 +196,17 @@ export async function mockRemoveMember(projectId: ID, userId: string, actor: Act
   if (!isSelf && p.my_role !== 'owner') throw new Error('Only the project owner can remove members.');
   p.members = p.members.filter((m) => m.user_id !== userId);
   if (isSelf) store = (store ?? []).filter((x) => x.id !== projectId);
+}
+
+export async function mockSetMemberRole(projectId: ID, userId: string, role: 'admin' | 'member'): Promise<Member> {
+  await delay();
+  const p = store?.find((x) => x.id === projectId);
+  if (!p) throw new Error('Project not found.');
+  if (p.my_role !== 'owner') throw new Error('Only the project owner can change roles.');
+  const target = p.members.find((m) => m.user_id === userId);
+  if (!target || target.role === 'owner') throw new Error('That person is not a member of this project.');
+  target.role = role;
+  return { ...target };
 }
 
 /** Mock for deleteProject. Owner-only, like the real RLS. */

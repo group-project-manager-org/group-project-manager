@@ -43,6 +43,7 @@ export default function MembersModal({ open, onClose, project, onChanged, onLeft
               if (wasMe) onLeft();
               else await onChanged();
             }}
+            onRoleChanged={onChanged}
           />
         ))}
       </ul>
@@ -55,13 +56,16 @@ function MemberRow({
   project,
   isMe,
   onRemoved,
+  onRoleChanged,
 }: {
   member: Member;
   project: ProjectSummary;
   isMe: boolean;
   onRemoved: (wasMe: boolean) => Promise<void>;
+  onRoleChanged: () => void | Promise<void>;
 }) {
-  const { removeMember } = useProjectActions();
+  const { removeMember, setMemberRole } = useProjectActions();
+  const [roleBusy, setRoleBusy] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
@@ -70,6 +74,21 @@ function MemberRow({
   const canRemove = project.my_role === 'owner' && !isOwnerRow && !isMe;
   const canLeave = isMe && !isOwnerRow;
   const action = canRemove ? 'Remove' : canLeave ? 'Leave project' : null;
+
+  // Owner only: admins can edit the project's details.
+  const canChangeRole = project.my_role === 'owner' && !isOwnerRow && !isMe;
+  async function toggleAdmin() {
+    setRoleBusy(true);
+    setError(null);
+    try {
+      await setMemberRole(project.id, member.user_id, member.role === 'admin' ? 'member' : 'admin');
+      await onRoleChanged();
+    } catch (e) {
+      setError(e);
+    } finally {
+      setRoleBusy(false);
+    }
+  }
 
   async function run() {
     setBusy(true);
@@ -91,7 +110,13 @@ function MemberRow({
           {member.display_name}
           {isMe && <span className="ml-1.5 text-nyx-muted">(you)</span>}
         </span>
-        <Badge tone={isOwnerRow ? 'gold' : 'muted'}>{member.role}</Badge>
+        <Badge tone={isOwnerRow ? 'mint' : member.role === 'admin' ? 'violet' : 'muted'}>{member.role}</Badge>
+
+        {canChangeRole && !confirming && (
+          <Button variant="ghost" size="sm" onClick={toggleAdmin} loading={roleBusy} title="Admins can edit the project's details">
+            {member.role === 'admin' ? 'Remove admin' : 'Make admin'}
+          </Button>
+        )}
 
         {action && !confirming && (
           <Button variant={canLeave ? 'danger' : 'ghost'} size="sm" onClick={() => setConfirming(true)}>

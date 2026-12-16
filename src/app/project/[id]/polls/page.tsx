@@ -12,7 +12,7 @@ import { usePollApi } from '@/hooks/usePollApi'
 import type { ID, Poll } from '@/lib/types'
 
 /** Apply a vote change to a poll locally (one vote per member; changing moves it). */
-function withVote(poll: Poll, optionId: ID): Poll {
+function withVote(poll: Poll, optionId: ID, userId: string): Poll {
     const prev = poll.my_vote_option_id
     return {
         ...poll,
@@ -21,6 +21,7 @@ function withVote(poll: Poll, optionId: ID): Poll {
         options: poll.options.map((o) => ({
             ...o,
             vote_count: o.vote_count + (o.id === optionId ? 1 : 0) - (o.id === prev ? 1 : 0),
+            voter_ids: [...o.voter_ids.filter((u) => u !== userId), ...(o.id === optionId ? [userId] : [])],
         })),
     }
 }
@@ -45,9 +46,10 @@ export default function PollsPage() {
     const membersById = useMemo(() => new Map(members.map((m) => [m.user_id, m])), [members])
 
     async function handleVote(poll: Poll, optionId: ID) {
+        if (!actor) return
         setVotingId(poll.id)
         setActionError(null)
-        setData((prev) => prev?.map((p) => (p.id === poll.id ? withVote(p, optionId) : p)) ?? prev) // optimistic
+        setData((prev) => prev?.map((p) => (p.id === poll.id ? withVote(p, optionId, actor.user_id) : p)) ?? prev) // optimistic
         try {
             await api.vote(poll.id, optionId)
         } catch (e) {
@@ -80,6 +82,7 @@ export default function PollsPage() {
                         key={poll.id}
                         poll={poll}
                         author={membersById.get(poll.user_id)}
+                        membersById={membersById}
                         canDelete={poll.user_id === actor?.user_id || myRole === 'owner'}
                         voting={votingId === poll.id}
                         onVote={handleVote}

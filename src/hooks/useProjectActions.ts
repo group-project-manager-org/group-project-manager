@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import { inviteByEmail, searchUsers } from '@/lib/api';
 import { deleteInvitation, listProjectInvitations } from '@/lib/db/invitations';
-import { removeMember } from '@/lib/db/members';
+import { removeMember, setMemberRole } from '@/lib/db/members';
 import { createProject, updateProject } from '@/lib/db/projects';
 import { useSupabase } from '@/lib/supabaseClient';
 import type { Actor, ID, Project } from '@/lib/types';
@@ -13,6 +13,7 @@ import {
   mockCreateProject,
   mockInviteByEmail,
   mockRemoveMember,
+  mockSetMemberRole,
   mockSearchUsers,
   mockUpdateProject,
 } from './mocks';
@@ -36,6 +37,8 @@ export function useProjectActions() {
         USE_MOCKS ? mockUpdateProject(id, patch) : updateProject(sb, id, patch),
       removeMember: (projectId: ID, userId: string) =>
         USE_MOCKS ? mockRemoveMember(projectId, userId, actor) : removeMember(sb, projectId, userId),
+      setMemberRole: (projectId: ID, userId: string, role: 'admin' | 'member') =>
+        USE_MOCKS ? mockSetMemberRole(projectId, userId, role) : setMemberRole(sb, projectId, userId, role),
       inviteByEmail: (projectId: ID, email: string) =>
         USE_MOCKS ? mockInviteByEmail(projectId, email) : inviteByEmail(projectId, email),
       listProjectInvitations: (projectId: ID) =>

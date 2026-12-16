@@ -22,6 +22,7 @@ export default function GroupAssignment({ project, onDelete, onMembersChanged }:
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [membersOpen, setMembersOpen] = useState(false);
   const isOwner = project.my_role === 'owner';
+  const canEdit = isOwner || project.my_role === 'admin';
   const href = `/project/${project.id}`;
 
   return (
@@ -60,7 +61,7 @@ export default function GroupAssignment({ project, onDelete, onMembersChanged }:
         )}
       </div>
 
-      {isOwner && (
+      {canEdit && (
         <Menu
           label={`Options for ${project.project_name}`}
           items={[
@@ -69,7 +70,10 @@ export default function GroupAssignment({ project, onDelete, onMembersChanged }:
               icon: <RiPencilLine />,
               onSelect: () => router.push(`/edit-group-assignment/${project.id}`),
             },
-            { label: 'Delete', icon: <RiDeleteBinLine />, danger: true, onSelect: () => setConfirmOpen(true) },
+            // Admins edit details; only the owner deletes.
+            ...(isOwner
+              ? [{ label: 'Delete', icon: <RiDeleteBinLine />, danger: true, onSelect: () => setConfirmOpen(true) }]
+              : []),
           ]}
         />
       )}

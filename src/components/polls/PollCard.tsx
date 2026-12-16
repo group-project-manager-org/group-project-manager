@@ -1,12 +1,14 @@
 'use client';
 
 import { RiDeleteBinLine } from 'react-icons/ri';
-import { Avatar, Card, Menu, cx, timeAgo } from '@/components/ui';
+import { Avatar, AvatarStack, Badge, Card, Menu, cx, timeAgo } from '@/components/ui';
 import type { ID, Member, Poll } from '@/lib/types';
 
 export interface PollCardProps {
   poll: Poll;
   author: Member | undefined;
+  /** To show who voted on polls that aren't anonymous. */
+  membersById: Map<string, Member>;
   canDelete: boolean;
   /** True while a vote for this poll is being saved. */
   voting: boolean;
@@ -15,7 +17,7 @@ export interface PollCardProps {
 }
 
 /** One poll: each option is a bar with its share of the votes. Your vote is violet; click another to change it. */
-export default function PollCard({ poll, author, canDelete, voting, onVote, onDelete }: PollCardProps) {
+export default function PollCard({ poll, author, membersById, canDelete, voting, onVote, onDelete }: PollCardProps) {
   const total = poll.total_votes;
 
   return (
@@ -23,9 +25,12 @@ export default function PollCard({ poll, author, canDelete, voting, onVote, onDe
       <div className="mb-4 flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <h3 className="break-words text-[15px] font-semibold text-nyx-text">{poll.question}</h3>
-          <p className="mt-1 flex items-center gap-1.5 text-[11px] text-nyx-muted">
+          <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-nyx-muted">
             <Avatar name={author?.display_name ?? 'Former member'} imageUrl={author?.image_url} seed={poll.user_id} size="xs" />
             {author?.display_name ?? 'Former member'} · {timeAgo(poll.created_at)}
+            <Badge tone={poll.anonymous ? 'muted' : 'violet'} className="ml-1">
+              {poll.anonymous ? 'Anonymous' : 'Votes visible'}
+            </Badge>
           </p>
         </div>
         {canDelete && (
@@ -40,9 +45,15 @@ export default function PollCard({ poll, author, canDelete, voting, onVote, onDe
         {poll.options.map((option) => {
           const pct = total === 0 ? 0 : Math.round((option.vote_count / total) * 100);
           const mine = poll.my_vote_option_id === option.id;
+          const voters = poll.anonymous
+            ? []
+            : option.voter_ids.map((id) => {
+                const m = membersById.get(id);
+                return { user_id: id, display_name: m?.display_name ?? 'Former member', image_url: m?.image_url ?? null };
+              });
           return (
+            <div key={option.id} className="flex flex-col gap-1.5">
             <button
-              key={option.id}
               type="button"
               role="radio"
               aria-checked={mine}
@@ -71,6 +82,15 @@ export default function PollCard({ poll, author, canDelete, voting, onVote, onDe
                 </span>
               </span>
             </button>
+            {voters.length > 0 && (
+              <div className="flex items-center gap-2 pl-1">
+                <AvatarStack people={voters} max={6} size="xs" />
+                <span className="min-w-0 truncate text-[11px] text-nyx-muted">
+                  {voters.map((v) => v.display_name).join(', ')}
+                </span>
+              </div>
+            )}
+            </div>
           );
         })}
       </div>

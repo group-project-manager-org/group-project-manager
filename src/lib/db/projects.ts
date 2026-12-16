@@ -88,7 +88,7 @@ export async function updateProject(
 ): Promise<Project> {
   const { data, error } = await sb.from('projects').update(patch).eq('id', id).select().maybeSingle();
   if (error) throw toDbError(error);
-  if (!data) throw new DbError('Project not found, or only the owner can edit it', 'NOT_FOUND');
+  if (!data) throw new DbError('Project not found, or only the owner or an admin can edit it', 'NOT_FOUND');
   return data as Project;
 }
 

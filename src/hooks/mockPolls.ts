@@ -7,6 +7,7 @@ interface StoredPoll {
   project_id: ID;
   question: string;
   user_id: string;
+  anonymous: boolean;
   created_at: string;
   options: { id: ID; option_name: string }[];
   votes: Map<string, ID>; // user_id -> option id
@@ -32,6 +33,7 @@ function seed(projectId: ID, members: Member[], actor: Actor | null): StoredPoll
       project_id: projectId,
       question,
       user_id: author,
+      anonymous: hoursAgo > 30, // one of each kind
       created_at: new Date(Date.now() - hoursAgo * 3_600_000).toISOString(),
       options,
       votes: v,
@@ -60,8 +62,16 @@ function toPoll(p: StoredPoll, userId: string): Poll {
     project_id: p.project_id,
     question: p.question,
     user_id: p.user_id,
+    anonymous: p.anonymous,
     created_at: p.created_at,
-    options: p.options.map((o) => ({ id: o.id, poll_id: p.id, option_name: o.option_name, vote_count: counts.get(o.id) ?? 0 })),
+    options: p.options.map((o) => ({
+      id: o.id,
+      poll_id: p.id,
+      option_name: o.option_name,
+      vote_count: counts.get(o.id) ?? 0,
+      // Like RLS: only your own vote on anonymous polls.
+      voter_ids: [...p.votes].filter(([u, opt]) => opt === o.id && (!p.anonymous || u === userId)).map(([u]) => u),
+    })),
     my_vote_option_id: p.votes.get(userId) ?? null,
     total_votes: p.votes.size,
   };
@@ -89,6 +99,7 @@ export async function mockCreatePoll(
   options: string[],
   members: Member[],
   actor: Actor | null,
+  anonymous = true,
 ): Promise<Poll> {
   await delay();
   const p: StoredPoll = {
@@ -96,6 +107,7 @@ export async function mockCreatePoll(
     project_id: projectId,
     question,
     user_id: me(actor).user_id,
+    anonymous,
     created_at: new Date().toISOString(),
     options: options.map((option_name) => ({ id: newId(), option_name })),
     votes: new Map(),

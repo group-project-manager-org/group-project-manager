@@ -1,6 +1,6 @@
 -- verify.sql: run in the Supabase SQL editor after each migration. Returns one table; every row should be PASS.
 -- Changes nothing: the behaviour tests run inside a block that rolls itself back.
--- Covers migrations up to 0010 (folders). Later migrations add their own checks here.
+-- Covers migrations up to 0011 (admins, anonymous polls, folder rename). Later migrations add their own checks here.
 
 create temp table if not exists _verify (n serial, check_name text, ok boolean, detail text);
 truncate _verify;
@@ -18,7 +18,9 @@ from unnest(array[
   'public.is_project_member(bigint)',
   'public.is_project_owner(bigint)',
   'public.create_project(text,text,date,text,text)',
-  'public.accept_invitation(bigint)'
+  'public.accept_invitation(bigint)',
+  'public.is_project_admin(bigint)',
+  'public.set_member_role(bigint,text,text)'
 ]) f;
 
 -- Expected policies are present
@@ -37,7 +39,7 @@ from (values
   ('comments', 'comments_select'), ('comments', 'comments_insert'), ('comments', 'comments_delete'),
   ('notes', 'notes_select'), ('notes', 'notes_insert'), ('notes', 'notes_update'), ('notes', 'notes_delete'),
   ('files', 'files_select'), ('files', 'files_insert'), ('files', 'files_delete'), ('files', 'files_update'),
-  ('folders', 'folders_select'), ('folders', 'folders_insert'), ('folders', 'folders_delete'),
+  ('folders', 'folders_select'), ('folders', 'folders_insert'), ('folders', 'folders_delete'), ('folders', 'folders_update'),
   ('notifications', 'notifications_select'), ('notifications', 'notifications_update'),
   ('member_summaries', 'member_summaries_select'),
   ('project_invitations', 'project_invitations_select'), ('project_invitations', 'project_invitations_insert'),
@@ -72,6 +74,14 @@ values
   ('realtime publication has project tables',
      (select count(*) = 8 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public'
         and tablename in ('tasks', 'subtasks', 'comments', 'notes', 'polls', 'votes', 'files', 'folders'))),
+  ('view: poll_option_counts',         to_regclass('public.poll_option_counts') is not null),
+  ('column: polls.anonymous',           exists (select 1 from information_schema.columns
+                                          where table_schema = 'public' and table_name = 'polls' and column_name = 'anonymous')),
+  ('roles allow admin',                 exists (select 1 from pg_constraint where conname = 'project_members_role_check'
+                                          and pg_get_constraintdef(oid) like '%admin%')),
+  ('projects: user_id not updatable',
+     has_column_privilege('authenticated', 'public.projects', 'project_name', 'UPDATE')
+     and not has_column_privilege('authenticated', 'public.projects', 'user_id', 'UPDATE')),
   ('constraint: files_folder_fk',       exists (select 1 from pg_constraint where conname = 'files_folder_fk')),
   ('constraint: folders_parent_fk',     exists (select 1 from pg_constraint where conname = 'folders_parent_fk')),
   ('files: only folder_id is updatable',
