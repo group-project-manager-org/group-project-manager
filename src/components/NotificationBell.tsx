@@ -10,6 +10,7 @@ import {
   RiErrorWarningLine,
   RiMailLine,
   RiNotification3Line,
+  RiShieldUserLine,
   RiUserAddLine,
   RiUserFollowLine,
   RiUserUnfollowLine,
@@ -29,6 +30,7 @@ const TYPE_META: Record<NotificationType, { icon: IconType; color: string }> = {
   project_invite: { icon: RiMailLine, color: 'text-nyx-ink' },
   invite_accepted: { icon: RiUserFollowLine, color: 'text-nyx-ink' },
   invite_declined: { icon: RiUserUnfollowLine, color: 'text-nyx-danger' },
+  role_changed: { icon: RiShieldUserLine, color: 'text-nyx-ink' },
 };
 
 const SHOW_MAX = 20;

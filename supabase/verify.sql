@@ -1,6 +1,6 @@
 -- verify.sql: run in the Supabase SQL editor after each migration. Returns one table; every row should be PASS.
 -- Changes nothing: the behaviour tests run inside a block that rolls itself back.
--- Covers migrations up to 0012 (edit polls). Later migrations add their own checks here.
+-- Covers migrations up to 0013 (role change notifications). Later migrations add their own checks here.
 
 create temp table if not exists _verify (n serial, check_name text, ok boolean, detail text);
 truncate _verify;
@@ -57,6 +57,7 @@ where schemaname = 'public' and tablename in ('projects', 'polls', 'poll_options
 -- Constraints and data invariants
 insert into _verify (check_name, ok)
 values
+  ('notifications allow role_changed (0013)', coalesce((select pg_get_constraintdef(oid) like '%role_changed%' from pg_constraint where conname = 'notifications_type_check'), false)),
   ('constraint: polls_project_id_fkey', exists (select 1 from pg_constraint where conname = 'polls_project_id_fkey')),
   ('constraint: votes_one_per_user',    exists (select 1 from pg_constraint where conname = 'votes_one_per_user')),
   ('trigger: projects_add_owner',       exists (select 1 from pg_trigger where tgname = 'projects_add_owner')),

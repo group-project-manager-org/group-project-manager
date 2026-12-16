@@ -3,6 +3,7 @@
 import { use } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { RiArrowLeftLine } from 'react-icons/ri'
 import AppNav from '@/components/AppNav'
 import ProjectForm from '@/components/ProjectForm'
 import { Card, ErrorBanner, LoadingBlock } from '@/components/ui'
@@ -48,7 +49,14 @@ export default function EditGroupAssignmentPage({ params }: { params: Promise<{ 
     return (
         <main className="min-h-screen text-nyx-text">
             <AppNav />
-            <section className="mx-auto flex max-w-2xl flex-col gap-8 px-6 py-16">
+            <section className="mx-auto flex max-w-2xl flex-col gap-8 px-6 pb-16 pt-6">
+                <Link
+                    href="/"
+                    className="inline-flex items-center gap-1.5 self-start rounded-lg text-sm text-nyx-muted transition-colors hover:text-nyx-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
+                >
+                    <RiArrowLeftLine aria-hidden />
+                    All projects
+                </Link>
                 <div className="space-y-2">
                     <h1 className="font-display text-5xl uppercase leading-none sm:text-6xl">Edit Group Assignment</h1>
                     <p className="text-nyx-muted">Update the details for your group.</p>

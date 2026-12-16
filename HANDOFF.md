@@ -210,6 +210,8 @@
 - [2026-12-16] **Poll editing.** The user must run `supabase/migrations/0012_edit_polls.sql`, then `supabase/verify.sql`.
   - `update_poll(p_poll_id, p_question, p_option_ids, p_option_names)` is a security definer function that only the poll's author can run. It applies the same rules as creating a poll (2-6 distinct options, each 1-120 characters, a question of 1-300 characters) in one transaction. A null id adds an option, and any existing option left out is deleted along with its votes. `anonymous` can't be changed.
   - Direct `update` on `polls` and `poll_options` is now revoked; before, it was only blocked because no policy allowed it. `updatePoll` in `db/polls.ts`.
+- [2026-12-16] **Role change notifications.** The user must run `supabase/migrations/0013_role_change_notifications.sql`, then `supabase/verify.sql`.
+  - `set_member_role` now inserts a `role_changed` notification for the member when their role actually changes (made admin, or admin removed). Same permission rules as 0011. `NotificationType` gains `'role_changed'`.
 ## Frontend
 - [2026-11-14] **F0 done.**
   - `src/components/ui/`: Button, Card, AddButton, Modal, Menu, Avatar, AvatarStack, Badge, StatusBadge (also a status dropdown when given `onChange`), PriorityTag, DueBadge, Spinner/LoadingBlock, EmptyState, ErrorBanner, ConfirmDialog. Import from `@/components/ui`.
@@ -281,5 +283,6 @@ Both fixed in F0; `npm run build` passes.
 - Run `supabase/migrations/0010_folders.sql`, then `supabase/verify.sql`. The Files tab's folders need it: until then, loading files shows an error.
 - Run `supabase/migrations/0011_admins_anon_polls_folder_rename.sql`, then `supabase/verify.sql`. Polls, roles and folder rename need it.
 - Run `supabase/migrations/0012_edit_polls.sql`, then `supabase/verify.sql`. Editing polls needs it.
+- Run `supabase/migrations/0013_role_change_notifications.sql`, then `supabase/verify.sql`. Admin notifications need it; until then, changing a role still works but sends nothing.
 - After 0001: check that Supabase sees your Clerk id (`supabase/README.md` step 4).
 - `npm run lint` does not work: Next 16 removed `next lint`, and ESLint is not installed. Until that is fixed, `npm run build` is the only check. Proposed fix (needs agreement since `package.json` is shared): add `eslint` + `eslint-config-next` dev deps, an `eslint.config.mjs`, and change the script to `"lint": "eslint ."`.
