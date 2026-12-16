@@ -38,7 +38,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cx(
-        'inline-flex items-center justify-center font-semibold font-geist-mono transition-all',
+        'inline-flex items-center justify-center font-semibold transition-all',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink focus-visible:ring-offset-2 focus-visible:ring-offset-nyx-bg',
         'disabled:cursor-not-allowed disabled:opacity-50',
         VARIANTS[variant],

@@ -33,7 +33,7 @@ export default function ProjectTabs({ projectId }: { projectId: ID }) {
     <nav
       ref={navRef}
       aria-label="Project sections"
-      className="scrollbar-none flex snap-x gap-2 overflow-x-auto border-b border-nyx-border px-4 py-3 sm:px-6"
+      className="scrollbar-none flex snap-x gap-6 overflow-x-auto border-b border-nyx-border sm:gap-8"
     >
       {tabs.map((tab) => {
         const active = tab.exact ? path === tab.href : path === tab.href || path.startsWith(`${tab.href}/`);
@@ -43,11 +43,9 @@ export default function ProjectTabs({ projectId }: { projectId: ID }) {
             href={tab.href}
             aria-current={active ? 'page' : undefined}
             className={cx(
-              'shrink-0 snap-start whitespace-nowrap rounded-xl border px-4 py-2 font-geist-mono text-sm transition-colors sm:px-5 sm:py-2.5',
+              '-mb-px shrink-0 snap-start whitespace-nowrap border-b-2 pb-3 pt-1 text-[15px] font-semibold transition-colors',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink',
-              active
-                ? 'border-nyx-ink bg-nyx-ink/15 text-nyx-ink'
-                : 'border-nyx-border bg-nyx-card text-nyx-muted hover:border-nyx-ink hover:text-nyx-ink',
+              active ? 'border-nyx-ink text-nyx-ink' : 'border-transparent text-nyx-muted hover:border-nyx-tone-3 hover:text-nyx-ink',
             )}
           >
             {tab.label}

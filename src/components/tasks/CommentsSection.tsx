@@ -98,7 +98,7 @@ export default function CommentsSection({ task, membersById, onCountChange }: Co
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-2">
                     <span className="truncate text-[11.5px] font-semibold">{c.user_name}</span>
-                    <time dateTime={c.created_at} className="shrink-0 font-geist-mono text-[10px] text-nyx-muted">
+                    <time dateTime={c.created_at} className="shrink-0 text-[10px] text-nyx-muted">
                       {timeAgo(c.created_at)}
                     </time>
                     {c.user_id === actor?.user_id && (

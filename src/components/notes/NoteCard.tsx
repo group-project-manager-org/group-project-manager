@@ -105,7 +105,7 @@ export function NoteEditor({
             />
           ))}
         </div>
-        <span className={cx('ml-auto font-geist-mono text-[11px]', content.trim().length > NOTE_MAX ? 'text-nyx-danger' : 'text-nyx-muted')}>
+        <span className={cx('ml-auto text-[11px]', content.trim().length > NOTE_MAX ? 'text-nyx-danger' : 'text-nyx-muted')}>
           {content.trim().length}/{NOTE_MAX}
         </span>
         <Button variant="ghost" size="sm" onClick={onCancel} disabled={saving}>
@@ -177,7 +177,7 @@ export default function NoteCard({ note, isMine, canDelete, onTogglePin, onSave,
         </button>
       </div>
 
-      <div className="mt-auto flex items-center gap-2 font-geist-mono text-[11px] text-nyx-muted">
+      <div className="mt-auto flex items-center gap-2 text-[11px] text-nyx-muted">
         {note.pinned && <span aria-hidden>📌</span>}
         <span className="truncate">{note.user_name}</span>
         <span aria-hidden>·</span>

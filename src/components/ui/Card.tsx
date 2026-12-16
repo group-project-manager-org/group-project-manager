@@ -11,7 +11,7 @@ export default function Card({ alt = false, className, ...rest }: CardProps) {
     <div
       className={cx(
         'rounded-2xl border border-nyx-border',
-        alt ? 'bg-nyx-card-alt' : 'bg-nyx-card',
+        alt ? 'bg-nyx-card-alt' : 'bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_24px_-14px_rgba(0,0,0,0.18)]',
         className,
       )}
       {...rest}

@@ -60,7 +60,7 @@ function InvitationRow({
             <span className="font-semibold">{invitation.inviter_name}</span> invited you to join{' '}
             <span className="font-semibold">{invitation.project_name}</span>
           </p>
-          <time dateTime={invitation.created_at} className="font-geist-mono text-[11px] text-nyx-muted">
+          <time dateTime={invitation.created_at} className="text-[11px] text-nyx-muted">
             {timeAgo(invitation.created_at)}
           </time>
         </div>

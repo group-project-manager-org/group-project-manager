@@ -78,7 +78,7 @@ export default function SubtaskList({ task, canDelete, onChange }: SubtaskListPr
           >
             <div className="h-full rounded-full bg-nyx-ink transition-all" style={{ width: `${pct}%` }} />
           </div>
-          <span className="font-geist-mono text-[11px] text-nyx-muted">
+          <span className="text-[11px] text-nyx-muted">
             {done}/{subtasks.length}
           </span>
         </div>
@@ -137,7 +137,7 @@ export default function SubtaskList({ task, canDelete, onChange }: SubtaskListPr
         <button
           type="button"
           onClick={() => setShowInput(true)}
-          className="self-start rounded font-geist-mono text-[11px] text-nyx-muted transition-colors hover:text-nyx-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
+          className="self-start rounded text-[11px] text-nyx-muted transition-colors hover:text-nyx-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
         >
           + Add subtask
         </button>

@@ -29,7 +29,7 @@ export default function ConstellationMeter({ progress, done, total, stars = 10, 
           />
         ))}
       </div>
-      <span aria-hidden className="font-geist-mono text-xs tabular-nums text-nyx-text">
+      <span aria-hidden className="text-xs tabular-nums text-nyx-text">
         {pct}%
       </span>
     </div>

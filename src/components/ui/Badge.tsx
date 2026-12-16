@@ -16,12 +16,12 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   tone?: BadgeTone;
 }
 
-/** Small mono pill. */
+/** Small pill. */
 export default function Badge({ tone = 'muted', className, ...rest }: BadgeProps) {
   return (
     <span
       className={cx(
-        'inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 font-geist-mono text-[11px]',
+        'inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-medium',
         TONES[tone],
         className,
       )}

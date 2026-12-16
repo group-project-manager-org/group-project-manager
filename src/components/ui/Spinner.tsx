@@ -28,7 +28,7 @@ export function LoadingBlock({ label = 'Loading' }: { label?: string }) {
   return (
     <div className="flex flex-col items-center justify-center gap-3 py-16 text-nyx-muted">
       <Spinner size="lg" label={label} />
-      <span className="font-geist-mono text-xs">{label}…</span>
+      <span className="text-xs">{label}…</span>
     </div>
   );
 }

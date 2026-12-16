@@ -55,9 +55,11 @@ export default function ProjectLayout({
   } else {
     body = (
       <ProjectProvider value={ctx}>
-        <ProjectHeader />
-        <ProjectTabs projectId={ctx.project.id} />
-        <div className="px-4 py-6 sm:px-6">{children}</div>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <ProjectHeader />
+          <ProjectTabs projectId={ctx.project.id} />
+          <div className="py-8">{children}</div>
+        </div>
       </ProjectProvider>
     );
   }
@@ -119,7 +121,7 @@ function NotFound() {
         </p>
         <Link
           href="/"
-          className="mt-2 inline-flex h-10 items-center rounded-xl bg-nyx-ink px-4 font-geist-mono text-sm font-semibold text-white hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
+          className="mt-2 inline-flex h-10 items-center rounded-xl bg-nyx-ink px-4 text-sm font-semibold text-white hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
         >
           Back to home
         </Link>

@@ -94,7 +94,7 @@ export function AvatarStack({ people, max = 4, size = 'sm', className }: AvatarS
         <span
           title={people.slice(max).map((p) => p.display_name).join(', ')}
           className={cx(
-            'inline-flex shrink-0 items-center justify-center rounded-full bg-nyx-tone-1 font-geist-mono text-nyx-text ring-2 ring-nyx-card',
+            'inline-flex shrink-0 items-center justify-center rounded-full bg-nyx-tone-1 text-nyx-text ring-2 ring-nyx-card',
             SIZES[size],
           )}
         >

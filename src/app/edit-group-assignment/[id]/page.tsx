@@ -64,7 +64,7 @@ function Message({ title, text }: { title: string; text: string }) {
         <Card className="flex flex-col items-center gap-3 p-8 text-center">
             <h2 className="text-xl font-semibold">{title}</h2>
             <p className="text-sm text-nyx-muted">{text}</p>
-            <Link href="/" className="mt-2 font-geist-mono text-sm text-nyx-ink hover:underline">
+            <Link href="/" className="mt-2 text-sm text-nyx-ink hover:underline">
                 Back to home
             </Link>
         </Card>

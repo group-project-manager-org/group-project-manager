@@ -198,7 +198,7 @@ export default function FilesPage() {
                                     <span className="block truncate text-sm font-semibold" title={folder.name}>
                                         {folder.name}
                                     </span>
-                                    <span className="font-geist-mono text-[11px] text-nyx-muted">
+                                    <span className="text-[11px] text-nyx-muted">
                                         {count === 0 ? 'Empty' : `${count} item${count === 1 ? '' : 's'}`}
                                     </span>
                                 </span>
@@ -233,7 +233,7 @@ export default function FilesPage() {
                     <div key={u.key} className="flex items-center gap-3 px-4 py-3 text-sm text-nyx-muted">
                         <Spinner size="sm" label={`Uploading ${u.name}`} />
                         <span className="min-w-0 flex-1 truncate">{u.name}</span>
-                        <span className="font-geist-mono text-xs">{formatBytes(u.size)} · uploading…</span>
+                        <span className="text-xs">{formatBytes(u.size)} · uploading…</span>
                     </div>
                 ))}
                 {here.map((f) => {
@@ -245,7 +245,7 @@ export default function FilesPage() {
                                 <p className="truncate text-sm text-nyx-text" title={f.file_name}>
                                     {f.file_name}
                                 </p>
-                                <p className="font-geist-mono text-[11px] text-nyx-muted">
+                                <p className="text-[11px] text-nyx-muted">
                                     {formatBytes(f.size_bytes)} · {f.user_name} · <time dateTime={f.created_at}>{timeAgo(f.created_at)}</time>
                                 </p>
                             </div>
@@ -479,7 +479,7 @@ function MoveDialog({
                 >
                     <RiFolder3Fill aria-hidden className="shrink-0" />
                     <span className="min-w-0 flex-1 truncate">{label}</span>
-                    {isCurrent && <span className="font-geist-mono text-[11px] text-nyx-muted">current</span>}
+                    {isCurrent && <span className="text-[11px] text-nyx-muted">current</span>}
                     {busyId === (folderId ?? 'top') && <Spinner size="sm" />}
                 </button>
             </li>

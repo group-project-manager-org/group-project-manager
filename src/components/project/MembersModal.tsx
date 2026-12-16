@@ -180,7 +180,7 @@ function OwnerInvites({ project }: { project: ProjectSummary }) {
       />
       {pending.length > 0 && (
         <div className="mt-4">
-          <h3 className="mb-2 font-geist-mono text-xs uppercase tracking-wider text-nyx-muted">
+          <h3 className="mb-2 text-xs uppercase tracking-wider text-nyx-muted">
             Waiting to accept · {pending.length}
           </h3>
           <ul className="flex flex-col gap-2">
@@ -288,9 +288,9 @@ function InviteForm({
                 <Avatar name={u.display_name} imageUrl={u.image_url} seed={u.user_id} size="sm" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm">{u.display_name}</span>
-                  <span className="block truncate font-geist-mono text-[11px] text-nyx-muted">{u.email}</span>
+                  <span className="block truncate text-[11px] text-nyx-muted">{u.email}</span>
                 </span>
-                <span className="font-geist-mono text-xs text-nyx-ink">+ Invite</span>
+                <span className="text-xs text-nyx-ink">+ Invite</span>
               </button>
             </li>
           ))}
@@ -299,7 +299,7 @@ function InviteForm({
 
       <ErrorBanner error={error} />
       {invited && (
-        <p role="status" className="font-geist-mono text-xs text-nyx-ink">
+        <p role="status" className="text-xs text-nyx-ink">
           {invited} has been invited. They&apos;ll join once they accept.
         </p>
       )}

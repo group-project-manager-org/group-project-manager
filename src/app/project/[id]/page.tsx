@@ -7,6 +7,7 @@ import TaskFormModal from '@/components/tasks/TaskFormModal'
 import { useProjectContext, useTabStat } from '@/components/project/ProjectContext'
 import {
     AddButton,
+    Button,
     ConfirmDialog,
     EmptyState,
     ErrorBanner,
@@ -115,7 +116,7 @@ export default function TasksPage() {
             />
         )
     } else if (visible.length === 0) {
-        body = <EmptyState title="No tasks match this filter" action={<AddButton label="Show all tasks" onClick={() => setFilter('all')} />} />
+        body = <EmptyState title="No tasks match this filter" action={<Button variant="ghost" onClick={() => setFilter('all')}>Show all tasks</Button>} />
     } else {
         body = (
             <div className="flex flex-col gap-8">
@@ -124,11 +125,11 @@ export default function TasksPage() {
                         <section key={section.key} aria-labelledby={`section-${section.key}`}>
                             <h2
                                 id={`section-${section.key}`}
-                                className="mb-3 flex items-center gap-2 font-geist-mono text-sm text-nyx-text"
+                                className="mb-4 flex items-baseline gap-2.5 border-b border-nyx-border pb-2 font-display text-2xl uppercase leading-none text-nyx-text"
                             >
-                                <span aria-hidden className={cx(TONE_TEXT[section.key])}>{section.icon}</span>
+                                <span aria-hidden className={cx('text-base', TONE_TEXT[section.key])}>{section.icon}</span>
                                 {section.label}
-                                <span className="rounded-full bg-nyx-menu px-2 py-0.5 text-[11px] text-nyx-muted">{section.tasks.length}</span>
+                                <span className="font-sans text-sm font-semibold tabular-nums text-nyx-muted">{section.tasks.length}</span>
                             </h2>
                             <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 xl:grid-cols-3">
                                 {section.tasks.map((t) => (
@@ -167,9 +168,9 @@ export default function TasksPage() {
                     }}
                 />
                 <div className="ml-auto flex flex-wrap items-center gap-3">
-                    <label className="flex items-center gap-2 font-geist-mono text-xs text-nyx-muted">
+                    <label className="flex items-center gap-2 text-xs text-nyx-muted">
                         Show
-                        <select value={filter} onChange={(e) => setFilter(e.target.value as Filter)} className={cx(FIELD_CLASS, 'w-auto py-2')}>
+                        <select value={filter} onChange={(e) => setFilter(e.target.value as Filter)} className={cx(FIELD_CLASS, 'w-auto rounded-full py-2 pl-4')}>
                             <option value="all">All tasks</option>
                             <option value="mine">Assigned to me</option>
                             {STATUSES.map((s) => (
@@ -179,9 +180,9 @@ export default function TasksPage() {
                             ))}
                         </select>
                     </label>
-                    <label className="flex items-center gap-2 font-geist-mono text-xs text-nyx-muted">
+                    <label className="flex items-center gap-2 text-xs text-nyx-muted">
                         Sort
-                        <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className={cx(FIELD_CLASS, 'w-auto py-2')}>
+                        <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className={cx(FIELD_CLASS, 'w-auto rounded-full py-2 pl-4')}>
                             <option value="due">Due date</option>
                             <option value="priority">Priority</option>
                             <option value="created">Newest</option>

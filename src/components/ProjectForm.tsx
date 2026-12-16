@@ -166,7 +166,7 @@ function Field({
           {label}
           {optional && <span className="ml-1.5 font-normal text-nyx-muted">(optional)</span>}
         </label>
-        {hint && <span className="font-geist-mono text-[11px] text-nyx-muted">{hint}</span>}
+        {hint && <span className="text-[11px] text-nyx-muted">{hint}</span>}
       </div>
       {children}
       {error && (

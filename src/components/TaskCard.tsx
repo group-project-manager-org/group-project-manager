@@ -74,7 +74,7 @@ export default function TaskCard({
       )}
 
       <div className="flex items-center gap-2 text-[12px]">
-        <span className="font-geist-mono text-[10.5px] uppercase tracking-wide text-nyx-muted">Assigned to</span>
+        <span className="text-[10.5px] uppercase tracking-wide text-nyx-muted">Assigned to</span>
         {task.assignee_id ? (
           <span className="flex min-w-0 items-center gap-1.5">
             <Avatar
@@ -106,7 +106,7 @@ export default function TaskCard({
           aria-expanded={showComments}
           aria-controls={`task-${task.id}-comments`}
           className={cx(
-            'shrink-0 rounded-lg px-2.5 py-1 font-geist-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink',
+            'shrink-0 rounded-lg px-2.5 py-1 text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink',
             showComments ? 'bg-nyx-ink/20 text-nyx-ink' : 'bg-nyx-menu text-nyx-text hover:bg-nyx-border',
           )}
         >

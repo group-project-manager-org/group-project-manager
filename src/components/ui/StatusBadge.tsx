@@ -25,7 +25,7 @@ export interface StatusBadgeProps {
   className?: string;
 }
 
-const PILL = 'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 font-geist-mono text-[11px]';
+const PILL = 'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px]';
 
 export default function StatusBadge({ status, onChange, disabled, className }: StatusBadgeProps) {
   const [open, setOpen] = useState(false);
@@ -87,7 +87,7 @@ export default function StatusBadge({ status, onChange, disabled, className }: S
                     if (!active) onChange(s.key);
                   }}
                   className={cx(
-                    'flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left font-geist-mono text-[11.5px] transition-colors',
+                    'flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[11.5px] transition-colors',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink',
                     active ? TONES[s.tone] : 'text-nyx-muted hover:bg-nyx-border',
                   )}

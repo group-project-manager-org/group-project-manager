@@ -53,7 +53,7 @@ export default function SummaryPage() {
                         notes and votes. It describes activity only and may miss work done outside NYX.
                     </p>
                     {result && (
-                        <p className="mt-1 font-geist-mono text-xs text-nyx-muted">
+                        <p className="mt-1 text-xs text-nyx-muted">
                             Generated <time dateTime={result.generated_at}>{timeAgo(result.generated_at)}</time>
                             {' · '}refreshes at most once an hour
                         </p>
@@ -82,7 +82,7 @@ export default function SummaryPage() {
                                     <Avatar name={s.display_name} imageUrl={m?.image_url} seed={s.user_id} size="md" />
                                     <div className="min-w-0 flex-1">
                                         <h3 className="truncate font-semibold">{s.display_name}</h3>
-                                        <p className="font-geist-mono text-xs">
+                                        <p className="text-xs">
                                             <span className="text-nyx-ink">{s.tasks_done} done</span>
                                             <span className="text-nyx-muted"> · </span>
                                             <span className="text-nyx-ink">{s.tasks_open} open</span>

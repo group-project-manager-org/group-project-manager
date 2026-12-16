@@ -72,7 +72,7 @@ export default function NotificationBell() {
         {unread > 0 && (
           <span
             aria-hidden
-            className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-nyx-danger px-1 font-geist-mono text-[10px] font-bold text-nyx-bg"
+            className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-nyx-danger px-1 text-[10px] font-bold text-nyx-bg"
           >
             {unread > 9 ? '9+' : unread}
           </span>
@@ -91,7 +91,7 @@ export default function NotificationBell() {
               type="button"
               onClick={() => void markEverythingRead()}
               disabled={unread === 0}
-              className="rounded font-geist-mono text-[11px] text-nyx-ink hover:underline disabled:text-nyx-muted disabled:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
+              className="rounded text-[11px] text-nyx-ink hover:underline disabled:text-nyx-muted disabled:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
             >
               Mark all read
             </button>
@@ -128,7 +128,7 @@ export default function NotificationBell() {
                         <span className={cx('block break-words text-[13px] leading-snug', isUnread ? 'text-nyx-text' : 'text-nyx-muted')}>
                           {n.message}
                         </span>
-                        <time dateTime={n.created_at} className="mt-0.5 block font-geist-mono text-[10.5px] text-nyx-muted">
+                        <time dateTime={n.created_at} className="mt-0.5 block text-[10.5px] text-nyx-muted">
                           {timeAgo(n.created_at)}
                         </time>
                       </span>

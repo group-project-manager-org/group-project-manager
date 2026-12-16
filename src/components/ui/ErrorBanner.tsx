@@ -35,7 +35,7 @@ export default function ErrorBanner({ error, onRetry, onDismiss, className }: Er
         <button
           type="button"
           onClick={onRetry}
-          className="shrink-0 font-geist-mono text-xs underline underline-offset-2 hover:opacity-70"
+          className="shrink-0 text-xs underline underline-offset-2 hover:opacity-70"
         >
           Retry
         </button>
@@ -45,7 +45,7 @@ export default function ErrorBanner({ error, onRetry, onDismiss, className }: Er
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss error"
-          className="shrink-0 font-geist-mono text-xs hover:opacity-70"
+          className="shrink-0 text-xs hover:opacity-70"
         >
           ✕
         </button>

@@ -125,7 +125,7 @@ export default function CreatePollModal({ open, onClose, onCreate, onCreated, ed
             <button
               type="button"
               onClick={() => setOptions((prev) => [...prev, { id: null, name: '' }])}
-              className="self-start rounded font-geist-mono text-xs text-nyx-muted transition-colors hover:text-nyx-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
+              className="self-start rounded text-xs text-nyx-muted transition-colors hover:text-nyx-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
             >
               + Add option
             </button>

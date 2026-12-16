@@ -46,7 +46,7 @@ export default function MemberPicker({ value, onChange, selfId }: MemberPickerPr
         <label htmlFor="member-search" className="text-sm font-medium text-nyx-text">
           Group members <span className="ml-1.5 font-normal text-nyx-muted">(optional)</span>
         </label>
-        <span className="font-geist-mono text-[11px] text-nyx-muted">They get an invite to accept or decline</span>
+        <span className="text-[11px] text-nyx-muted">They get an invite to accept or decline</span>
       </div>
 
       {value.length > 0 && (
@@ -98,9 +98,9 @@ export default function MemberPicker({ value, onChange, selfId }: MemberPickerPr
                 <Avatar name={u.display_name} imageUrl={u.image_url} seed={u.user_id} size="sm" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm">{u.display_name}</span>
-                  <span className="block truncate font-geist-mono text-[11px] text-nyx-muted">{u.email}</span>
+                  <span className="block truncate text-[11px] text-nyx-muted">{u.email}</span>
                 </span>
-                <span className="font-geist-mono text-xs text-nyx-ink">+ Add</span>
+                <span className="text-xs text-nyx-ink">+ Add</span>
               </button>
             </li>
           ))}

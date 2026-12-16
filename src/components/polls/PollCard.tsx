@@ -83,7 +83,7 @@ export default function PollCard({ poll, author, membersById, canDelete, canEdit
                   {mine && <span className="text-nyx-ink" aria-hidden>✦</span>}
                   <span className="break-words">{option.option_name}</span>
                 </span>
-                <span className="shrink-0 font-geist-mono text-xs text-nyx-muted">
+                <span className="shrink-0 text-xs text-nyx-muted">
                   {pct}% · {option.vote_count}
                 </span>
               </span>
@@ -101,7 +101,7 @@ export default function PollCard({ poll, author, membersById, canDelete, canEdit
         })}
       </div>
 
-      <p className="mt-3 font-geist-mono text-xs text-nyx-muted">
+      <p className="mt-3 text-xs text-nyx-muted">
         {total} vote{total === 1 ? '' : 's'}
         {poll.my_vote_option_id === null ? ' · tap an option to vote' : ' · tap another option to change your vote'}
       </p>
