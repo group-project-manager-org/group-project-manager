@@ -1,6 +1,6 @@
 'use client';
 
-import { use, useCallback, useEffect, useMemo, useRef, type ReactNode } from 'react';
+import { use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { Card, ErrorBanner, LoadingBlock } from '@/components/ui';
 import { ProjectProvider, type ProjectContextValue } from '@/components/project/ProjectContext';
@@ -29,10 +29,14 @@ export default function ProjectLayout({
   const id = parseId(rawId);
   const { data: project, loading, error, reload } = useProject(id);
   const subscribe = useProjectRealtime(id, project !== null);
+  const [tabStat, setTabStat] = useState<string | null>(null);
 
   const ctx = useMemo<ProjectContextValue | null>(
-    () => (project ? { project, members: project.members, myRole: project.my_role, reload, subscribe } : null),
-    [project, reload, subscribe],
+    () =>
+      project
+        ? { project, members: project.members, myRole: project.my_role, reload, subscribe, tabStat, setTabStat }
+        : null,
+    [project, reload, subscribe, tabStat],
   );
 
   let body: ReactNode;

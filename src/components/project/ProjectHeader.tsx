@@ -10,7 +10,7 @@ import MembersModal from './MembersModal';
 import { useProjectContext } from './ProjectContext';
 
 export default function ProjectHeader() {
-  const { project, reload } = useProjectContext();
+  const { project, reload, tabStat } = useProjectContext();
   const router = useRouter();
   const [membersOpen, setMembersOpen] = useState(false);
 
@@ -31,7 +31,14 @@ export default function ProjectHeader() {
         <div className="min-w-0">
           <h1 className="truncate font-display text-4xl uppercase leading-tight sm:text-5xl">{project.project_name}</h1>
           {project.description && <p className="mt-1 max-w-2xl text-sm text-nyx-muted">{project.description}</p>}
-          <DueBadge date={project.due_date} className="mt-2" />
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <DueBadge date={project.due_date} />
+            {tabStat && (
+              <span aria-live="polite" className="font-geist-mono text-xs tabular-nums text-nyx-muted">
+                {tabStat}
+              </span>
+            )}
+          </div>
         </div>
 
         <div className="flex items-center gap-3">

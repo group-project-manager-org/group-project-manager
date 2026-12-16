@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import NoteCard, { NoteEditor } from '@/components/notes/NoteCard'
-import { useProjectContext } from '@/components/project/ProjectContext'
+import { useProjectContext, useTabStat } from '@/components/project/ProjectContext'
 import { AddButton, ConfirmDialog, EmptyState, ErrorBanner, LoadingBlock } from '@/components/ui'
 import { useActor } from '@/hooks/useActor'
 import { useAsync } from '@/hooks/useAsync'
@@ -19,6 +19,7 @@ export default function NotesPage() {
     const api = useNoteApi()
 
     const { data, loading, error, reload, setData } = useAsync(() => api.listNotes(), [project.id], true)
+    useTabStat(data ? `${data.length} note${data.length === 1 ? '' : 's'}` : null)
     useRealtime(['notes'], reload)
     const notes = data ? [...data].sort(byPinnedThenNewest) : null
 

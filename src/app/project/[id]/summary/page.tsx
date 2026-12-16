@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { RiSparkling2Line } from 'react-icons/ri'
-import { useProjectContext } from '@/components/project/ProjectContext'
+import { useProjectContext, useTabStat } from '@/components/project/ProjectContext'
 import { Avatar, Button, Card, EmptyState, ErrorBanner, timeAgo } from '@/components/ui'
 import { FEATURE_AI_SUMMARY } from '@/hooks/flags'
 import { USE_MOCKS } from '@/hooks/mocks'
@@ -11,6 +11,7 @@ import { getMemberSummaries, type MemberSummariesResponse } from '@/lib/api'
 
 export default function SummaryPage() {
     const { project, members } = useProjectContext()
+    useTabStat(`${members.length} member${members.length === 1 ? '' : 's'}`)
     const [result, setResult] = useState<MemberSummariesResponse | null>(null)
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState<unknown>(null)

@@ -11,7 +11,7 @@ import {
 } from 'react-icons/ri'
 import DropZone from '@/components/files/DropZone'
 import FileIcon from '@/components/files/FileIcon'
-import { useProjectContext } from '@/components/project/ProjectContext'
+import { useProjectContext, useTabStat } from '@/components/project/ProjectContext'
 import {
     AddButton,
     Button,
@@ -62,6 +62,12 @@ export default function FilesPage() {
     const { data: files, loading, error, reload, setData } = useAsync(() => api.listFiles(), [project.id], true)
     const folderState = useAsync(() => api.listFolders(), [project.id], true)
     const folders = folderState.data ?? []
+    // Whole-project totals, not just the open folder.
+    useTabStat(
+        files && folderState.data
+            ? `${folders.length} folder${folders.length === 1 ? '' : 's'}, ${files.length} file${files.length === 1 ? '' : 's'}`
+            : null,
+    )
     useRealtime(['files'], () => {
         void reload()
         void folderState.reload()

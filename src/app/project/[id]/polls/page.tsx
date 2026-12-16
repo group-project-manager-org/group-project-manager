@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react'
 import CreatePollModal from '@/components/polls/CreatePollModal'
 import PollCard from '@/components/polls/PollCard'
-import { useProjectContext } from '@/components/project/ProjectContext'
+import { useProjectContext, useTabStat } from '@/components/project/ProjectContext'
 import { AddButton, ConfirmDialog, EmptyState, ErrorBanner, LoadingBlock } from '@/components/ui'
 import { useActor } from '@/hooks/useActor'
 import { useAsync } from '@/hooks/useAsync'
@@ -36,6 +36,7 @@ export default function PollsPage() {
         [project.id, actor?.user_id],
         actor !== null,
     )
+    useTabStat(polls ? `${polls.length} poll${polls.length === 1 ? '' : 's'}` : null)
     useRealtime(['votes'], reload)
 
     const [createOpen, setCreateOpen] = useState(false)

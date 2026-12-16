@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import TaskCard from '@/components/TaskCard'
 import TaskFormModal from '@/components/tasks/TaskFormModal'
-import { useProjectContext } from '@/components/project/ProjectContext'
+import { useProjectContext, useTabStat } from '@/components/project/ProjectContext'
 import {
     AddButton,
     ConfirmDialog,
@@ -44,6 +44,7 @@ export default function TasksPage() {
     const searchParams = useSearchParams()
 
     const { data: tasks, loading, error, reload, setData } = useAsync(() => api.listTasks(), [project.id], true)
+    useTabStat(tasks ? `${tasks.filter((t) => t.status === 'done').length}/${tasks.length} tasks done` : null)
     useRealtime(['tasks', 'comments'], reload)
 
     const [filter, setFilter] = useState<Filter>('all')
