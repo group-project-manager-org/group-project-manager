@@ -14,9 +14,12 @@ export const NOTE_COLORS: { key: NoteColor; label: string; card: string }[] = [
 ];
 const colorMeta = (c: NoteColor) => NOTE_COLORS.find((x) => x.key === c) ?? NOTE_COLORS[0];
 
-/** Square-ish paper with a darker adhesive strip at the top and a corner that lifts off the board. */
+/**
+ * Paper that grows with its text, with the adhesive flap across the top: a darker band
+ * with a crease line under it. The bottom shadow makes the free corner look lifted.
+ */
 const STICKY =
-  'relative aspect-square rounded-[2px] bg-[linear-gradient(to_bottom,rgba(0,0,0,0.06),rgba(0,0,0,0)_2.25rem)] p-5 pt-6 shadow-[0_1px_2px_rgba(0,0,0,0.12),0_14px_20px_-12px_rgba(0,0,0,0.35)] transition-transform duration-200 ease-out';
+  "relative mb-6 flex break-inside-avoid flex-col rounded-[2px] px-5 pb-4 pt-9 shadow-[0_1px_2px_rgba(0,0,0,0.12),0_14px_20px_-12px_rgba(0,0,0,0.35)] transition-transform duration-200 ease-out before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-5 before:bg-black/[0.07] before:shadow-[0_1px_0_rgba(0,0,0,0.08),0_2px_0_rgba(255,255,255,0.35)] before:content-['']";
 
 // A small, stable tilt per note so the board looks hand-placed.
 const TILTS = ['-rotate-[1.5deg]', 'rotate-[1deg]', '-rotate-[0.5deg]', 'rotate-[1.75deg]', 'rotate-0', '-rotate-[1deg]'];
@@ -70,7 +73,7 @@ export function NoteEditor({
   }
 
   return (
-    <div className={cx(STICKY, 'flex flex-col gap-3', colorMeta(color).card)}>
+    <div className={cx(STICKY, 'gap-3', colorMeta(color).card)}>
       <textarea
         ref={ref}
         rows={4}
@@ -145,7 +148,7 @@ export default function NoteCard({ note, isMine, canDelete, onTogglePin, onSave,
   }
 
   return (
-    <article className={cx(STICKY, 'group flex flex-col gap-3 hover:rotate-0 hover:scale-[1.02] focus-within:rotate-0', tiltFor(note.id), colorMeta(note.color).card)}>
+    <article className={cx(STICKY, 'group gap-3 hover:rotate-0 hover:scale-[1.02] focus-within:rotate-0', tiltFor(note.id), colorMeta(note.color).card)}>
       <div className="flex items-start gap-2">
         {isMine ? (
           <button

@@ -64,8 +64,9 @@ export default function NotesPage() {
             />
         )
     } else {
+        // Columns pack notes of different heights with no gaps (fills top to bottom, then across).
         body = (
-            <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="gap-6 sm:columns-2 lg:columns-3">
                 {newNote}
                 {(notes ?? []).map((note) => (
                     <NoteCard
