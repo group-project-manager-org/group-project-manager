@@ -3,9 +3,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Avatar, Badge, Button, ErrorBanner, Modal, Spinner, cx } from '@/components/ui';
 import { useActor } from '@/hooks/useActor';
-import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useProjectActions } from '@/hooks/useProjectActions';
-import type { UserSearchResult } from '@/lib/api';
+import { useUserSearch } from '@/hooks/useUserSearch';
 import type { ID, Invitation, Member, ProjectSummary } from '@/lib/types';
 
 export interface MembersModalProps {
@@ -187,33 +186,12 @@ function InviteForm({
   pendingIds: Set<string>;
   onInvited: (inv: Invitation) => void;
 }) {
-  const { inviteByEmail, searchUsers } = useProjectActions();
+  const { inviteByEmail } = useProjectActions();
   const [email, setEmail] = useState('');
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const [invited, setInvited] = useState<string | null>(null);
-
-  const [results, setResults] = useState<UserSearchResult[]>([]);
-  const [searching, setSearching] = useState(false);
-  const query = useDebouncedValue(email.trim().toLowerCase(), 300);
-
-  useEffect(() => {
-    if (query.length < 3) {
-      setResults([]);
-      setSearching(false);
-      return;
-    }
-    let stale = false;
-    setSearching(true);
-    searchUsers(query)
-      .then((r) => !stale && setResults(r))
-      // Search is only a convenience; typing the full email and pressing Invite still works.
-      .catch(() => !stale && setResults([]))
-      .finally(() => !stale && setSearching(false));
-    return () => {
-      stale = true;
-    };
-  }, [query, searchUsers]);
+  const { results, searching, clear } = useUserSearch(email);
 
   const memberIds = new Set(project.members.map((m) => m.user_id));
   const suggestions = results.filter((r) => !memberIds.has(r.user_id) && !pendingIds.has(r.user_id));
@@ -230,7 +208,7 @@ function InviteForm({
     try {
       const inv = await inviteByEmail(project.id, value);
       setEmail('');
-      setResults([]);
+      clear();
       setInvited(inv.invitee_name);
       onInvited(inv);
     } catch (e) {

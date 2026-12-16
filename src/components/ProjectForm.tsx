@@ -13,6 +13,8 @@ export interface ProjectFormValues {
 export interface ProjectFormProps {
   initial?: Partial<ProjectFormValues>;
   submitLabel: string;
+  /** Extra fields shown above the submit button (e.g. members on create). */
+  children?: React.ReactNode;
   /** Save the values. Throw to show the error above the button. */
   onSubmit: (values: { project_name: string; description: string | null; due_date: string }) => Promise<void>;
 }
@@ -28,7 +30,7 @@ const INPUT =
 const BAD_DATE = "That date doesn't exist. Check the day and month (e.g. there's no 31 February).";
 
 /** Name / description / due date form used by the create and edit pages. */
-export default function ProjectForm({ initial, submitLabel, onSubmit }: ProjectFormProps) {
+export default function ProjectForm({ initial, submitLabel, children, onSubmit }: ProjectFormProps) {
   const [values, setValues] = useState<ProjectFormValues>({
     project_name: initial?.project_name ?? '',
     description: initial?.description ?? '',
@@ -127,9 +129,11 @@ export default function ProjectForm({ initial, submitLabel, onSubmit }: ProjectF
           onBlur={(e) => e.target.validity.badInput && setErrors((er) => ({ ...er, due_date: BAD_DATE }))}
           aria-invalid={!!errors.due_date}
           aria-describedby={errors.due_date ? 'project-due-error' : undefined}
-          className={cx(INPUT, '[color-scheme:dark]', errors.due_date ? 'border-nyx-danger' : 'border-nyx-border')}
+          className={cx(INPUT, errors.due_date ? 'border-nyx-danger' : 'border-nyx-border')}
         />
       </Field>
+
+      {children}
 
       <ErrorBanner error={submitError} />
 
