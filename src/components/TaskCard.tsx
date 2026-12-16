@@ -79,7 +79,7 @@ export default function TaskCard({
     <div
       id={`task-${task.id}`}
       className={cx(
-        'relative flex scroll-mt-24 flex-col gap-3 py-6 pl-12 pr-4',
+        'relative flex scroll-mt-24 flex-col py-6 pl-12 pr-4',
         highlighted && 'ring-2 ring-nyx-ink ring-offset-4 ring-offset-nyx-bg',
       )}
     >
@@ -97,33 +97,44 @@ export default function TaskCard({
         </span>
       ))}
 
+      {/* Handwriting on a 24px grid: every row is a multiple of 24px tall, so text sits on the rules. */}
       <div className="relative flex items-start gap-2">
-        <h3 className={cx('flex-1 break-words text-[15px] font-semibold leading-snug', isDone && 'text-nyx-muted line-through')}>
+        <h3 className={cx('flex-1 break-words font-hand text-[21px] leading-6', isDone ? 'text-nyx-muted line-through' : 'text-nyx-ink')}>
           {task.title}
         </h3>
         {canManage && (
-          <Menu
-            label={`Options for task "${task.title}"`}
-            items={[
-              { label: 'Edit', icon: <RiPencilLine />, onSelect: () => onEdit(task) },
-              { label: 'Delete', icon: <RiDeleteBinLine />, danger: true, onSelect: () => onDelete(task) },
-            ]}
-          />
+          <div className="-my-0.5">
+            <Menu
+              label={`Options for task "${task.title}"`}
+              items={[
+                { label: 'Edit', icon: <RiPencilLine />, onSelect: () => onEdit(task) },
+                { label: 'Delete', icon: <RiDeleteBinLine />, danger: true, onSelect: () => onDelete(task) },
+              ]}
+            />
+          </div>
         )}
       </div>
 
-      <div className="relative flex flex-wrap items-center gap-1.5">
-        <StatusBadge status={task.status} onChange={(s) => onStatusChange(task, s)} />
-        <PriorityTag priority={task.priority} />
-        {task.due_date && <DueBadge date={task.due_date} calmTone="muted" />}
+      <div className="relative flex flex-wrap items-center gap-x-1.5">
+        <span className="flex h-6 items-center">
+          <StatusBadge status={task.status} onChange={(s) => onStatusChange(task, s)} />
+        </span>
+        <span className="flex h-6 items-center">
+          <PriorityTag priority={task.priority} />
+        </span>
+        {task.due_date && (
+          <span className="flex h-6 items-center">
+            <DueBadge date={task.due_date} calmTone="muted" />
+          </span>
+        )}
       </div>
 
       {task.description && (
-        <p className="relative line-clamp-3 whitespace-pre-wrap break-words text-[12.5px] leading-snug text-nyx-muted">{task.description}</p>
+        <p className="relative line-clamp-3 whitespace-pre-wrap break-words font-hand text-[18px] leading-6 text-nyx-ink">{task.description}</p>
       )}
 
-      <div className="relative flex items-center gap-2 text-[12px]">
-        <span className="text-[10.5px] uppercase tracking-wide text-nyx-muted">Assigned to</span>
+      <div className="relative flex h-6 items-center gap-2 font-hand text-[18px] text-nyx-ink">
+        <span className="text-nyx-text/70">Assigned to</span>
         {task.assignee_id ? (
           <span className="flex min-w-0 items-center gap-1.5">
             <Avatar
@@ -132,13 +143,13 @@ export default function TaskCard({
               seed={task.assignee_id}
               size="xs"
             />
-            <span className="truncate text-nyx-text">
+            <span className="truncate">
               {assignee?.display_name ?? 'Former member'}
-              {task.assignee_id === myUserId && <span className="text-nyx-muted"> (you)</span>}
+              {task.assignee_id === myUserId && <span className="text-nyx-text/70"> (you)</span>}
             </span>
           </span>
         ) : (
-          <span className="text-nyx-muted">Unassigned</span>
+          <span>Unassigned</span>
         )}
       </div>
 
@@ -146,8 +157,8 @@ export default function TaskCard({
         <SubtaskList task={task} canDelete={canManage} onChange={(subtasks) => onTaskChange({ ...task, subtasks })} />
       </div>
 
-      <div className="relative flex items-center justify-between gap-2 border-t border-nyx-ink/10 pt-3">
-        <span className="flex min-w-0 items-center gap-1.5 text-[11px] text-nyx-muted" title={`Created by ${task.created_by_name}`}>
+      <div className="relative mt-6 flex h-6 items-center justify-between gap-2">
+        <span className="flex min-w-0 items-center gap-1.5 font-hand text-[17px] text-nyx-text/80" title={`Created by ${task.created_by_name}`}>
           <Avatar name={task.created_by_name} imageUrl={creator?.image_url} seed={task.created_by} size="xs" />
           <span className="truncate">{task.created_by_name}</span>
         </span>
@@ -157,8 +168,8 @@ export default function TaskCard({
           aria-expanded={showComments}
           aria-controls={`task-${task.id}-comments`}
           className={cx(
-            'shrink-0 rounded-lg px-2.5 py-1 text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink',
-            showComments ? 'bg-nyx-ink/20 text-nyx-ink' : 'bg-nyx-menu text-nyx-text hover:bg-nyx-border',
+            'shrink-0 rounded-lg px-2.5 py-0.5 text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink',
+            showComments ? 'bg-nyx-ink/20 text-nyx-ink' : 'bg-nyx-ink/5 text-nyx-text hover:bg-nyx-ink/10',
           )}
         >
           <span aria-hidden>💬</span> {task.comment_count}
@@ -167,7 +178,7 @@ export default function TaskCard({
       </div>
 
       {showComments && (
-        <div id={`task-${task.id}-comments`} className="relative">
+        <div id={`task-${task.id}-comments`} className="relative mt-3">
           <CommentsSection
             task={task}
             membersById={membersById}

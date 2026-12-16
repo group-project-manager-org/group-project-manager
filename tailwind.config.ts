@@ -16,6 +16,7 @@ const config: Config = {
       fontFamily: {
         // `font-geist-mono` — labels, badges, counts, dates (spec §7)
         "geist-mono": ["var(--font-geist-mono)", "ui-monospace", "monospace"],
+        hand: ["var(--font-hand)", "cursive"],
         display: ["var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
         "geist-sans": ["var(--font-geist-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
       },

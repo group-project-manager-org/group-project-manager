@@ -65,11 +65,11 @@ export default function SubtaskList({ task, canDelete, onChange }: SubtaskListPr
   }
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col">
       {subtasks.length > 0 && (
-        <div className="flex items-center gap-2">
+        <div className="flex h-6 items-center gap-2">
           <div
-            className="h-1.5 flex-1 overflow-hidden rounded-full bg-nyx-border"
+            className="h-1.5 flex-1 overflow-hidden rounded-full bg-nyx-ink/10"
             role="progressbar"
             aria-valuenow={pct}
             aria-valuemin={0}
@@ -78,24 +78,24 @@ export default function SubtaskList({ task, canDelete, onChange }: SubtaskListPr
           >
             <div className="h-full rounded-full bg-nyx-ink transition-all" style={{ width: `${pct}%` }} />
           </div>
-          <span className="text-[11px] text-nyx-muted">
+          <span className="font-hand text-[17px] text-nyx-text">
             {done}/{subtasks.length}
           </span>
         </div>
       )}
 
       {subtasks.length > 0 && (
-        <ul className="flex flex-col gap-1">
+        <ul className="flex flex-col">
           {subtasks.map((s) => (
-            <li key={s.id} className="group flex items-center gap-2 rounded-lg px-1 py-0.5 hover:bg-nyx-bg">
+            <li key={s.id} className="group flex min-h-6 items-start gap-2 rounded px-1 hover:bg-nyx-ink/5">
               <input
                 type="checkbox"
                 checked={s.done}
                 onChange={() => void toggle(s)}
                 aria-label={`Mark "${s.title}" as ${s.done ? 'not done' : 'done'}`}
-                className="h-3.5 w-3.5 shrink-0 cursor-pointer accent-nyx-ink"
+                className="mt-[5px] h-3.5 w-3.5 shrink-0 cursor-pointer accent-nyx-ink"
               />
-              <span className={cx('flex-1 break-words text-[12.5px]', s.done ? 'text-nyx-muted line-through' : 'text-nyx-text')}>
+              <span className={cx('flex-1 break-words font-hand text-[18px] leading-6', s.done ? 'text-nyx-muted line-through' : 'text-nyx-ink')}>
                 {s.title}
               </span>
               {canDelete && (
@@ -114,7 +114,7 @@ export default function SubtaskList({ task, canDelete, onChange }: SubtaskListPr
       )}
 
       {showInput ? (
-        <form onSubmit={add} className="flex gap-1.5">
+        <form onSubmit={add} className="flex h-6 gap-1.5">
           <input
             autoFocus
             value={draft}
@@ -123,7 +123,7 @@ export default function SubtaskList({ task, canDelete, onChange }: SubtaskListPr
             onKeyDown={(e) => e.key === 'Escape' && (setShowInput(false), setDraft(''))}
             placeholder="New subtask…"
             aria-label="New subtask title"
-            className="min-w-0 flex-1 rounded-lg border border-nyx-border bg-nyx-bg px-2.5 py-1.5 text-[12px] text-nyx-text placeholder:text-nyx-muted outline-none focus:border-nyx-ink"
+            className="min-w-0 flex-1 rounded-lg border border-nyx-border bg-nyx-bg px-2.5 text-[12px] text-nyx-text placeholder:text-nyx-muted outline-none focus:border-nyx-ink"
           />
           <button
             type="submit"
@@ -137,7 +137,7 @@ export default function SubtaskList({ task, canDelete, onChange }: SubtaskListPr
         <button
           type="button"
           onClick={() => setShowInput(true)}
-          className="self-start rounded text-[11px] text-nyx-muted transition-colors hover:text-nyx-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
+          className="self-start rounded font-hand text-[17px] leading-6 text-nyx-text/70 transition-colors hover:text-nyx-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
         >
           + Add subtask
         </button>

@@ -1,7 +1,7 @@
 import {ClerkProvider} from "@clerk/nextjs";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Anton } from "next/font/google";
+import { Anton, Patrick_Hand } from "next/font/google";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -18,6 +18,9 @@ const geistMono = localFont({
 // Condensed display face for big uppercase headings.
 const display = Anton({ subsets: ["latin"], weight: "400", variable: "--font-display" });
 
+// Handwriting for the notebook-paper task cards.
+const hand = Patrick_Hand({ subsets: ["latin"], weight: "400", variable: "--font-hand" });
+
 export const metadata: Metadata = {
   title: "Group Project Manager",
   description: "A collaborative workspace with Clerk authentication.",
@@ -31,7 +34,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${display.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${display.variable} ${hand.variable} antialiased`}
       >
         <ClerkProvider>
           {children}
