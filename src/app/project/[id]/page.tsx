@@ -137,7 +137,7 @@ export default function TasksPage() {
                                 {section.label}
                                 <span className="font-sans text-sm font-semibold tabular-nums text-nyx-muted">{section.tasks.length}</span>
                             </h2>
-                            <div className="grid grid-cols-1 items-start gap-x-10 gap-y-12 px-3 pt-2 sm:grid-cols-2 xl:grid-cols-3">
+                            <div className="grid grid-cols-1 items-start gap-x-12 gap-y-14 px-3 pt-2 md:grid-cols-2">
                                 {section.tasks.map((t) => (
                                     <TaskCard
                                         key={t.id}

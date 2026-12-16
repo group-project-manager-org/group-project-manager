@@ -79,7 +79,7 @@ export default function TaskCard({
     <div
       id={`task-${task.id}`}
       className={cx(
-        'relative flex scroll-mt-24 flex-col py-6 pl-12 pr-4',
+        'relative flex scroll-mt-24 flex-col py-12 pl-16 pr-7',
         highlighted && 'ring-2 ring-nyx-ink ring-offset-4 ring-offset-nyx-bg',
       )}
     >
@@ -97,9 +97,9 @@ export default function TaskCard({
         </span>
       ))}
 
-      {/* Handwriting on a 24px grid: every row is a multiple of 24px tall, so text sits on the rules. */}
+      {/* Handwriting on a 32px grid: every row is a multiple of 32px tall, so text sits on the rules. */}
       <div className="relative flex items-start gap-2">
-        <h3 className={cx('flex-1 break-words font-hand text-[21px] leading-6', isDone ? 'text-nyx-muted line-through' : 'text-nyx-ink')}>
+        <h3 className={cx('flex-1 break-words font-hand text-[24px] leading-8', isDone ? 'text-nyx-muted line-through' : 'text-nyx-ink')}>
           {task.title}
         </h3>
         {canManage && (
@@ -116,24 +116,24 @@ export default function TaskCard({
       </div>
 
       <div className="relative flex flex-wrap items-center gap-x-1.5">
-        <span className="flex h-6 items-center">
+        <span className="flex h-8 items-center">
           <StatusBadge status={task.status} onChange={(s) => onStatusChange(task, s)} />
         </span>
-        <span className="flex h-6 items-center">
+        <span className="flex h-8 items-center">
           <PriorityTag priority={task.priority} />
         </span>
         {task.due_date && (
-          <span className="flex h-6 items-center">
+          <span className="flex h-8 items-center">
             <DueBadge date={task.due_date} calmTone="muted" />
           </span>
         )}
       </div>
 
       {task.description && (
-        <p className="relative line-clamp-3 whitespace-pre-wrap break-words font-hand text-[18px] leading-6 text-nyx-ink">{task.description}</p>
+        <p className="relative line-clamp-3 whitespace-pre-wrap break-words font-hand text-[20px] leading-8 text-nyx-ink">{task.description}</p>
       )}
 
-      <div className="relative flex h-6 items-center gap-2 font-hand text-[18px] text-nyx-ink">
+      <div className="relative flex h-8 items-center gap-2 font-hand text-[20px] text-nyx-ink">
         <span className="text-nyx-text/70">Assigned to</span>
         {task.assignee_id ? (
           <span className="flex min-w-0 items-center gap-1.5">
@@ -157,8 +157,8 @@ export default function TaskCard({
         <SubtaskList task={task} canDelete={canManage} onChange={(subtasks) => onTaskChange({ ...task, subtasks })} />
       </div>
 
-      <div className="relative mt-6 flex h-6 items-center justify-between gap-2">
-        <span className="flex min-w-0 items-center gap-1.5 font-hand text-[17px] text-nyx-text/80" title={`Created by ${task.created_by_name}`}>
+      <div className="relative mt-8 flex h-8 items-center justify-between gap-2">
+        <span className="flex min-w-0 items-center gap-1.5 font-hand text-[19px] text-nyx-text/80" title={`Created by ${task.created_by_name}`}>
           <Avatar name={task.created_by_name} imageUrl={creator?.image_url} seed={task.created_by} size="xs" />
           <span className="truncate">{task.created_by_name}</span>
         </span>
