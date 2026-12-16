@@ -77,12 +77,12 @@ export default function Home() {
   const hasProjects = !!projects && projects.length > 0;
 
   return (
-    <main className="min-h-screen text-nyx-text">
+    <main className="paper min-h-screen text-nyx-text">
       <AppNav />
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-20 pt-6 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:pt-10">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-20 pt-6 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:pt-10">
         <section className="flex flex-col items-start gap-6 lg:sticky lg:top-10 lg:self-start">
-          <h1 className="text-balance font-display text-[clamp(2.5rem,11vw,5.5rem)] uppercase leading-[0.92] lg:text-[clamp(4rem,7vw,6rem)]">
+          <h1 className="text-balance font-display text-[clamp(3rem,13vw,6.5rem)] uppercase leading-[0.95] lg:text-[clamp(5rem,8.5vw,8rem)]">
             Plan projects, assign work.
           </h1>
           {/* The empty state has its own add button. */}

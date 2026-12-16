@@ -2,22 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
-/* NYX is light-only: off-white paper background, black text. */
+/* NYX is light-only: white background, black text. The home page adds .paper. */
 :root {
-  --background: #d9d5d4; /* average colour of the paper photo, shown while it loads */
+  --background: #ffffff;
   --foreground: #0a0a0a;
   color-scheme: light;
 }
 
 body {
   color: var(--foreground);
-  /* Crumpled paper photo, supplied by the project owner. The file stacks the photo on a
-     vertically flipped copy, so it repeats down the page without a seam and scrolls with it. */
   background-color: var(--background);
-  background-image: url("/textures/paper.webp");
-  background-size: 100% auto;
-  background-repeat: repeat-y;
-  background-position: top center;
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -37,6 +31,16 @@ body {
 }
 
 @layer utilities {
+  .paper {
+    /* Crumpled paper photo, supplied by the project owner. The file stacks the photo on a
+       vertically flipped copy, so it repeats down the page without a seam and scrolls with it. */
+    background-color: #d9d5d4; /* average colour of the photo, shown while it loads */
+    background-image: url("/textures/paper.webp");
+    background-size: 100% auto;
+    background-repeat: repeat-y;
+    background-position: top center;
+  }
+
   .text-balance {
     text-wrap: balance;
   }

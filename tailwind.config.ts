@@ -24,7 +24,7 @@ const config: Config = {
         foreground: "var(--foreground)",
         // NYX design tokens: black and white. Red is only for errors and overdue dates.
         nyx: {
-          bg: "#F4F3F2", // light surface (inputs, swatches); the paper photo is on <body> in globals.css
+          bg: "#FFFFFF",
           card: "#ECEAE6",
           "card-alt": "#F0EEEB",
           menu: "#FAFAF9",
