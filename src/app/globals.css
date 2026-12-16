@@ -74,6 +74,24 @@ html.paper body {
     background-position: top center;
   }
 
+  /* Task cards: a torn-out sheet of ruled notebook paper (cream, blue rules, red margin,
+     punched holes). Like the sticky notes, an exception to the black-and-white palette. */
+  .notebook-paper {
+    background-color: #fdf8e8;
+    background-image:
+      radial-gradient(circle at 0.95rem 50%, #ffffff 0 4px, rgba(0, 0, 0, 0.14) 4px 5px, transparent 5.5px),
+      linear-gradient(to right, transparent 2.1rem, rgba(214, 69, 69, 0.45) 2.1rem, rgba(214, 69, 69, 0.45) calc(2.1rem + 1px), transparent calc(2.1rem + 1px)),
+      repeating-linear-gradient(to bottom, transparent 0 23px, rgba(70, 140, 200, 0.22) 23px 24px);
+    background-size: 100% 30px, 100% 100%, 100% 100%;
+    background-repeat: repeat-y, no-repeat, no-repeat;
+    background-position: 0 14px, 0 0, 0 10px;
+  }
+  /* Clear sticky tape with torn ends. */
+  .clear-tape {
+    background: linear-gradient(170deg, rgba(255, 255, 255, 0.75), rgba(232, 232, 226, 0.55) 55%, rgba(255, 255, 255, 0.7));
+    clip-path: polygon(0 8%, 4% 0, 96% 6%, 100% 0, 97% 25%, 100% 50%, 96% 75%, 100% 100%, 4% 94%, 0 100%, 3% 70%, 0 45%, 4% 22%);
+  }
+
   .text-balance {
     text-wrap: balance;
   }
