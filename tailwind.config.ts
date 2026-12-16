@@ -37,6 +37,11 @@ const config: Config = {
           "tone-1": "#E4E1DC",
           "tone-2": "#D5D2CC",
           "tone-3": "#B8B5AE",
+          // Sticky-note paper, the one place the app uses colour.
+          "sticky-yellow": "#FDF08A",
+          "sticky-pink": "#FFC6DD",
+          "sticky-green": "#CDEFB0",
+          "sticky-blue": "#BFE3F8",
         },
       },
     },
