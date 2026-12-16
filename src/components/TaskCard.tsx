@@ -115,7 +115,8 @@ export default function TaskCard({
         )}
       </div>
 
-      <div className="relative flex flex-wrap items-center gap-x-1.5">
+      {/* Pills, avatars and the progress bar sit midway between two rules; text sits on them. */}
+      <div className="relative -top-[9px] flex flex-wrap items-center gap-x-1.5">
         <span className="flex h-8 items-center">
           <StatusBadge status={task.status} onChange={(s) => onStatusChange(task, s)} />
         </span>
@@ -142,6 +143,7 @@ export default function TaskCard({
               imageUrl={assignee?.image_url}
               seed={task.assignee_id}
               size="xs"
+              className="relative -top-[9px]"
             />
             <span className="truncate">
               {assignee?.display_name ?? 'Former member'}
@@ -159,7 +161,7 @@ export default function TaskCard({
 
       <div className="relative mt-8 flex h-8 items-center justify-between gap-2">
         <span className="flex min-w-0 items-center gap-1.5 font-hand text-[19px] text-nyx-text/80" title={`Created by ${task.created_by_name}`}>
-          <Avatar name={task.created_by_name} imageUrl={creator?.image_url} seed={task.created_by} size="xs" />
+          <Avatar name={task.created_by_name} imageUrl={creator?.image_url} seed={task.created_by} size="xs" className="relative -top-[9px]" />
           <span className="truncate">{task.created_by_name}</span>
         </span>
         <button

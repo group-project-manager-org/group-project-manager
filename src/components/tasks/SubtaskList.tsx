@@ -67,7 +67,7 @@ export default function SubtaskList({ task, canDelete, onChange }: SubtaskListPr
   return (
     <div className="flex flex-col">
       {subtasks.length > 0 && (
-        <div className="flex h-8 items-center gap-2">
+        <div className="relative -top-[9px] flex h-8 items-center gap-2">
           <div
             className="h-1.5 flex-1 overflow-hidden rounded-full bg-nyx-ink/10"
             role="progressbar"
