@@ -64,7 +64,7 @@ export default function Home() {
         ))}
         {pastDue.length > 0 && (
           <>
-            <h2 className="mb-3 mt-10 font-display text-3xl uppercase leading-none text-nyx-muted">Past due</h2>
+            <h2 className="mb-3 mt-10 font-display text-3xl uppercase leading-none">Past due</h2>
             {pastDue.map((p) => (
               <GroupAssignment key={p.id} project={p} onDelete={remove} onMembersChanged={reload} />
             ))}
