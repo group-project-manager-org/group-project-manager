@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import Link from 'next/link';
 import { RiArrowRightUpLine } from 'react-icons/ri';
 import GroupAssignment from '@/components/GroupAssignment';
@@ -30,6 +31,12 @@ function AddLink() {
 }
 
 export default function Home() {
+  // Paper goes on <html> so it fills the whole window, behind the scrollbar too. Other pages stay white.
+  useEffect(() => {
+    document.documentElement.classList.add('paper');
+    return () => document.documentElement.classList.remove('paper');
+  }, []);
+
   const { data: projects, loading, error, reload, remove } = useMyProjects();
   const invitations = useMyInvitations();
 
@@ -77,7 +84,7 @@ export default function Home() {
   const hasProjects = !!projects && projects.length > 0;
 
   return (
-    <main className="paper min-h-screen text-nyx-text">
+    <main className="min-h-screen text-nyx-text">
       <AppNav />
 
       <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-20 pt-6 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:pt-10">
