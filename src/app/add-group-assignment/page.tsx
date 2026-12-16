@@ -13,7 +13,7 @@ export default function AddGroupAssignmentPage() {
     const { createProject } = useProjectActions()
 
     return (
-        <main className="min-h-screen bg-nyx-bg text-nyx-text">
+        <main className="min-h-screen text-nyx-text">
             <AppNav />
             <section className="mx-auto flex max-w-2xl flex-col gap-8 px-6 py-16">
                 <div className="space-y-2">

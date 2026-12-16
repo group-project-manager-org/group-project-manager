@@ -58,7 +58,7 @@ export default function ProjectLayout({
     );
   }
 
-  return <main className="min-h-screen bg-nyx-bg text-nyx-text">{body}</main>;
+  return <main className="min-h-screen text-nyx-text">{body}</main>;
 }
 
 /**

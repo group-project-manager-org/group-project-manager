@@ -64,7 +64,7 @@ export default function Home() {
         ))}
         {pastDue.length > 0 && (
           <>
-            <h2 className="mb-3 mt-10 font-display text-3xl uppercase leading-none text-nyx-danger">Past due</h2>
+            <h2 className="mb-3 mt-10 font-display text-3xl uppercase leading-none text-nyx-muted">Past due</h2>
             {pastDue.map((p) => (
               <GroupAssignment key={p.id} project={p} onDelete={remove} onMembersChanged={reload} />
             ))}
@@ -77,13 +77,14 @@ export default function Home() {
   const hasProjects = !!projects && projects.length > 0;
 
   return (
-    <main className="min-h-screen bg-nyx-bg text-nyx-text">
+    <main className="min-h-screen text-nyx-text">
       <AppNav />
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-20 pt-8 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:pt-14">
-        <section className="flex flex-col items-start gap-8 lg:sticky lg:top-10 lg:self-start">
-          <h1 className="text-balance font-display text-[clamp(3rem,11vw,5.5rem)] uppercase leading-[0.92] lg:text-[clamp(3.5rem,6vw,6rem)]">
-            Plan projects, assign work, and ship with confidence.
+      <div className="mx-auto max-w-7xl px-4 pb-20 pt-6 sm:px-6 lg:pt-10">
+        <section className="mb-10 flex flex-col items-start gap-6">
+          {/* One line at every width: the size follows the viewport. */}
+          <h1 className="whitespace-nowrap font-display text-[clamp(1.75rem,7.4vw,6rem)] uppercase leading-none">
+            Plan projects, assign work.
           </h1>
           {/* The empty state has its own add button. */}
           {(hasProjects || loading || !!error) && <AddLink />}
