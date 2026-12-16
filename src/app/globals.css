@@ -32,8 +32,8 @@ body {
 
 @layer utilities {
   .paper {
-    /* Crumpled paper photo, supplied by the project owner. The file stacks the photo on a
-       vertically flipped copy, so it repeats down the page without a seam and scrolls with it. */
+    /* Crumpled paper photo, supplied by the project owner. The file's top quarter cross-fades
+       out of its own bottom edge, so it repeats down the page without a seam and scrolls with it. */
     background-color: #d9d5d4; /* average colour of the photo, shown while it loads */
     background-image: url("/textures/paper.webp");
     background-size: 100% auto;
