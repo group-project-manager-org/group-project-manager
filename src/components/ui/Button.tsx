@@ -15,16 +15,16 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    'bg-gradient-to-br from-nyx-violet to-nyx-violet-dark text-white shadow-lg shadow-nyx-violet/30 hover:brightness-110',
+    'bg-nyx-ink text-white hover:bg-nyx-ink/85',
   ghost:
-    'border border-nyx-border bg-transparent text-slate-300 hover:border-nyx-violet hover:text-nyx-violet',
-  danger: 'bg-nyx-coral/15 text-nyx-coral border border-nyx-coral/40 hover:bg-nyx-coral/25',
+    'border border-nyx-border bg-transparent text-nyx-text hover:border-nyx-ink hover:text-nyx-ink',
+  danger: 'bg-nyx-danger/15 text-nyx-danger border border-nyx-danger/40 hover:bg-nyx-danger/25',
 };
 
 const SIZES: Record<Size, string> = {
-  sm: 'h-8 px-3 text-xs rounded-lg gap-1.5',
-  md: 'h-10 px-4 text-sm rounded-xl gap-2',
-  lg: 'h-14 px-6 text-lg rounded-xl gap-2',
+  sm: 'h-8 px-3.5 text-xs rounded-full gap-1.5',
+  md: 'h-10 px-5 text-sm rounded-full gap-2',
+  lg: 'h-14 px-7 text-lg rounded-full gap-2',
 };
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
@@ -39,7 +39,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       aria-busy={loading || undefined}
       className={cx(
         'inline-flex items-center justify-center font-semibold font-geist-mono transition-all',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet focus-visible:ring-offset-2 focus-visible:ring-offset-nyx-bg',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink focus-visible:ring-offset-2 focus-visible:ring-offset-nyx-bg',
         'disabled:cursor-not-allowed disabled:opacity-50',
         VARIANTS[variant],
         SIZES[size],

@@ -69,7 +69,7 @@ export default function Menu({ items, label = 'More options', align = 'right', c
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-nyx-menu hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet"
+        className="rounded-lg p-1.5 text-nyx-muted transition-colors hover:bg-nyx-menu hover:text-nyx-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
       >
         <BsThreeDotsVertical size={16} aria-hidden />
       </button>
@@ -78,7 +78,7 @@ export default function Menu({ items, label = 'More options', align = 'right', c
         <div
           role="menu"
           className={cx(
-            'absolute top-full z-30 mt-1 min-w-[10rem] rounded-xl border border-nyx-border bg-nyx-menu p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.55)]',
+            'absolute top-full z-30 mt-1 min-w-[10rem] rounded-xl border border-nyx-border bg-nyx-menu p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.12)]',
             align === 'right' ? 'right-0' : 'left-0',
           )}
         >
@@ -97,8 +97,8 @@ export default function Menu({ items, label = 'More options', align = 'right', c
                 'focus-visible:outline-none focus-visible:bg-nyx-border',
                 'disabled:cursor-not-allowed disabled:opacity-40',
                 item.danger
-                  ? 'text-nyx-coral hover:bg-nyx-coral/15'
-                  : 'text-slate-200 hover:bg-nyx-border',
+                  ? 'text-nyx-danger hover:bg-nyx-danger/15'
+                  : 'text-nyx-text hover:bg-nyx-border',
               )}
             >
               {item.icon && <span aria-hidden>{item.icon}</span>}

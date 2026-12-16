@@ -11,8 +11,13 @@ const SIZES = {
 } as const;
 export type AvatarSize = keyof typeof SIZES;
 
-// Only the four NYX accents (spec §7: no new colours).
-const PALETTE = ['bg-nyx-violet', 'bg-nyx-gold', 'bg-nyx-mint', 'bg-nyx-coral'] as const;
+// Grey ramp, each with a readable initials colour.
+const PALETTE = [
+  'bg-nyx-ink text-white',
+  'bg-nyx-muted text-white',
+  'bg-nyx-tone-2 text-nyx-text',
+  'bg-nyx-tone-3 text-nyx-text',
+] as const;
 
 function colorFor(seed: string): string {
   let hash = 0;
@@ -56,7 +61,7 @@ export default function Avatar({ name, imageUrl, seed, size = 'sm', ring = false
   }
 
   return (
-    <span role="img" aria-label={name} title={name} className={cx(base, colorFor(seed ?? name), 'text-nyx-bg')}>
+    <span role="img" aria-label={name} title={name} className={cx(base, colorFor(seed ?? name))}>
       {initials(name)}
     </span>
   );
@@ -89,7 +94,7 @@ export function AvatarStack({ people, max = 4, size = 'sm', className }: AvatarS
         <span
           title={people.slice(max).map((p) => p.display_name).join(', ')}
           className={cx(
-            'inline-flex shrink-0 items-center justify-center rounded-full bg-nyx-menu font-geist-mono text-slate-300 ring-2 ring-nyx-card',
+            'inline-flex shrink-0 items-center justify-center rounded-full bg-nyx-tone-1 font-geist-mono text-nyx-text ring-2 ring-nyx-card',
             SIZES[size],
           )}
         >

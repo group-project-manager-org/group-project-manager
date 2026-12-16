@@ -41,11 +41,11 @@ export default function DropZone({ onFiles, disabled, maxLabel }: DropZoneProps)
       onDrop={handleDrop}
       className={cx(
         'flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-colors',
-        over ? 'border-nyx-violet bg-nyx-violet/10' : 'border-nyx-border bg-nyx-card-alt',
+        over ? 'border-nyx-ink bg-nyx-ink/10' : 'border-nyx-border bg-nyx-card-alt',
       )}
     >
-      <RiUploadCloud2Line size={36} aria-hidden className={over ? 'text-nyx-violet' : 'text-nyx-muted'} />
-      <p className="text-sm text-slate-300">
+      <RiUploadCloud2Line size={36} aria-hidden className={over ? 'text-nyx-ink' : 'text-nyx-muted'} />
+      <p className="text-sm text-nyx-text">
         {over ? 'Drop to upload' : 'Drag files here to share them with your group'}
       </p>
       <Button variant="ghost" size="sm" onClick={() => inputRef.current?.click()} disabled={disabled}>

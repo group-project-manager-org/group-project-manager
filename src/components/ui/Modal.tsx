@@ -93,7 +93,7 @@ export default function Modal({ open, onClose, title, children, footer, size = '
         aria-labelledby={titleId}
         tabIndex={-1}
         className={cx(
-          'flex h-full w-full flex-col bg-nyx-menu text-slate-100 shadow-2xl outline-none',
+          'flex h-full w-full flex-col bg-nyx-menu text-nyx-text shadow-2xl outline-none',
           'sm:h-auto sm:max-h-[90vh] sm:rounded-2xl sm:border sm:border-nyx-border',
           WIDTHS[size],
         )}
@@ -107,7 +107,7 @@ export default function Modal({ open, onClose, title, children, footer, size = '
               type="button"
               onClick={onClose}
               aria-label="Close dialog"
-              className="rounded-lg p-1 text-slate-400 hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet"
+              className="rounded-lg p-1 text-nyx-muted hover:text-nyx-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
             >
               ✕
             </button>

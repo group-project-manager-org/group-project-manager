@@ -4,10 +4,11 @@ import { cx } from './cx';
 export type BadgeTone = 'violet' | 'gold' | 'mint' | 'coral' | 'muted';
 
 export const TONES: Record<BadgeTone, string> = {
-  violet: 'bg-nyx-violet/15 text-nyx-violet border-nyx-violet/40',
-  gold: 'bg-nyx-gold/15 text-nyx-gold border-nyx-gold/40',
-  mint: 'bg-nyx-mint/15 text-nyx-mint border-nyx-mint/40',
-  coral: 'bg-nyx-coral/15 text-nyx-coral border-nyx-coral/40',
+  // Legacy key names; black and white now: outline, grey fill, solid black, red.
+  violet: 'bg-transparent text-nyx-ink border-nyx-ink',
+  gold: 'bg-nyx-tone-1 text-nyx-ink border-nyx-tone-1',
+  mint: 'bg-nyx-ink text-white border-nyx-ink',
+  coral: 'bg-nyx-danger/10 text-nyx-danger border-nyx-danger/40',
   muted: 'bg-transparent text-nyx-muted border-nyx-border',
 };
 

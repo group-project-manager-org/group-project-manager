@@ -26,4 +26,4 @@ export function formatBytes(bytes: number): string {
 
 /** Shared classes for text inputs, textareas and selects on dark backgrounds. */
 export const FIELD_CLASS =
-  'w-full rounded-lg border border-nyx-border bg-nyx-bg px-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition-colors focus:border-nyx-violet [color-scheme:dark]';
+  'w-full rounded-lg border border-nyx-border bg-nyx-bg px-3 py-2.5 text-sm text-nyx-text placeholder:text-nyx-muted outline-none transition-colors focus:border-nyx-ink';

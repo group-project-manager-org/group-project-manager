@@ -30,7 +30,7 @@ interface Upload {
 }
 
 const ICON_BUTTON =
-    'rounded-lg p-2 text-slate-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet disabled:opacity-40'
+    'rounded-lg p-2 text-nyx-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink disabled:opacity-40'
 
 export default function FilesPage() {
     const { project, myRole } = useProjectContext()
@@ -99,7 +99,7 @@ export default function FilesPage() {
         list = (
             <Card className="divide-y divide-nyx-border overflow-hidden">
                 {uploads.map((u) => (
-                    <div key={u.key} className="flex items-center gap-3 px-4 py-3 text-sm text-slate-400">
+                    <div key={u.key} className="flex items-center gap-3 px-4 py-3 text-sm text-nyx-muted">
                         <Spinner size="sm" label={`Uploading ${u.name}`} />
                         <span className="min-w-0 flex-1 truncate">{u.name}</span>
                         <span className="font-geist-mono text-xs">{formatBytes(u.size)} · uploading…</span>
@@ -111,7 +111,7 @@ export default function FilesPage() {
                         <div key={f.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 sm:flex-nowrap">
                             <FileIcon fileName={f.file_name} mime={f.mime_type} />
                             <div className="min-w-0 flex-1">
-                                <p className="truncate text-sm text-slate-100" title={f.file_name}>
+                                <p className="truncate text-sm text-nyx-text" title={f.file_name}>
                                     {f.file_name}
                                 </p>
                                 <p className="font-geist-mono text-[11px] text-nyx-muted">
@@ -125,7 +125,7 @@ export default function FilesPage() {
                                     disabled={downloadingId === f.id}
                                     aria-label={`Download ${f.file_name}`}
                                     title="Download"
-                                    className={`${ICON_BUTTON} hover:bg-nyx-menu hover:text-nyx-violet`}
+                                    className={`${ICON_BUTTON} hover:bg-nyx-menu hover:text-nyx-ink`}
                                 >
                                     {downloadingId === f.id ? <Spinner size="sm" /> : <RiDownload2Line size={18} aria-hidden />}
                                 </button>
@@ -135,7 +135,7 @@ export default function FilesPage() {
                                         onClick={() => setDeleting(f)}
                                         aria-label={`Delete ${f.file_name}`}
                                         title="Delete"
-                                        className={`${ICON_BUTTON} hover:bg-nyx-coral/15 hover:text-nyx-coral`}
+                                        className={`${ICON_BUTTON} hover:bg-nyx-danger/15 hover:text-nyx-danger`}
                                     >
                                         <RiDeleteBinLine size={18} aria-hidden />
                                     </button>

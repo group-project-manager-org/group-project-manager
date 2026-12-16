@@ -45,7 +45,7 @@ export default function TaskCard({
       id={`task-${task.id}`}
       className={cx(
         'flex scroll-mt-24 flex-col gap-3 p-4 transition-shadow',
-        highlighted && 'ring-2 ring-nyx-gold ring-offset-2 ring-offset-nyx-bg',
+        highlighted && 'ring-2 ring-nyx-ink ring-offset-2 ring-offset-nyx-bg',
       )}
     >
       <div className="flex items-start gap-2">
@@ -70,7 +70,7 @@ export default function TaskCard({
       </div>
 
       {task.description && (
-        <p className="line-clamp-3 whitespace-pre-wrap break-words text-[12.5px] leading-snug text-slate-400">{task.description}</p>
+        <p className="line-clamp-3 whitespace-pre-wrap break-words text-[12.5px] leading-snug text-nyx-muted">{task.description}</p>
       )}
 
       <div className="flex items-center gap-2 text-[12px]">
@@ -83,7 +83,7 @@ export default function TaskCard({
               seed={task.assignee_id}
               size="xs"
             />
-            <span className="truncate text-slate-200">
+            <span className="truncate text-nyx-text">
               {assignee?.display_name ?? 'Former member'}
               {task.assignee_id === myUserId && <span className="text-nyx-muted"> (you)</span>}
             </span>
@@ -106,8 +106,8 @@ export default function TaskCard({
           aria-expanded={showComments}
           aria-controls={`task-${task.id}-comments`}
           className={cx(
-            'shrink-0 rounded-lg px-2.5 py-1 font-geist-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet',
-            showComments ? 'bg-nyx-violet/20 text-nyx-violet' : 'bg-nyx-menu text-nyx-text hover:bg-nyx-border',
+            'shrink-0 rounded-lg px-2.5 py-1 font-geist-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink',
+            showComments ? 'bg-nyx-ink/20 text-nyx-ink' : 'bg-nyx-menu text-nyx-text hover:bg-nyx-border',
           )}
         >
           <span aria-hidden>💬</span> {task.comment_count}

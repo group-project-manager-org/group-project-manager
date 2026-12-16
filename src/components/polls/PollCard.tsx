@@ -22,7 +22,7 @@ export default function PollCard({ poll, author, canDelete, voting, onVote, onDe
     <Card className="p-5">
       <div className="mb-4 flex items-start gap-3">
         <div className="min-w-0 flex-1">
-          <h3 className="break-words text-[15px] font-semibold text-slate-100">{poll.question}</h3>
+          <h3 className="break-words text-[15px] font-semibold text-nyx-text">{poll.question}</h3>
           <p className="mt-1 flex items-center gap-1.5 text-[11px] text-nyx-muted">
             <Avatar name={author?.display_name ?? 'Former member'} imageUrl={author?.image_url} seed={poll.user_id} size="xs" />
             {author?.display_name ?? 'Former member'} · {timeAgo(poll.created_at)}
@@ -50,23 +50,23 @@ export default function PollCard({ poll, author, canDelete, voting, onVote, onDe
               onClick={() => !mine && onVote(poll, option.id)}
               className={cx(
                 'relative w-full overflow-hidden rounded-xl border px-4 py-3 text-left text-sm transition-colors',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet disabled:cursor-wait',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink disabled:cursor-wait',
                 mine
-                  ? 'border-nyx-violet text-slate-100'
-                  : 'border-nyx-border text-slate-300 hover:border-nyx-violet/60 hover:text-slate-100',
+                  ? 'border-nyx-ink text-nyx-text'
+                  : 'border-nyx-border text-nyx-text hover:border-nyx-ink/60 hover:text-nyx-text',
               )}
             >
               <span
                 aria-hidden
-                className={cx('absolute inset-y-0 left-0 transition-all duration-500', mine ? 'bg-nyx-violet/30' : 'bg-nyx-border/60')}
+                className={cx('absolute inset-y-0 left-0 transition-all duration-500', mine ? 'bg-nyx-ink/30' : 'bg-nyx-border/60')}
                 style={{ width: `${pct}%` }}
               />
               <span className="relative flex items-center justify-between gap-3">
                 <span className="flex min-w-0 items-center gap-2">
-                  {mine && <span className="text-nyx-violet" aria-hidden>✦</span>}
+                  {mine && <span className="text-nyx-ink" aria-hidden>✦</span>}
                   <span className="break-words">{option.option_name}</span>
                 </span>
-                <span className="shrink-0 font-geist-mono text-xs text-slate-400">
+                <span className="shrink-0 font-geist-mono text-xs text-nyx-muted">
                   {pct}% · {option.vote_count}
                 </span>
               </span>

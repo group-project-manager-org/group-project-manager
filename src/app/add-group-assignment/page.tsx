@@ -13,12 +13,12 @@ export default function AddGroupAssignmentPage() {
     const { createProject } = useProjectActions()
 
     return (
-        <main className="min-h-screen bg-nyx-bg text-slate-100">
+        <main className="min-h-screen bg-nyx-bg text-nyx-text">
             <AppNav />
             <section className="mx-auto flex max-w-2xl flex-col gap-8 px-6 py-16">
                 <div className="space-y-2">
-                    <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">New Group Assignment</h1>
-                    <p className="text-slate-400">
+                    <h1 className="font-display text-5xl uppercase leading-none sm:text-6xl">New Group Assignment</h1>
+                    <p className="text-nyx-muted">
                         Fill in the details below. You can add your group members once it&apos;s created.
                     </p>
                 </div>

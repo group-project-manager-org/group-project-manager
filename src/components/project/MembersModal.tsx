@@ -103,7 +103,7 @@ function MemberRow({
 
       {confirming && (
         <div className="mt-2.5 flex flex-wrap items-center justify-end gap-2 border-t border-nyx-border pt-2.5">
-          <span className="mr-auto text-xs text-slate-300">
+          <span className="mr-auto text-xs text-nyx-text">
             {canLeave
               ? "Leave this project? You'll lose access until the owner invites you again."
               : `Remove ${member.display_name} from this project?`}
@@ -247,7 +247,7 @@ function InviteForm({
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-2">
-      <label htmlFor="member-email" className="text-sm font-medium text-slate-300">
+      <label htmlFor="member-email" className="text-sm font-medium text-nyx-text">
         Invite a member by email
       </label>
       <div className="flex gap-2">
@@ -263,7 +263,7 @@ function InviteForm({
               setError(null);
               setInvited(null);
             }}
-            className="w-full rounded-lg border border-nyx-border bg-nyx-bg px-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition-colors focus:border-nyx-violet"
+            className="w-full rounded-lg border border-nyx-border bg-nyx-bg px-3 py-2.5 text-sm text-nyx-text placeholder:text-nyx-muted outline-none transition-colors focus:border-nyx-ink"
           />
           {searching && <Spinner size="sm" className="absolute right-3 top-3" label="Searching" />}
         </div>
@@ -280,14 +280,14 @@ function InviteForm({
                 type="button"
                 disabled={sending}
                 onClick={() => void invite(u.email)}
-                className="flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-nyx-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet disabled:opacity-50"
+                className="flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-nyx-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink disabled:opacity-50"
               >
                 <Avatar name={u.display_name} imageUrl={u.image_url} seed={u.user_id} size="sm" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm">{u.display_name}</span>
                   <span className="block truncate font-geist-mono text-[11px] text-nyx-muted">{u.email}</span>
                 </span>
-                <span className="font-geist-mono text-xs text-nyx-violet">+ Invite</span>
+                <span className="font-geist-mono text-xs text-nyx-ink">+ Invite</span>
               </button>
             </li>
           ))}
@@ -296,7 +296,7 @@ function InviteForm({
 
       <ErrorBanner error={error} />
       {invited && (
-        <p role="status" className="font-geist-mono text-xs text-nyx-mint">
+        <p role="status" className="font-geist-mono text-xs text-nyx-ink">
           {invited} has been invited. They&apos;ll join once they accept.
         </p>
       )}

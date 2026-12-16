@@ -16,25 +16,27 @@ const config: Config = {
       fontFamily: {
         // `font-geist-mono` — labels, badges, counts, dates (spec §7)
         "geist-mono": ["var(--font-geist-mono)", "ui-monospace", "monospace"],
+        display: ["var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
         "geist-sans": ["var(--font-geist-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
-        // NYX design tokens (spec §7)
+        // NYX design tokens: black and white. Red is only for errors and overdue dates.
         nyx: {
-          bg: "#0B0817",
-          card: "#161229",
-          "card-alt": "#13102A",
-          menu: "#1E1838",
-          border: "#2C2650",
-          violet: "#8B6FFF",
-          "violet-dark": "#6a4ee0",
-          gold: "#F4D58D",
-          mint: "#6EE7B7",
-          coral: "#FF8A65",
-          text: "#ECE7FF",
-          muted: "#8A82B0",
+          bg: "#FFFFFF",
+          card: "#F3F3F1",
+          "card-alt": "#F7F7F5",
+          menu: "#FFFFFF",
+          border: "#DEDEDA",
+          ink: "#0A0A0A", // primary actions, focus rings, links
+          text: "#0A0A0A",
+          muted: "#5E5E59",
+          danger: "#C42B1C",
+          // Grey ramp for user-picked tints (note colours, avatars).
+          "tone-1": "#ECECE8",
+          "tone-2": "#D9D9D4",
+          "tone-3": "#B8B8B2",
         },
       },
     },

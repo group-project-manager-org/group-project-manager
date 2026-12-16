@@ -46,12 +46,12 @@ export default function EditGroupAssignmentPage({ params }: { params: Promise<{ 
     }
 
     return (
-        <main className="min-h-screen bg-nyx-bg text-slate-100">
+        <main className="min-h-screen bg-nyx-bg text-nyx-text">
             <AppNav />
             <section className="mx-auto flex max-w-2xl flex-col gap-8 px-6 py-16">
                 <div className="space-y-2">
-                    <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Edit Group Assignment</h1>
-                    <p className="text-slate-400">Update the details for your group.</p>
+                    <h1 className="font-display text-5xl uppercase leading-none sm:text-6xl">Edit Group Assignment</h1>
+                    <p className="text-nyx-muted">Update the details for your group.</p>
                 </div>
                 {body}
             </section>
@@ -63,8 +63,8 @@ function Message({ title, text }: { title: string; text: string }) {
     return (
         <Card className="flex flex-col items-center gap-3 p-8 text-center">
             <h2 className="text-xl font-semibold">{title}</h2>
-            <p className="text-sm text-slate-400">{text}</p>
-            <Link href="/" className="mt-2 font-geist-mono text-sm text-nyx-violet hover:underline">
+            <p className="text-sm text-nyx-muted">{text}</p>
+            <Link href="/" className="mt-2 font-geist-mono text-sm text-nyx-ink hover:underline">
                 Back to home
             </Link>
         </Card>

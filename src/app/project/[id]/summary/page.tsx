@@ -44,10 +44,10 @@ export default function SummaryPage() {
     return (
         <div className="flex flex-col gap-5">
             <Card className="flex flex-wrap items-center gap-4 p-5">
-                <RiSparkling2Line size={28} aria-hidden className="shrink-0 text-nyx-violet" />
+                <RiSparkling2Line size={28} aria-hidden className="shrink-0 text-nyx-ink" />
                 <div className="min-w-0 flex-1">
                     <h2 className="font-semibold">Contribution summary</h2>
-                    <p className="text-sm text-slate-400">
+                    <p className="text-sm text-nyx-muted">
                         A short, neutral summary of what each member has worked on in the last 14 days, based on tasks, comments,
                         notes and votes. It describes activity only and may miss work done outside NYX.
                     </p>
@@ -82,13 +82,13 @@ export default function SummaryPage() {
                                     <div className="min-w-0 flex-1">
                                         <h3 className="truncate font-semibold">{s.display_name}</h3>
                                         <p className="font-geist-mono text-xs">
-                                            <span className="text-nyx-mint">{s.tasks_done} done</span>
+                                            <span className="text-nyx-ink">{s.tasks_done} done</span>
                                             <span className="text-nyx-muted"> · </span>
-                                            <span className="text-nyx-violet">{s.tasks_open} open</span>
+                                            <span className="text-nyx-ink">{s.tasks_open} open</span>
                                         </p>
                                     </div>
                                 </div>
-                                <p className="text-sm leading-relaxed text-slate-300">{s.summary}</p>
+                                <p className="text-sm leading-relaxed text-nyx-text">{s.summary}</p>
                             </Card>
                         )
                     })}

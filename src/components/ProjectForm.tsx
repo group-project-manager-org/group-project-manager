@@ -23,7 +23,7 @@ const DESC_MAX = 1000;
 type FieldErrors = Partial<Record<keyof ProjectFormValues, string>>;
 
 const INPUT =
-  'rounded-lg border bg-nyx-bg px-4 py-3 text-slate-100 placeholder:text-slate-500 outline-none transition-colors focus:border-nyx-violet';
+  'rounded-lg border bg-nyx-bg px-4 py-3 text-nyx-text placeholder:text-nyx-muted outline-none transition-colors focus:border-nyx-ink';
 
 const BAD_DATE = "That date doesn't exist. Check the day and month (e.g. there's no 31 February).";
 
@@ -85,7 +85,7 @@ export default function ProjectForm({ initial, submitLabel, onSubmit }: ProjectF
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-6 rounded-2xl border border-nyx-border bg-nyx-card-alt p-6 shadow-lg shadow-black/20 sm:p-8"
+      className="flex flex-col gap-6 rounded-2xl border border-nyx-border bg-nyx-card-alt p-6 sm:p-8"
     >
       <Field id="project-name" label="Assignment name" error={errors.project_name} hint={`${values.project_name.trim().length}/${NAME_MAX}`}>
         <input
@@ -97,7 +97,7 @@ export default function ProjectForm({ initial, submitLabel, onSubmit }: ProjectF
           onChange={(e) => set('project_name', e.target.value)}
           aria-invalid={!!errors.project_name}
           aria-describedby={errors.project_name ? 'project-name-error' : undefined}
-          className={cx(INPUT, errors.project_name ? 'border-nyx-coral' : 'border-nyx-border')}
+          className={cx(INPUT, errors.project_name ? 'border-nyx-danger' : 'border-nyx-border')}
         />
       </Field>
 
@@ -110,7 +110,7 @@ export default function ProjectForm({ initial, submitLabel, onSubmit }: ProjectF
           onChange={(e) => set('description', e.target.value)}
           aria-invalid={!!errors.description}
           aria-describedby={errors.description ? 'project-description-error' : undefined}
-          className={cx(INPUT, 'resize-y', errors.description ? 'border-nyx-coral' : 'border-nyx-border')}
+          className={cx(INPUT, 'resize-y', errors.description ? 'border-nyx-danger' : 'border-nyx-border')}
         />
       </Field>
 
@@ -127,7 +127,7 @@ export default function ProjectForm({ initial, submitLabel, onSubmit }: ProjectF
           onBlur={(e) => e.target.validity.badInput && setErrors((er) => ({ ...er, due_date: BAD_DATE }))}
           aria-invalid={!!errors.due_date}
           aria-describedby={errors.due_date ? 'project-due-error' : undefined}
-          className={cx(INPUT, '[color-scheme:dark]', errors.due_date ? 'border-nyx-coral' : 'border-nyx-border')}
+          className={cx(INPUT, '[color-scheme:dark]', errors.due_date ? 'border-nyx-danger' : 'border-nyx-border')}
         />
       </Field>
 
@@ -158,15 +158,15 @@ function Field({
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between">
-        <label htmlFor={id} className="text-sm font-medium text-slate-300">
+        <label htmlFor={id} className="text-sm font-medium text-nyx-text">
           {label}
-          {optional && <span className="ml-1.5 font-normal text-slate-500">(optional)</span>}
+          {optional && <span className="ml-1.5 font-normal text-nyx-muted">(optional)</span>}
         </label>
-        {hint && <span className="font-geist-mono text-[11px] text-slate-500">{hint}</span>}
+        {hint && <span className="font-geist-mono text-[11px] text-nyx-muted">{hint}</span>}
       </div>
       {children}
       {error && (
-        <p id={`${id}-error`} className="text-xs text-nyx-coral">
+        <p id={`${id}-error`} className="text-xs text-nyx-danger">
           {error}
         </p>
       )}

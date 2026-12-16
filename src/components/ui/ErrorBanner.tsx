@@ -25,7 +25,7 @@ export default function ErrorBanner({ error, onRetry, onDismiss, className }: Er
     <div
       role="alert"
       className={cx(
-        'flex items-start gap-3 rounded-xl border border-nyx-coral/40 bg-nyx-coral/10 px-4 py-3 text-sm text-nyx-coral',
+        'flex items-start gap-3 rounded-xl border border-nyx-danger/40 bg-nyx-danger/10 px-4 py-3 text-sm text-nyx-danger',
         className,
       )}
     >
@@ -35,7 +35,7 @@ export default function ErrorBanner({ error, onRetry, onDismiss, className }: Er
         <button
           type="button"
           onClick={onRetry}
-          className="shrink-0 font-geist-mono text-xs underline underline-offset-2 hover:text-white"
+          className="shrink-0 font-geist-mono text-xs underline underline-offset-2 hover:opacity-70"
         >
           Retry
         </button>
@@ -45,7 +45,7 @@ export default function ErrorBanner({ error, onRetry, onDismiss, className }: Er
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss error"
-          className="shrink-0 font-geist-mono text-xs hover:text-white"
+          className="shrink-0 font-geist-mono text-xs hover:opacity-70"
         >
           ✕
         </button>

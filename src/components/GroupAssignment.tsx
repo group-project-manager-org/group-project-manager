@@ -33,10 +33,10 @@ export default function GroupAssignment({ project, onDelete, onMembersChanged }:
       onKeyDown={(e) => {
         if (e.target === e.currentTarget && e.key === 'Enter') router.push(href);
       }}
-      className="mx-auto mb-4 flex w-full max-w-3xl cursor-pointer flex-wrap items-center gap-4 rounded-2xl border border-nyx-border bg-nyx-card p-4 transition-colors hover:border-nyx-violet/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet sm:flex-nowrap"
+      className="mb-3 flex w-full cursor-pointer flex-wrap items-center gap-4 rounded-3xl bg-nyx-card px-5 py-4 transition-colors hover:bg-nyx-tone-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink sm:flex-nowrap sm:px-6"
     >
       <div className="min-w-0 flex-1">
-        <h3 className="truncate text-lg font-semibold text-slate-100">{project.project_name}</h3>
+        <h3 className="truncate text-lg font-semibold text-nyx-text">{project.project_name}</h3>
         <div className="mt-1.5 flex flex-wrap items-center gap-3">
           <DueBadge date={project.due_date} />
           <ConstellationMeter progress={project.progress} done={project.task_done} total={project.task_total} />
@@ -53,7 +53,7 @@ export default function GroupAssignment({ project, onDelete, onMembersChanged }:
               e.stopPropagation();
               setMembersOpen(true);
             }}
-            className="ml-1 flex h-7 w-7 items-center justify-center rounded-full border border-dashed border-slate-500 text-slate-400 hover:border-nyx-violet hover:text-nyx-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet"
+            className="ml-1 flex h-7 w-7 items-center justify-center rounded-full bg-nyx-bg border border-dashed border-nyx-muted text-nyx-muted hover:border-nyx-ink hover:text-nyx-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
           >
             +
           </button>

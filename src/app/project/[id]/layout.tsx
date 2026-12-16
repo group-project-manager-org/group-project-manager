@@ -58,7 +58,7 @@ export default function ProjectLayout({
     );
   }
 
-  return <main className="min-h-screen bg-nyx-bg text-slate-100">{body}</main>;
+  return <main className="min-h-screen bg-nyx-bg text-nyx-text">{body}</main>;
 }
 
 /**
@@ -110,12 +110,12 @@ function NotFound() {
     <div className="mx-auto max-w-md px-6 py-20">
       <Card className="flex flex-col items-center gap-3 p-8 text-center">
         <h1 className="text-xl font-semibold">Project not found</h1>
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-nyx-muted">
           It may have been deleted, or you aren&apos;t a member of this project.
         </p>
         <Link
           href="/"
-          className="mt-2 inline-flex h-10 items-center rounded-xl bg-gradient-to-br from-nyx-violet to-nyx-violet-dark px-4 font-geist-mono text-sm font-semibold text-white shadow-lg shadow-nyx-violet/30 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet"
+          className="mt-2 inline-flex h-10 items-center rounded-xl bg-nyx-ink px-4 font-geist-mono text-sm font-semibold text-white hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
         >
           Back to home
         </Link>

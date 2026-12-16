@@ -19,7 +19,7 @@ export default function ProjectHeader() {
       <div className="mb-4 flex items-center justify-between gap-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 rounded-lg font-geist-mono text-sm text-slate-400 transition-colors hover:text-nyx-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet"
+          className="inline-flex items-center gap-1.5 rounded-lg font-geist-mono text-sm text-nyx-muted transition-colors hover:text-nyx-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
         >
           <RiArrowLeftLine aria-hidden />
           All projects
@@ -29,9 +29,8 @@ export default function ProjectHeader() {
 
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="mb-1 font-geist-mono text-sm text-nyx-violet">Project</p>
-          <h1 className="truncate text-3xl font-semibold tracking-tight">{project.project_name}</h1>
-          {project.description && <p className="mt-1 max-w-2xl text-sm text-slate-400">{project.description}</p>}
+          <h1 className="truncate font-display text-4xl uppercase leading-tight sm:text-5xl">{project.project_name}</h1>
+          {project.description && <p className="mt-1 max-w-2xl text-sm text-nyx-muted">{project.description}</p>}
           <DueBadge date={project.due_date} className="mt-2" />
         </div>
 

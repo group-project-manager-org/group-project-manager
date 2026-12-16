@@ -114,7 +114,7 @@ export default function TaskFormModal({ open, onClose, task, members, onSaved }:
     >
       <form id={formId} onSubmit={submit} noValidate className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="task-title" className="text-sm font-medium text-slate-300">
+          <label htmlFor="task-title" className="text-sm font-medium text-nyx-text">
             Title
           </label>
           <input
@@ -126,14 +126,14 @@ export default function TaskFormModal({ open, onClose, task, members, onSaved }:
             }}
             placeholder="eg: Write the methodology section"
             aria-invalid={!!titleError}
-            className={cx(FIELD_CLASS, titleError && 'border-nyx-coral')}
+            className={cx(FIELD_CLASS, titleError && 'border-nyx-danger')}
           />
-          {titleError && <p className="text-xs text-nyx-coral">{titleError}</p>}
+          {titleError && <p className="text-xs text-nyx-danger">{titleError}</p>}
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="task-description" className="text-sm font-medium text-slate-300">
-            Description <span className="font-normal text-slate-500">(optional)</span>
+          <label htmlFor="task-description" className="text-sm font-medium text-nyx-text">
+            Description <span className="font-normal text-nyx-muted">(optional)</span>
           </label>
           <textarea
             id="task-description"
@@ -146,7 +146,7 @@ export default function TaskFormModal({ open, onClose, task, members, onSaved }:
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="task-priority" className="text-sm font-medium text-slate-300">
+            <label htmlFor="task-priority" className="text-sm font-medium text-nyx-text">
               Priority
             </label>
             <select
@@ -164,7 +164,7 @@ export default function TaskFormModal({ open, onClose, task, members, onSaved }:
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="task-due" className="text-sm font-medium text-slate-300">
+            <label htmlFor="task-due" className="text-sm font-medium text-nyx-text">
               Due date
             </label>
             <input
@@ -178,13 +178,13 @@ export default function TaskFormModal({ open, onClose, task, members, onSaved }:
               }}
               onBlur={(e) => e.target.validity.badInput && setDueError(BAD_DATE)}
               aria-invalid={!!dueError}
-              className={cx(FIELD_CLASS, dueError && 'border-nyx-coral')}
+              className={cx(FIELD_CLASS, dueError && 'border-nyx-danger')}
             />
-            {dueError && <p className="text-xs text-nyx-coral">{dueError}</p>}
+            {dueError && <p className="text-xs text-nyx-danger">{dueError}</p>}
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="task-assignee" className="text-sm font-medium text-slate-300">
+            <label htmlFor="task-assignee" className="text-sm font-medium text-nyx-text">
               Assignee
             </label>
             <select

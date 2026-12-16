@@ -44,10 +44,10 @@ export default function ProjectTabs({ projectId }: { projectId: ID }) {
             aria-current={active ? 'page' : undefined}
             className={cx(
               'shrink-0 snap-start whitespace-nowrap rounded-xl border px-4 py-2 font-geist-mono text-sm transition-colors sm:px-5 sm:py-2.5',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink',
               active
-                ? 'border-nyx-violet bg-nyx-violet/15 text-nyx-violet'
-                : 'border-nyx-border bg-nyx-card text-slate-400 hover:border-nyx-violet hover:text-nyx-violet',
+                ? 'border-nyx-ink bg-nyx-ink/15 text-nyx-ink'
+                : 'border-nyx-border bg-nyx-card text-nyx-muted hover:border-nyx-ink hover:text-nyx-ink',
             )}
           >
             {tab.label}

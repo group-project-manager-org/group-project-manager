@@ -6,10 +6,11 @@ import { Button, ErrorBanner, cx, timeAgo } from '@/components/ui';
 import type { Note, NoteColor } from '@/lib/types';
 
 export const NOTE_COLORS: { key: NoteColor; label: string; card: string; swatch: string }[] = [
-  { key: 'violet', label: 'Violet', card: 'bg-nyx-violet/15 border-l-nyx-violet', swatch: 'bg-nyx-violet' },
-  { key: 'gold', label: 'Gold', card: 'bg-nyx-gold/15 border-l-nyx-gold', swatch: 'bg-nyx-gold' },
-  { key: 'mint', label: 'Mint', card: 'bg-nyx-mint/15 border-l-nyx-mint', swatch: 'bg-nyx-mint' },
-  { key: 'coral', label: 'Coral', card: 'bg-nyx-coral/15 border-l-nyx-coral', swatch: 'bg-nyx-coral' },
+  // Keys are stored in the DB; the app is black and white, so they render as grey tints.
+  { key: 'violet', label: 'White', card: 'bg-nyx-bg', swatch: 'bg-nyx-bg' },
+  { key: 'gold', label: 'Light grey', card: 'bg-nyx-card', swatch: 'bg-nyx-card' },
+  { key: 'mint', label: 'Grey', card: 'bg-nyx-tone-1', swatch: 'bg-nyx-tone-1' },
+  { key: 'coral', label: 'Dark grey', card: 'bg-nyx-tone-2', swatch: 'bg-nyx-tone-2' },
 ];
 const colorMeta = (c: NoteColor) => NOTE_COLORS.find((x) => x.key === c) ?? NOTE_COLORS[0];
 
@@ -57,7 +58,7 @@ export function NoteEditor({
   }
 
   return (
-    <div className={cx('flex flex-col gap-3 rounded-2xl border border-nyx-border border-l-4 p-4', colorMeta(color).card)}>
+    <div className={cx('flex flex-col gap-3 rounded-2xl border border-nyx-border p-4', colorMeta(color).card)}>
       <textarea
         ref={ref}
         rows={4}
@@ -69,7 +70,7 @@ export function NoteEditor({
         }}
         placeholder="Share an idea or suggestion…"
         aria-label="Note text"
-        className="w-full resize-y rounded-lg border border-nyx-border bg-nyx-bg/60 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-nyx-violet"
+        className="w-full resize-y rounded-lg border border-nyx-border bg-nyx-bg/60 px-3 py-2 text-sm text-nyx-text placeholder:text-nyx-muted outline-none focus:border-nyx-ink"
       />
       <div className="flex flex-wrap items-center gap-2">
         <div role="radiogroup" aria-label="Note colour" className="flex gap-1.5">
@@ -82,14 +83,14 @@ export function NoteEditor({
               aria-label={c.label}
               onClick={() => setColor(c.key)}
               className={cx(
-                'h-6 w-6 rounded-full transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white',
+                'h-6 w-6 rounded-full border border-nyx-muted transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink',
                 c.swatch,
-                color === c.key ? 'scale-110 ring-2 ring-white/80 ring-offset-2 ring-offset-nyx-card' : 'opacity-70 hover:opacity-100',
+                color === c.key ? 'scale-110 ring-2 ring-nyx-ink ring-offset-2 ring-offset-nyx-bg' : 'hover:scale-110',
               )}
             />
           ))}
         </div>
-        <span className={cx('ml-auto font-geist-mono text-[11px]', content.trim().length > NOTE_MAX ? 'text-nyx-coral' : 'text-nyx-muted')}>
+        <span className={cx('ml-auto font-geist-mono text-[11px]', content.trim().length > NOTE_MAX ? 'text-nyx-danger' : 'text-nyx-muted')}>
           {content.trim().length}/{NOTE_MAX}
         </span>
         <Button variant="ghost" size="sm" onClick={onCancel} disabled={saving}>
@@ -132,19 +133,19 @@ export default function NoteCard({ note, isMine, canDelete, onTogglePin, onSave,
   }
 
   return (
-    <article className={cx('group flex flex-col gap-3 rounded-2xl border border-nyx-border border-l-4 p-4', colorMeta(note.color).card)}>
+    <article className={cx('group flex flex-col gap-3 rounded-2xl border border-nyx-border p-4', colorMeta(note.color).card)}>
       <div className="flex items-start gap-2">
         {isMine ? (
           <button
             type="button"
             onClick={() => setEditing(true)}
             aria-label="Edit note"
-            className="flex-1 whitespace-pre-wrap break-words rounded text-left text-sm leading-relaxed text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet"
+            className="flex-1 whitespace-pre-wrap break-words rounded text-left text-sm leading-relaxed text-nyx-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
           >
             {note.content}
           </button>
         ) : (
-          <p className="flex-1 whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-100">{note.content}</p>
+          <p className="flex-1 whitespace-pre-wrap break-words text-sm leading-relaxed text-nyx-text">{note.content}</p>
         )}
         <button
           type="button"
@@ -153,8 +154,8 @@ export default function NoteCard({ note, isMine, canDelete, onTogglePin, onSave,
           aria-label={note.pinned ? 'Unpin note' : 'Pin note'}
           title={note.pinned ? 'Unpin' : 'Pin to top'}
           className={cx(
-            'shrink-0 rounded p-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet',
-            note.pinned ? 'text-nyx-gold' : 'text-nyx-muted opacity-60 hover:text-nyx-gold hover:opacity-100',
+            'shrink-0 rounded p-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink',
+            note.pinned ? 'text-nyx-muted' : 'text-nyx-muted opacity-60 hover:text-nyx-muted hover:opacity-100',
           )}
         >
           {note.pinned ? <RiPushpin2Fill aria-hidden /> : <RiPushpin2Line aria-hidden />}
@@ -172,7 +173,7 @@ export default function NoteCard({ note, isMine, canDelete, onTogglePin, onSave,
             type="button"
             onClick={() => onDelete(note)}
             aria-label="Delete note"
-            className="ml-auto rounded p-1 can-hover:opacity-0 transition-opacity hover:text-nyx-coral can-hover:focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet can-hover:group-hover:opacity-100"
+            className="ml-auto rounded p-1 can-hover:opacity-0 transition-opacity hover:text-nyx-danger can-hover:focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink can-hover:group-hover:opacity-100"
           >
             <RiDeleteBinLine aria-hidden />
           </button>

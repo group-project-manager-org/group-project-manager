@@ -123,7 +123,7 @@ export default function TasksPage() {
                         <section key={section.key} aria-labelledby={`section-${section.key}`}>
                             <h2
                                 id={`section-${section.key}`}
-                                className="mb-3 flex items-center gap-2 font-geist-mono text-sm text-slate-300"
+                                className="mb-3 flex items-center gap-2 font-geist-mono text-sm text-nyx-text"
                             >
                                 <span aria-hidden className={cx(TONE_TEXT[section.key])}>{section.icon}</span>
                                 {section.label}
@@ -226,7 +226,7 @@ export default function TasksPage() {
 
 const TONE_TEXT: Record<TaskStatus, string> = {
     not_started: 'text-nyx-muted',
-    in_progress: 'text-nyx-violet',
-    review: 'text-nyx-gold',
-    done: 'text-nyx-mint',
+    in_progress: 'text-nyx-ink',
+    review: 'text-nyx-muted',
+    done: 'text-nyx-ink',
 }

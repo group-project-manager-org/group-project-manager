@@ -70,7 +70,7 @@ export default function CreatePollModal({ open, onClose, onCreate, onCreated }: 
     >
       <form id={formId} onSubmit={submit} noValidate className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="poll-question" className="text-sm font-medium text-slate-300">
+          <label htmlFor="poll-question" className="text-sm font-medium text-nyx-text">
             Question
           </label>
           <input
@@ -84,8 +84,8 @@ export default function CreatePollModal({ open, onClose, onCreate, onCreated }: 
         </div>
 
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-1.5 text-sm font-medium text-slate-300">
-            Options <span className="font-normal text-slate-500">({MIN_OPTIONS}–{MAX_OPTIONS})</span>
+          <legend className="mb-1.5 text-sm font-medium text-nyx-text">
+            Options <span className="font-normal text-nyx-muted">({MIN_OPTIONS}–{MAX_OPTIONS})</span>
           </legend>
           {options.map((opt, i) => (
             <div key={i} className="flex gap-2">
@@ -102,7 +102,7 @@ export default function CreatePollModal({ open, onClose, onCreate, onCreated }: 
                   type="button"
                   onClick={() => setOptions((prev) => prev.filter((_, j) => j !== i))}
                   aria-label={`Remove option ${i + 1}`}
-                  className="rounded-lg px-2 text-slate-400 hover:text-nyx-coral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet"
+                  className="rounded-lg px-2 text-nyx-muted hover:text-nyx-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
                 >
                   <RiCloseLine aria-hidden />
                 </button>
@@ -113,7 +113,7 @@ export default function CreatePollModal({ open, onClose, onCreate, onCreated }: 
             <button
               type="button"
               onClick={() => setOptions((prev) => [...prev, ''])}
-              className="self-start rounded font-geist-mono text-xs text-slate-400 transition-colors hover:text-nyx-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet"
+              className="self-start rounded font-geist-mono text-xs text-nyx-muted transition-colors hover:text-nyx-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
             >
               + Add option
             </button>

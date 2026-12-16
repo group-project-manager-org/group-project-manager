@@ -106,7 +106,7 @@ export default function CommentsSection({ task, membersById, onCountChange }: Co
                         type="button"
                         onClick={() => void remove(c)}
                         aria-label="Delete comment"
-                        className="ml-auto rounded p-0.5 text-nyx-muted can-hover:opacity-0 transition-opacity hover:text-nyx-coral can-hover:focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet can-hover:group-hover:opacity-100"
+                        className="ml-auto rounded p-0.5 text-nyx-muted can-hover:opacity-0 transition-opacity hover:text-nyx-danger can-hover:focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink can-hover:group-hover:opacity-100"
                       >
                         <RiDeleteBinLine size={12} aria-hidden />
                       </button>
@@ -134,13 +134,13 @@ export default function CommentsSection({ task, membersById, onCountChange }: Co
           }}
           placeholder="Add a comment…"
           aria-label="Add a comment"
-          className="max-h-32 min-h-[36px] flex-1 resize-y rounded-lg border border-nyx-border bg-nyx-bg px-3 py-2 text-[12px] text-nyx-text placeholder:text-nyx-muted outline-none focus:border-nyx-violet"
+          className="max-h-32 min-h-[36px] flex-1 resize-y rounded-lg border border-nyx-border bg-nyx-bg px-3 py-2 text-[12px] text-nyx-text placeholder:text-nyx-muted outline-none focus:border-nyx-ink"
         />
         <button
           type="button"
           onClick={() => void submit()}
           disabled={!draft.trim() || sending}
-          className="h-9 rounded-lg bg-nyx-violet px-3 text-[11.5px] font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet focus-visible:ring-offset-2 focus-visible:ring-offset-nyx-card"
+          className="h-9 rounded-lg bg-nyx-ink px-3 text-[11.5px] font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink focus-visible:ring-offset-2 focus-visible:ring-offset-nyx-card"
         >
           {sending ? <Spinner size="sm" className="text-white" label="Sending" /> : 'Send'}
         </button>

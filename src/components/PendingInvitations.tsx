@@ -15,8 +15,8 @@ export interface PendingInvitationsProps {
 export default function PendingInvitations({ invitations, onAccept, onDecline }: PendingInvitationsProps) {
   if (invitations.length === 0) return null;
   return (
-    <section aria-labelledby="invitations-heading" className="mx-auto mb-8 w-full max-w-3xl">
-      <h2 id="invitations-heading" className="mb-3 font-geist-mono text-sm uppercase tracking-wider text-nyx-violet">
+    <section aria-labelledby="invitations-heading" className="mb-10 w-full">
+      <h2 id="invitations-heading" className="mb-3 font-display text-3xl uppercase leading-none">
         Invitations · {invitations.length}
       </h2>
       <ul className="flex flex-col gap-3">
@@ -53,10 +53,10 @@ function InvitationRow({
 
   return (
     <li>
-      <Card className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
-        <RiMailLine size={22} aria-hidden className="hidden shrink-0 text-nyx-violet sm:block" />
+      <Card className="flex flex-col gap-3 rounded-3xl border-nyx-ink bg-nyx-bg px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+        <RiMailLine size={22} aria-hidden className="hidden shrink-0 text-nyx-ink sm:block" />
         <div className="min-w-0 flex-1">
-          <p className="text-sm text-slate-100">
+          <p className="text-sm text-nyx-text">
             <span className="font-semibold">{invitation.inviter_name}</span> invited you to join{' '}
             <span className="font-semibold">{invitation.project_name}</span>
           </p>

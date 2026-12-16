@@ -18,9 +18,9 @@ export default function EmptyState({ title, description, icon, action, className
         className,
       )}
     >
-      {icon && <div className="text-3xl text-nyx-violet">{icon}</div>}
-      <h3 className="text-lg font-semibold text-slate-100">{title}</h3>
-      {description && <p className="max-w-sm text-sm text-slate-400">{description}</p>}
+      {icon && <div className="text-3xl text-nyx-ink">{icon}</div>}
+      <h3 className="text-lg font-semibold text-nyx-text">{title}</h3>
+      {description && <p className="max-w-sm text-sm text-nyx-muted">{description}</p>}
       {action && <div className="mt-2">{action}</div>}
     </div>
   );

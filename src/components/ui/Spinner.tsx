@@ -15,7 +15,7 @@ export default function Spinner({ size = 'md', className, label = 'Loading' }: S
       role="status"
       aria-label={label}
       className={cx(
-        'inline-block animate-spin rounded-full border-current border-t-transparent text-nyx-violet',
+        'inline-block animate-spin rounded-full border-current border-t-transparent text-nyx-ink',
         SIZES[size],
         className,
       )}
@@ -26,7 +26,7 @@ export default function Spinner({ size = 'md', className, label = 'Loading' }: S
 /** Centered spinner for a whole section / page while loading. */
 export function LoadingBlock({ label = 'Loading' }: { label?: string }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 py-16 text-slate-400">
+    <div className="flex flex-col items-center justify-center gap-3 py-16 text-nyx-muted">
       <Spinner size="lg" label={label} />
       <span className="font-geist-mono text-xs">{label}…</span>
     </div>

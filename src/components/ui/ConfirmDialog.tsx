@@ -72,7 +72,7 @@ export default function ConfirmDialog({
         </>
       }
     >
-      {message && <p className="text-sm text-slate-300">{message}</p>}
+      {message && <p className="text-sm text-nyx-text">{message}</p>}
       <ErrorBanner error={error} className="mt-3" />
     </Modal>
   );

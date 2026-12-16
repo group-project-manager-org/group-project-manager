@@ -2,9 +2,9 @@ import Badge, { type BadgeTone } from './Badge';
 import type { TaskPriority } from '@/lib/types';
 
 export const PRIORITIES: { key: TaskPriority; label: string; tone: BadgeTone }[] = [
-  { key: 'low', label: 'Low', tone: 'mint' },
+  { key: 'low', label: 'Low', tone: 'muted' },
   { key: 'medium', label: 'Medium', tone: 'gold' },
-  { key: 'high', label: 'High', tone: 'coral' },
+  { key: 'high', label: 'High', tone: 'mint' },
 ];
 
 export default function PriorityTag({ priority, className }: { priority: TaskPriority; className?: string }) {

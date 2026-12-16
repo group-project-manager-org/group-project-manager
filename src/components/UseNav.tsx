@@ -14,7 +14,7 @@ export default function UserNav() {
       </Show>
       <Show when="signed-in">
         <NotificationBell />
-        <span className="hidden text-sm font-medium text-slate-300 sm:inline">
+        <span className="hidden text-sm font-medium text-nyx-text sm:inline">
           {user?.firstName ?? user?.fullName}
         </span>
         <UserButton />

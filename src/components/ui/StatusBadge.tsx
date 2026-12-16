@@ -62,7 +62,7 @@ export default function StatusBadge({ status, onChange, disabled, className }: S
         className={cx(
           PILL,
           TONES[meta.tone],
-          'transition-colors hover:brightness-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet disabled:cursor-not-allowed disabled:opacity-50',
+          'transition-colors hover:brightness-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink disabled:cursor-not-allowed disabled:opacity-50',
         )}
       >
         <span aria-hidden>{meta.icon}</span>
@@ -74,7 +74,7 @@ export default function StatusBadge({ status, onChange, disabled, className }: S
         <ul
           role="listbox"
           aria-label="Task status"
-          className="absolute left-0 top-full z-30 mt-1 min-w-[10rem] rounded-xl border border-nyx-border bg-nyx-menu p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.55)]"
+          className="absolute left-0 top-full z-30 mt-1 min-w-[10rem] rounded-xl border border-nyx-border bg-nyx-menu p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.12)]"
         >
           {STATUSES.map((s) => {
             const active = s.key === status;
@@ -88,7 +88,7 @@ export default function StatusBadge({ status, onChange, disabled, className }: S
                   }}
                   className={cx(
                     'flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left font-geist-mono text-[11.5px] transition-colors',
-                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet',
+                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink',
                     active ? TONES[s.tone] : 'text-nyx-muted hover:bg-nyx-border',
                   )}
                 >

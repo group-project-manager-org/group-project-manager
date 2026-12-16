@@ -76,7 +76,7 @@ export default function SubtaskList({ task, canDelete, onChange }: SubtaskListPr
             aria-valuemax={100}
             aria-label="Subtasks done"
           >
-            <div className="h-full rounded-full bg-nyx-mint transition-all" style={{ width: `${pct}%` }} />
+            <div className="h-full rounded-full bg-nyx-ink transition-all" style={{ width: `${pct}%` }} />
           </div>
           <span className="font-geist-mono text-[11px] text-nyx-muted">
             {done}/{subtasks.length}
@@ -93,9 +93,9 @@ export default function SubtaskList({ task, canDelete, onChange }: SubtaskListPr
                 checked={s.done}
                 onChange={() => void toggle(s)}
                 aria-label={`Mark "${s.title}" as ${s.done ? 'not done' : 'done'}`}
-                className="h-3.5 w-3.5 shrink-0 cursor-pointer accent-nyx-mint"
+                className="h-3.5 w-3.5 shrink-0 cursor-pointer accent-nyx-ink"
               />
-              <span className={cx('flex-1 break-words text-[12.5px]', s.done ? 'text-nyx-muted line-through' : 'text-slate-200')}>
+              <span className={cx('flex-1 break-words text-[12.5px]', s.done ? 'text-nyx-muted line-through' : 'text-nyx-text')}>
                 {s.title}
               </span>
               {canDelete && (
@@ -103,7 +103,7 @@ export default function SubtaskList({ task, canDelete, onChange }: SubtaskListPr
                   type="button"
                   onClick={() => void remove(s)}
                   aria-label={`Delete subtask "${s.title}"`}
-                  className="rounded p-0.5 text-nyx-muted can-hover:opacity-0 transition-opacity hover:text-nyx-coral can-hover:focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet can-hover:group-hover:opacity-100"
+                  className="rounded p-0.5 text-nyx-muted can-hover:opacity-0 transition-opacity hover:text-nyx-danger can-hover:focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink can-hover:group-hover:opacity-100"
                 >
                   <RiCloseLine size={14} aria-hidden />
                 </button>
@@ -123,12 +123,12 @@ export default function SubtaskList({ task, canDelete, onChange }: SubtaskListPr
             onKeyDown={(e) => e.key === 'Escape' && (setShowInput(false), setDraft(''))}
             placeholder="New subtask…"
             aria-label="New subtask title"
-            className="min-w-0 flex-1 rounded-lg border border-nyx-border bg-nyx-bg px-2.5 py-1.5 text-[12px] text-slate-100 placeholder:text-slate-500 outline-none focus:border-nyx-violet"
+            className="min-w-0 flex-1 rounded-lg border border-nyx-border bg-nyx-bg px-2.5 py-1.5 text-[12px] text-nyx-text placeholder:text-nyx-muted outline-none focus:border-nyx-ink"
           />
           <button
             type="submit"
             disabled={adding || !draft.trim()}
-            className="rounded-lg bg-nyx-violet px-2.5 text-[11.5px] font-semibold text-white disabled:opacity-40"
+            className="rounded-lg bg-nyx-ink px-2.5 text-[11.5px] font-semibold text-white disabled:opacity-40"
           >
             Add
           </button>
@@ -137,7 +137,7 @@ export default function SubtaskList({ task, canDelete, onChange }: SubtaskListPr
         <button
           type="button"
           onClick={() => setShowInput(true)}
-          className="self-start rounded font-geist-mono text-[11px] text-nyx-muted transition-colors hover:text-nyx-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-violet"
+          className="self-start rounded font-geist-mono text-[11px] text-nyx-muted transition-colors hover:text-nyx-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
         >
           + Add subtask
         </button>
