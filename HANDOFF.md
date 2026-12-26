@@ -219,6 +219,7 @@
   - Folder rename (`folders_update`) is now creator only; the owner can no longer rename other people's folders.
   - The `tasks_check_update` trigger lets only the task's creator change `title`, `description`, `priority`, `due_date` or `assignee_id`. Any member can still change `status` and `position`. Updates made by other triggers (such as unassigning a removed member) are let through.
 - [2026-12-26] **Admins delete comments.** The user must run `supabase/migrations/0016_admin_delete_comments.sql`, then `supabase/verify.sql`. `comments_delete` now allows the author or `is_project_admin` on the comment's task's project.
+- [2026-12-26] **Subtask rename.** The user must run `supabase/migrations/0017_subtask_rename.sql`, then `supabase/verify.sql`. `renameSubtask(sb, id, title)` in `db/tasks.ts`. The `subtasks_check_update` trigger lets only the task's creator change a subtask's `title`; `done` and `position` stay open to every member.
 ## Frontend
 - [2026-11-14] **F0 done.**
   - `src/components/ui/`: Button, Card, AddButton, Modal, Menu, Avatar, AvatarStack, Badge, StatusBadge (also a status dropdown when given `onChange`), PriorityTag, DueBadge, Spinner/LoadingBlock, EmptyState, ErrorBanner, ConfirmDialog. Import from `@/components/ui`.
@@ -294,5 +295,6 @@ Both fixed in F0; `npm run build` passes.
 - Run `supabase/migrations/0014_task_due_before_project.sql`, then `supabase/verify.sql`. Until then, only the task form stops late due dates.
 - Run `supabase/migrations/0015_admin_delete_author_edit.sql`, then `supabase/verify.sql`. Admins can't delete others' content until then, and other members can still edit a task's text through the API.
 - Run `supabase/migrations/0016_admin_delete_comments.sql`, then `supabase/verify.sql`. Admins can't delete other people's comments until then.
+- Run `supabase/migrations/0017_subtask_rename.sql`, then `supabase/verify.sql`. Until then, renaming works but any member could rename subtasks through the API.
 - After 0001: check that Supabase sees your Clerk id (`supabase/README.md` step 4).
 - `npm run lint` does not work: Next 16 removed `next lint`, and ESLint is not installed. Until that is fixed, `npm run build` is the only check. Proposed fix (needs agreement since `package.json` is shared): add `eslint` + `eslint-config-next` dev deps, an `eslint.config.mjs`, and change the script to `"lint": "eslint ."`.

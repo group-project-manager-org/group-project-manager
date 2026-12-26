@@ -1,6 +1,6 @@
 -- verify.sql: run in the Supabase SQL editor after each migration. Returns one table; every row should be PASS.
 -- Changes nothing: the behaviour tests run inside a block that rolls itself back.
--- Covers migrations up to 0016 (admins delete comments). Later migrations add their own checks here.
+-- Covers migrations up to 0017 (subtask rename). Later migrations add their own checks here.
 
 create temp table if not exists _verify (n serial, check_name text, ok boolean, detail text);
 truncate _verify;
@@ -57,6 +57,7 @@ where schemaname = 'public' and tablename in ('projects', 'polls', 'poll_options
 -- Constraints and data invariants
 insert into _verify (check_name, ok)
 values
+  ('trigger: subtasks_check_update (0017)', exists (select 1 from pg_trigger where tgname = 'subtasks_check_update' and not tgisinternal)),
   ('comments_delete lets admins delete (0016)', coalesce((select qual like '%is_project_admin%' from pg_policies where schemaname = 'public' and tablename = 'comments' and policyname = 'comments_delete'), false)),
   ('trigger: tasks_check_update (0015)', exists (select 1 from pg_trigger where tgname = 'tasks_check_update' and not tgisinternal)),
   ('tasks_delete lets admins delete (0015)', coalesce((select qual like '%is_project_admin%' from pg_policies where schemaname = 'public' and tablename = 'tasks' and policyname = 'tasks_delete'), false)),

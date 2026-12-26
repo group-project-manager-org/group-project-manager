@@ -94,6 +94,14 @@ export async function toggleSubtask(sb: SupabaseClient, subtaskId: ID, done: boo
   return data as Subtask;
 }
 
+/** Only the task's creator (DB trigger, 0017). */
+export async function renameSubtask(sb: SupabaseClient, subtaskId: ID, title: string): Promise<Subtask> {
+  const { data, error } = await sb.from('subtasks').update({ title }).eq('id', subtaskId).select().maybeSingle();
+  if (error) throw toDbError(error);
+  if (!data) throw new DbError('Subtask not found', 'NOT_FOUND');
+  return data as Subtask;
+}
+
 export async function deleteSubtask(sb: SupabaseClient, subtaskId: ID): Promise<void> {
   const { data, error } = await sb.from('subtasks').delete().eq('id', subtaskId).select('id');
   if (error) throw toDbError(error);

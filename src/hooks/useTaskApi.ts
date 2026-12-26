@@ -10,6 +10,7 @@ import {
   deleteTask,
   listTasks,
   toggleSubtask,
+  renameSubtask,
   updateTask,
 } from '@/lib/db/tasks';
 import { useSupabase } from '@/lib/supabaseClient';
@@ -44,6 +45,7 @@ export function useTaskApi() {
       deleteTask: (id: ID) => (USE_MOCKS ? m.mockDeleteTask(id) : deleteTask(sb, id)),
       addSubtask: (taskId: ID, title: string) => (USE_MOCKS ? m.mockAddSubtask(taskId, title) : addSubtask(sb, taskId, title)),
       toggleSubtask: (id: ID, done: boolean) => (USE_MOCKS ? m.mockToggleSubtask(id, done) : toggleSubtask(sb, id, done)),
+      renameSubtask: (id: ID, title: string) => (USE_MOCKS ? m.mockRenameSubtask(id, title) : renameSubtask(sb, id, title)),
       deleteSubtask: (id: ID) => (USE_MOCKS ? m.mockDeleteSubtask(id) : deleteSubtask(sb, id)),
       listComments: (taskId: ID) => (USE_MOCKS ? m.mockListComments(taskId) : listComments(sb, taskId)),
       addComment: (taskId: ID, content: string, a: Actor) =>

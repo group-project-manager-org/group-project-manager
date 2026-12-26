@@ -88,7 +88,7 @@ const SECTIONS: Section[] = [
             'Use Show to see all tasks, only yours, or one status, and Sort to order by due date, priority or newest.',
             'Click the status (e.g. "Status: Not started ▾") to move a task along. Anyone in the group can do this.',
             "Only the task's creator can edit it, from its ⋮ menu. The creator, the owner and admins can delete it.",
-            'Subtasks: click + Add subtask, write it on the line and press Enter or add. Anyone can tick them off. The bar shows how many are done.',
+            'Subtasks: click + Add subtask, write it on the line and press Enter or add. Anyone can tick them off. The bar shows how many are done. The task\'s creator can rename a subtask with its pencil icon.',
             "Comments: click 💬 to read and write comments. The task's creator and the person it is assigned to are notified. You can delete your own comments; the owner and admins can delete anyone's.",
         ],
     },

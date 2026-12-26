@@ -159,6 +159,19 @@ export async function mockAddSubtask(taskId: ID, title: string): Promise<Subtask
   return { ...s };
 }
 
+export async function mockRenameSubtask(subtaskId: ID, title: string): Promise<Subtask> {
+  await delay(200);
+  for (const list of tasksByProject.values())
+    for (const t of list) {
+      const s = t.subtasks.find((x) => x.id === subtaskId);
+      if (s) {
+        s.title = title;
+        return { ...s };
+      }
+    }
+  throw new Error('Subtask not found.');
+}
+
 export async function mockToggleSubtask(subtaskId: ID, done: boolean): Promise<Subtask> {
   await delay(200);
   for (const list of tasksByProject.values())

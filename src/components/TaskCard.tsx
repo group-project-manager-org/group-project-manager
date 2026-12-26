@@ -101,7 +101,7 @@ export default function TaskCard({
 
       {/* Handwriting on a 32px grid: every row is a multiple of 32px tall, so text sits on the rules. */}
       <div className="relative flex items-start gap-2">
-        <h3 className={cx('flex-1 break-words font-hand text-[24px] leading-8', isDone ? 'text-nyx-muted line-through' : 'text-nyx-ink')}>
+        <h3 className={cx('min-w-0 flex-1 font-hand text-[24px] leading-8 [overflow-wrap:anywhere]', isDone ? 'text-nyx-muted line-through' : 'text-nyx-ink')}>
           {task.title}
         </h3>
         {canDelete && (
@@ -137,7 +137,7 @@ export default function TaskCard({
       </div>
 
       {task.description && (
-        <p className="relative line-clamp-3 whitespace-pre-wrap break-words font-hand text-[20px] leading-8 text-nyx-ink">{task.description}</p>
+        <p className="relative line-clamp-3 whitespace-pre-wrap font-hand [overflow-wrap:anywhere] text-[20px] leading-8 text-nyx-ink">{task.description}</p>
       )}
 
       <div className="relative flex h-8 items-center gap-2 font-hand text-[20px] text-nyx-ink">
@@ -153,7 +153,7 @@ export default function TaskCard({
       </div>
 
       <div className="relative">
-        <SubtaskList task={task} canDelete={canDelete} onChange={(subtasks) => onTaskChange({ ...task, subtasks })} />
+        <SubtaskList task={task} canDelete={canDelete} canEdit={canEdit} onChange={(subtasks) => onTaskChange({ ...task, subtasks })} />
       </div>
 
       <div className="relative mt-8 flex h-8 items-center justify-between gap-2">
