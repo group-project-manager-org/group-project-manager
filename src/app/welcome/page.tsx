@@ -35,20 +35,20 @@ function PosterCard({ feature, n }: { feature: Feature; n: number }) {
     const { dark } = feature
     return (
         <div
-            className={`flex aspect-[4/5] w-56 flex-col p-5 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)] sm:w-60 ${
+            className={`flex aspect-[4/5] w-64 flex-col p-6 text-left shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)] sm:w-80 sm:p-7 ${
                 dark
                     ? 'bg-[radial-gradient(120%_80%_at_80%_110%,#4f4e4b_0%,#0a0a0a_60%)] text-white'
                     : 'bg-[linear-gradient(180deg,#ffffff_0%,#ffffff_55%,#dad7d1_100%)] text-nyx-ink'
             }`}
         >
-            <div className={`flex items-start justify-between text-[10px] uppercase tracking-[0.18em] ${dark ? 'text-white/70' : 'text-nyx-muted'}`}>
+            <div className={`flex items-start justify-between text-[10px] uppercase sm:text-[11px] tracking-[0.18em] ${dark ? 'text-white/70' : 'text-nyx-muted'}`}>
                 <span>{feature.title}</span>
                 <span className="tabular-nums">
                     {String(n).padStart(2, '0')} / {String(FEATURES.length).padStart(2, '0')}
                 </span>
             </div>
 
-            <h2 className="mt-6 text-[1.6rem] uppercase leading-[1.05] tracking-wide">
+            <h2 className="mt-6 text-[1.8rem] uppercase leading-[1.05] tracking-wide sm:mt-8 sm:text-[2.25rem]">
                 {feature.lines.map((line, i) => (
                     <span key={line} className={`block ${i === feature.bold ? 'font-semibold' : 'font-extralight'}`}>
                         {line}
@@ -58,8 +58,8 @@ function PosterCard({ feature, n }: { feature: Feature; n: number }) {
             <span aria-hidden className={`mt-3 block h-px w-8 ${dark ? 'bg-white/60' : 'bg-nyx-ink/60'}`} />
 
             <div className="mt-auto flex items-end justify-between gap-4">
-                <p className={`max-w-[11rem] text-[11px] leading-snug ${dark ? 'text-white/75' : 'text-nyx-muted'}`}>{feature.text}</p>
-                <span aria-hidden className="text-base leading-none">
+                <p className={`max-w-[13rem] text-[11px] leading-snug sm:text-[13px] ${dark ? 'text-white/75' : 'text-nyx-muted'}`}>{feature.text}</p>
+                <span aria-hidden className="text-lg leading-none">
                     ↘
                 </span>
             </div>
@@ -81,20 +81,20 @@ function FeatureCarousel() {
         if (paused || hovered) return
         const id = window.setInterval(() => setIndex((i) => (i + 1) % FEATURES.length), SLIDE_MS)
         return () => window.clearInterval(id)
-    }, [paused, hovered])
+    }, [paused, hovered, index])
 
     return (
         <section
             aria-roledescription="carousel"
             aria-label="What you can do"
-            className="flex min-w-0 flex-col items-start gap-5 lg:items-center lg:pt-6"
+            className="flex min-w-0 flex-col items-center gap-5"
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
             onFocus={() => setHovered(true)}
             onBlur={() => setHovered(false)}
         >
-            {/* Room on the right for the fanned cards behind the front one. */}
-            <div className="relative aspect-[4/5] w-56 sm:w-60" style={{ marginRight: '6rem' }}>
+            {/* Click the deck for the next card. The right margin makes room for the fanned cards, so the whole fan sits centred. */}
+            <div className="relative aspect-[4/5] w-64 sm:w-80" style={{ marginRight: '6rem' }}>
                 {FEATURES.map((f, i) => {
                     const depth = (i - index + FEATURES.length) % FEATURES.length
                     return (
@@ -110,23 +110,16 @@ function FeatureCarousel() {
                         </div>
                     )
                 })}
+                {/* Invisible button over the whole deck, so the cards stay readable text. */}
+                <button
+                    type="button"
+                    onClick={() => setIndex((i) => (i + 1) % FEATURES.length)}
+                    aria-label={`Next card: ${FEATURES[(index + 1) % FEATURES.length].title}`}
+                    className="absolute -inset-y-2 -left-2 -right-24 z-40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
+                />
             </div>
 
-            <div className="flex items-center gap-3 lg:mr-24">
-                <div className="flex items-center gap-2">
-                    {FEATURES.map((f, i) => (
-                        <button
-                            key={f.title}
-                            type="button"
-                            onClick={() => setIndex(i)}
-                            aria-label={`Show ${f.title}`}
-                            aria-current={i === index}
-                            className={`h-2.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink focus-visible:ring-offset-2 ${
-                                i === index ? 'w-8 bg-nyx-ink' : 'w-2.5 bg-nyx-ink/25 hover:bg-nyx-ink/50'
-                            }`}
-                        />
-                    ))}
-                </div>
+            <div className="mr-24 mt-6 flex items-center gap-3">
                 <button
                     type="button"
                     onClick={() => setPaused((p) => !p)}
@@ -152,16 +145,16 @@ export default function WelcomePage() {
         <main className="min-h-screen text-nyx-text">
             <AppNav />
 
-            <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 pb-20 pt-6 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:pt-6">
-                <section className="flex flex-col items-start gap-6">
-                    <h1 className="text-balance font-display text-[clamp(2.75rem,min(13vw,11vh),6.5rem)] uppercase leading-[0.95] lg:text-[clamp(3.5rem,min(8.5vw,12.5vh),8rem)]">
+            <div className="mx-auto flex max-w-5xl flex-col items-center gap-14 px-4 pb-20 pt-6 text-center sm:px-6 lg:pt-10">
+                <section className="flex flex-col items-center gap-6">
+                    <h1 className="text-balance font-display text-[clamp(2.75rem,min(11vw,11vh),7rem)] uppercase leading-[0.95]">
                         Plan projects, assign work.
                     </h1>
                     <p className="max-w-xl text-lg leading-relaxed text-nyx-muted">
                         Whatcha due in? keeps your uni group assignment in one place, so everyone knows what to do and who did
                         what.
                     </p>
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex flex-wrap items-center justify-center gap-3">
                         <Link
                             href="/sign-up"
                             className="inline-flex h-12 items-center rounded-full bg-nyx-ink px-7 text-base font-semibold text-white transition-colors hover:bg-nyx-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink focus-visible:ring-offset-2"
