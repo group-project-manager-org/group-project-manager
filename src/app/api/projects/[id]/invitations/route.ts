@@ -30,7 +30,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const clerk = await clerkClient();
   const { data: users } = await clerk.users.getUserList({ emailAddress: [email], limit: 1 });
   const invitee = users[0];
-  if (!invitee) return fail('No NYX account with that email', 404);
+  if (!invitee) return fail('No Whatcha due in? account with that email', 404);
   if (invitee.id === userId) return fail("You're already in this project", 409);
 
   const [{ data: project }, { data: existing }, inviter] = await Promise.all([

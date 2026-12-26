@@ -22,8 +22,8 @@ const display = Anton({ subsets: ["latin"], weight: "400", variable: "--font-dis
 const hand = Patrick_Hand({ subsets: ["latin"], weight: "400", variable: "--font-hand" });
 
 export const metadata: Metadata = {
-  title: "Group Project Manager",
-  description: "A collaborative workspace with Clerk authentication.",
+  title: "Whatcha due in?",
+  description: "Manage uni group projects: split the tasks, share notes and files, and see who did what.",
 };
 
 export default function RootLayout({

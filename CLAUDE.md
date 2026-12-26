@@ -1,4 +1,6 @@
-# Group Project Manager (NYX)
+# Whatcha due in? (formerly Group Project Manager / NYX)
+
+The `nyx-*` Tailwind tokens keep their old name.
 
 A web app for student group assignments. Each project has members and four tabs: Tasks, Notes, Polls and Files.
 

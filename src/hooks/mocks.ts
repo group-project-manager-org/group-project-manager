@@ -143,7 +143,7 @@ export async function mockUpdateProject(
   return { ...p };
 }
 
-/** Fake NYX accounts that the member search can find. */
+/** Fake Whatcha due in? accounts that the member search can find. */
 const DIRECTORY: UserSearchResult[] = [
   ...OTHERS.map((o) => ({
     ...o,
@@ -169,7 +169,7 @@ export async function mockInviteByEmail(projectId: ID, email: string): Promise<I
   if (!p) throw new ApiError('Project not found', 404);
   if (p.my_role !== 'owner') throw new ApiError('Only the project owner can invite members', 403);
   const user = DIRECTORY.find((u) => u.email === email.trim().toLowerCase());
-  if (!user) throw new ApiError('No NYX account with that email', 404);
+  if (!user) throw new ApiError('No Whatcha due in? account with that email', 404);
   if (p.members.some((m) => m.user_id === user.user_id)) throw new ApiError('That person is already a member', 409);
   return {
     id: Date.now(),

@@ -50,7 +50,7 @@ export default function SummaryPage() {
                     <h2 className="font-semibold">Contribution summary</h2>
                     <p className="text-sm text-nyx-muted">
                         A short, neutral summary of what each member has worked on in the last 14 days, based on tasks, comments,
-                        notes and votes. It describes activity only and may miss work done outside NYX.
+                        notes and votes. It describes activity only and may miss work done outside Whatcha due in?.
                     </p>
                     {result && (
                         <p className="mt-1 text-xs text-nyx-muted">
