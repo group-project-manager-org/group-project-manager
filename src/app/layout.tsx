@@ -23,11 +23,11 @@ const hand = Patrick_Hand({ subsets: ["latin"], weight: "400", variable: "--font
 
 export const metadata: Metadata = {
   title: "Whatcha due in?",
-  description: "Manage uni group projects: split the tasks, share notes and files, and see who did what.",
+  description: "Assign tasks. Track progress. Hit the deadline.",
   // What chat apps show when a link is shared.
   openGraph: {
     title: "Whatcha due in?",
-    description: "Manage uni group projects: split the tasks, share notes and files, and see who did what.",
+    description: "Assign tasks. Track progress. Hit the deadline.",
     siteName: "Whatcha due in?",
     type: "website",
   },
