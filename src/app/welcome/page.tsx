@@ -41,7 +41,7 @@ function FeatureCarousel() {
             onBlur={() => setHovered(false)}
         >
             {/* Slides carry their own padding, so the shadow has room and no neighbour peeks in at the edges. */}
-            <div className="-m-4 overflow-hidden">
+            <div className="-mx-4 -my-6 overflow-hidden">
                 <div
                     className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     style={{ transform: `translateX(-${index * 100}%)` }}
@@ -54,7 +54,7 @@ function FeatureCarousel() {
                             aria-roledescription="slide"
                             aria-label={`${i + 1} of ${FEATURES.length}: ${f.title}`}
                             aria-hidden={i !== index}
-                            className="w-full shrink-0 p-4"
+                            className="w-full shrink-0 px-4 py-6"
                         >
                             <div className="liquid-glass flex min-h-[18rem] flex-col justify-between rounded-[1.75rem] p-8 sm:p-10">
                                 <span className="text-sm font-semibold tabular-nums text-nyx-muted">

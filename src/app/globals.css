@@ -103,7 +103,7 @@ html.offwhite body {
       inset 0 1px 0 rgba(255, 255, 255, 0.95),
       inset 0 -1px 1px rgba(255, 255, 255, 0.35),
       inset 0 0 24px rgba(255, 255, 255, 0.25),
-      0 24px 60px -24px rgba(0, 0, 0, 0.4);
+      0 12px 24px -12px rgba(0, 0, 0, 0.35); /* fits inside the carousel's 16px/24px slide padding */
   }
   .liquid-glass::before {
     content: "";
