@@ -11,12 +11,14 @@ import type { Comment, Member, Task } from '@/lib/types';
 export interface CommentsSectionProps {
   task: Task;
   membersById: Map<string, Member>;
+  /** Owner and admins can delete anyone's comment. */
+  canDeleteAny: boolean;
   /** Called with the new comment count after adding / deleting. */
   onCountChange: (count: number) => void;
 }
 
 /** Loaded on first render (the parent only mounts it once the section is opened). */
-export default function CommentsSection({ task, membersById, onCountChange }: CommentsSectionProps) {
+export default function CommentsSection({ task, membersById, canDeleteAny, onCountChange }: CommentsSectionProps) {
   const api = useTaskApi();
   const actor = useActor();
   const [comments, setComments] = useState<Comment[] | null>(null);
@@ -101,7 +103,7 @@ export default function CommentsSection({ task, membersById, onCountChange }: Co
                     <time dateTime={c.created_at} className="shrink-0 text-[10px] text-nyx-muted">
                       {timeAgo(c.created_at)}
                     </time>
-                    {c.user_id === actor?.user_id && (
+                    {(canDeleteAny || c.user_id === actor?.user_id) && (
                       <button
                         type="button"
                         onClick={() => void remove(c)}

@@ -178,6 +178,7 @@ export default function TaskCard({
           <CommentsSection
             task={task}
             membersById={membersById}
+            canDeleteAny={myRole !== 'member'}
             onCountChange={(comment_count) => onTaskChange({ ...task, comment_count })}
           />
         </div>
