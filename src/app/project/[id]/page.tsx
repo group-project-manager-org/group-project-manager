@@ -206,6 +206,7 @@ export default function TasksPage() {
                 task={editing}
                 members={members}
                 projectDueDate={project.due_date}
+                projectCreatedAt={project.created_at}
                 onSaved={(saved) =>
                     setData((prev) => {
                         const list = prev ?? []

@@ -14,6 +14,8 @@ export interface TaskFormModalProps {
   members: Member[];
   /** 'YYYY-MM-DD'. Tasks can't be due after the project. */
   projectDueDate: string;
+  /** ISO timestamp. Tasks can't be due before the project was created. */
+  projectCreatedAt: string;
   onSaved: (task: Task) => void;
 }
 
@@ -37,13 +39,20 @@ function initialValues(task?: Task | null): Values {
 
 const BAD_DATE = "That date doesn't exist. Check the day and month.";
 
+/** ISO timestamp → the user's local 'YYYY-MM-DD'. */
+function localDay(iso: string): string {
+  const d = new Date(iso);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 /** '2026-12-24' → '24 Dec 2026', read as a local date (not UTC). */
 function formatDate(iso: string): string {
   const [y, m, d] = iso.split('-').map(Number);
   return new Date(y, m - 1, d).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-export default function TaskFormModal({ open, onClose, task, members, projectDueDate, onSaved }: TaskFormModalProps) {
+export default function TaskFormModal({ open, onClose, task, members, projectDueDate, projectCreatedAt, onSaved }: TaskFormModalProps) {
+  const projectStart = localDay(projectCreatedAt);
   const api = useTaskApi();
   const actor = useActor();
   const [values, setValues] = useState<Values>(() => initialValues(task));
@@ -77,9 +86,10 @@ export default function TaskFormModal({ open, onClose, task, members, projectDue
     if (!title) return setTitleError('Give the task a title.');
     if (title.length > 200) return setTitleError('Keep the title under 200 characters.');
     if (dueBadInput) return setDueError(BAD_DATE); // otherwise it would silently save as "no due date"
-    // Same rule as the DB trigger (0014): only checked when the date is new or changed.
-    if (values.due_date && values.due_date > projectDueDate && values.due_date !== task?.due_date) {
-      return setDueError(`The project is due ${formatDate(projectDueDate)}. Pick that day or earlier.`);
+    // Only checked when the date is new or changed, so old tasks stay editable. The DB enforces the upper bound too (0014).
+    const dueChanged = values.due_date && values.due_date !== task?.due_date;
+    if (dueChanged && (values.due_date < projectStart || values.due_date > projectDueDate)) {
+      return setDueError(`Pick a date between ${formatDate(projectStart)} and ${formatDate(projectDueDate)}.`);
     }
     if (!actor) return;
 
@@ -182,6 +192,7 @@ export default function TaskFormModal({ open, onClose, task, members, projectDue
             <input
               id="task-due"
               type="date"
+              min={projectStart}
               max={projectDueDate}
               value={values.due_date}
               onChange={(e) => {
