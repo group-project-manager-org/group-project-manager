@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { RiQuestionLine } from "react-icons/ri";
-import { Show, SignInButton, SignUpButton, UserButton, useUser } from "@clerk/nextjs";
+import { Show, UserButton, useUser } from "@clerk/nextjs";
 import NotificationBell from "./NotificationBell";
 
 export default function UserNav() {
@@ -11,8 +11,18 @@ export default function UserNav() {
   return (
     <div className="flex items-center gap-3">
       <Show when="signed-out">
-        <SignInButton />
-        <SignUpButton />
+        <Link
+          href="/sign-in"
+          className="inline-flex h-10 items-center rounded-full border border-nyx-ink/30 bg-white/60 px-5 text-sm font-semibold text-nyx-ink backdrop-blur transition-colors hover:border-nyx-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
+        >
+          Sign in
+        </Link>
+        <Link
+          href="/sign-up"
+          className="inline-flex h-10 items-center rounded-full bg-nyx-ink px-5 text-sm font-semibold text-white transition-colors hover:bg-nyx-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink focus-visible:ring-offset-2"
+        >
+          Sign up
+        </Link>
       </Show>
       <Show when="signed-in">
         <Link
