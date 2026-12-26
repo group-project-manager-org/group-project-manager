@@ -12,6 +12,8 @@ export interface TaskFormModalProps {
   /** Task to edit; omit to create a new one. */
   task?: Task | null;
   members: Member[];
+  /** 'YYYY-MM-DD'. Tasks can't be due after the project. */
+  projectDueDate: string;
   onSaved: (task: Task) => void;
 }
 
@@ -35,7 +37,13 @@ function initialValues(task?: Task | null): Values {
 
 const BAD_DATE = "That date doesn't exist. Check the day and month.";
 
-export default function TaskFormModal({ open, onClose, task, members, onSaved }: TaskFormModalProps) {
+/** '2026-12-24' → '24 Dec 2026', read as a local date (not UTC). */
+function formatDate(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+export default function TaskFormModal({ open, onClose, task, members, projectDueDate, onSaved }: TaskFormModalProps) {
   const api = useTaskApi();
   const actor = useActor();
   const [values, setValues] = useState<Values>(() => initialValues(task));
@@ -69,6 +77,10 @@ export default function TaskFormModal({ open, onClose, task, members, onSaved }:
     if (!title) return setTitleError('Give the task a title.');
     if (title.length > 200) return setTitleError('Keep the title under 200 characters.');
     if (dueBadInput) return setDueError(BAD_DATE); // otherwise it would silently save as "no due date"
+    // Same rule as the DB trigger (0014): only checked when the date is new or changed.
+    if (values.due_date && values.due_date > projectDueDate && values.due_date !== task?.due_date) {
+      return setDueError(`The project is due ${formatDate(projectDueDate)}. Pick that day or earlier.`);
+    }
     if (!actor) return;
 
     const fields = {
@@ -170,6 +182,7 @@ export default function TaskFormModal({ open, onClose, task, members, onSaved }:
             <input
               id="task-due"
               type="date"
+              max={projectDueDate}
               value={values.due_date}
               onChange={(e) => {
                 set('due_date', e.target.value);

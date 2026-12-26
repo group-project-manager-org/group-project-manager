@@ -205,6 +205,7 @@ export default function TasksPage() {
                 onClose={() => setFormOpen(false)}
                 task={editing}
                 members={members}
+                projectDueDate={project.due_date}
                 onSaved={(saved) =>
                     setData((prev) => {
                         const list = prev ?? []

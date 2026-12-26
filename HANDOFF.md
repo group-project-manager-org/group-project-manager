@@ -212,6 +212,8 @@
   - Direct `update` on `polls` and `poll_options` is now revoked; before, it was only blocked because no policy allowed it. `updatePoll` in `db/polls.ts`.
 - [2026-12-16] **Role change notifications.** The user must run `supabase/migrations/0013_role_change_notifications.sql`, then `supabase/verify.sql`.
   - `set_member_role` now inserts a `role_changed` notification for the member when their role actually changes (made admin, or admin removed). Same permission rules as 0011. `NotificationType` gains `'role_changed'`.
+- [2026-12-26] **Task due date can't be after the project's.** The user must run `supabase/migrations/0014_task_due_before_project.sql`, then `supabase/verify.sql`.
+  - The `tasks_due_before_project` trigger rejects (errcode 23514) a task whose `due_date` is later than its project's. It's checked only on insert or when the task's date changes, so moving a project's date earlier doesn't block edits to other fields. The task form applies the same rule.
 ## Frontend
 - [2026-11-14] **F0 done.**
   - `src/components/ui/`: Button, Card, AddButton, Modal, Menu, Avatar, AvatarStack, Badge, StatusBadge (also a status dropdown when given `onChange`), PriorityTag, DueBadge, Spinner/LoadingBlock, EmptyState, ErrorBanner, ConfirmDialog. Import from `@/components/ui`.
@@ -284,5 +286,6 @@ Both fixed in F0; `npm run build` passes.
 - Run `supabase/migrations/0011_admins_anon_polls_folder_rename.sql`, then `supabase/verify.sql`. Polls, roles and folder rename need it.
 - Run `supabase/migrations/0012_edit_polls.sql`, then `supabase/verify.sql`. Editing polls needs it.
 - Run `supabase/migrations/0013_role_change_notifications.sql`, then `supabase/verify.sql`. Admin notifications need it; until then, changing a role still works but sends nothing.
+- Run `supabase/migrations/0014_task_due_before_project.sql`, then `supabase/verify.sql`. Until then, only the task form stops late due dates.
 - After 0001: check that Supabase sees your Clerk id (`supabase/README.md` step 4).
 - `npm run lint` does not work: Next 16 removed `next lint`, and ESLint is not installed. Until that is fixed, `npm run build` is the only check. Proposed fix (needs agreement since `package.json` is shared): add `eslint` + `eslint-config-next` dev deps, an `eslint.config.mjs`, and change the script to `"lint": "eslint ."`.
