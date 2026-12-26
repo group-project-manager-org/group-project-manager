@@ -42,7 +42,7 @@ function PosterCard({ feature, n }: { feature: Feature; n: number }) {
             }`}
         >
             <div className={`flex items-start justify-between text-[10px] uppercase sm:text-[11px] tracking-[0.18em] ${dark ? 'text-white/70' : 'text-nyx-muted'}`}>
-                <span>{feature.title}</span>
+                <span className={`text-sm font-bold sm:text-base ${dark ? 'text-white' : 'text-nyx-ink'}`}>{feature.title}</span>
                 <span className="tabular-nums">
                     {String(n).padStart(2, '0')} / {String(FEATURES.length).padStart(2, '0')}
                 </span>
