@@ -89,7 +89,7 @@ export default function Home() {
 
       <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-20 pt-6 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:pt-10">
         <section className="flex flex-col items-start gap-6 lg:sticky lg:top-10 lg:self-start">
-          <h1 className="text-balance font-display text-[clamp(2.75rem,min(13vw,11vh),6.5rem)] uppercase leading-[0.95] lg:text-[clamp(3.5rem,min(8.5vw,12.5vh),8rem)]">
+          <h1 className="text-balance font-display text-[clamp(3rem,13vw,6.5rem)] uppercase leading-[0.95] lg:text-[clamp(5rem,8.5vw,8rem)]">
             Plan projects, assign work.
           </h1>
           {/* The empty state has its own add button. */}
