@@ -5,16 +5,69 @@ import Link from 'next/link'
 import { RiArrowRightLine, RiPauseLine, RiPlayLine } from 'react-icons/ri'
 import AppNav from '@/components/AppNav'
 
-const FEATURES: { title: string; text: string }[] = [
-    { title: 'Tasks', text: 'Split the work, set due dates and see who is on what.' },
-    { title: 'Notes', text: 'Sticky notes for links, ideas and reminders.' },
-    { title: 'Polls', text: 'Settle "when do we meet?" in one tap.' },
-    { title: 'Files', text: 'One place for drafts, slides and the brief.' },
+interface Feature {
+    title: string
+    /** Headline lines; the `bold` line is set heavier, like the one highlighted word in a poster. */
+    lines: string[]
+    bold: number
+    text: string
+    dark: boolean
+}
+
+const FEATURES: Feature[] = [
+    { title: 'Tasks', lines: ['Split', 'the work', 'fairly'], bold: 2, text: 'Set due dates and see who is on what.', dark: false },
+    { title: 'Notes', lines: ['Every idea', 'in one', 'place'], bold: 0, text: 'Sticky notes for links and reminders.', dark: true },
+    { title: 'Polls', lines: ['Settle it', 'in one', 'tap'], bold: 2, text: '"When do we meet?" Sorted.', dark: false },
+    { title: 'Files', lines: ['Drafts', 'slides', 'the brief'], bold: 1, text: 'Everything the group needs, together.', dark: true },
 ]
 
 const SLIDE_MS = 4000
 
-/** Auto-advancing feature cards. Pauses on hover/focus, has a pause button, and stays still for reduced motion. */
+/** Where a card sits in the fanned deck, by how far it is behind the front card. */
+const DECK = [
+    'z-30 translate-x-0 rotate-0 scale-100',
+    'z-20 translate-x-12 rotate-[5deg] scale-[0.94]',
+    'z-10 translate-x-24 rotate-[10deg] scale-[0.88]',
+    'z-0 translate-x-24 rotate-[10deg] scale-[0.82]',
+]
+
+function PosterCard({ feature, n }: { feature: Feature; n: number }) {
+    const { dark } = feature
+    return (
+        <div
+            className={`flex aspect-[4/5] w-56 flex-col p-5 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)] sm:w-60 ${
+                dark
+                    ? 'bg-[radial-gradient(120%_80%_at_80%_110%,#4f4e4b_0%,#0a0a0a_60%)] text-white'
+                    : 'bg-[linear-gradient(180deg,#ffffff_0%,#ffffff_55%,#dad7d1_100%)] text-nyx-ink'
+            }`}
+        >
+            <div className={`flex items-start justify-between text-[10px] uppercase tracking-[0.18em] ${dark ? 'text-white/70' : 'text-nyx-muted'}`}>
+                <span>{feature.title}</span>
+                <span className="tabular-nums">
+                    {String(n).padStart(2, '0')} / {String(FEATURES.length).padStart(2, '0')}
+                </span>
+            </div>
+
+            <h2 className="mt-6 text-[1.6rem] uppercase leading-[1.05] tracking-wide">
+                {feature.lines.map((line, i) => (
+                    <span key={line} className={`block ${i === feature.bold ? 'font-semibold' : 'font-extralight'}`}>
+                        {line}
+                    </span>
+                ))}
+            </h2>
+            <span aria-hidden className={`mt-3 block h-px w-8 ${dark ? 'bg-white/60' : 'bg-nyx-ink/60'}`} />
+
+            <div className="mt-auto flex items-end justify-between gap-4">
+                <p className={`max-w-[11rem] text-[11px] leading-snug ${dark ? 'text-white/75' : 'text-nyx-muted'}`}>{feature.text}</p>
+                <span aria-hidden className="text-base leading-none">
+                    ↘
+                </span>
+            </div>
+        </div>
+    )
+}
+
+/** Fanned deck of poster cards that cycles. Pauses on hover/focus, has a pause button, and stays still for reduced motion. */
 function FeatureCarousel() {
     const [index, setIndex] = useState(0)
     const [paused, setPaused] = useState(false)
@@ -34,43 +87,32 @@ function FeatureCarousel() {
         <section
             aria-roledescription="carousel"
             aria-label="What you can do"
-            className="flex min-w-0 flex-col gap-4 lg:pt-4"
+            className="flex min-w-0 flex-col items-start gap-5 lg:items-center lg:pt-6"
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
             onFocus={() => setHovered(true)}
             onBlur={() => setHovered(false)}
         >
-            {/* Slides carry their own padding, so the shadow has room and no neighbour peeks in at the edges. */}
-            <div className="-mx-4 -my-6 overflow-hidden">
-                <div
-                    className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                    style={{ transform: `translateX(-${index * 100}%)` }}
-                    aria-live={paused ? 'polite' : 'off'}
-                >
-                    {FEATURES.map((f, i) => (
+            {/* Room on the right for the fanned cards behind the front one. */}
+            <div className="relative aspect-[4/5] w-56 sm:w-60" style={{ marginRight: '6rem' }}>
+                {FEATURES.map((f, i) => {
+                    const depth = (i - index + FEATURES.length) % FEATURES.length
+                    return (
                         <div
                             key={f.title}
                             role="group"
                             aria-roledescription="slide"
                             aria-label={`${i + 1} of ${FEATURES.length}: ${f.title}`}
-                            aria-hidden={i !== index}
-                            className="w-full shrink-0 px-4 py-6"
+                            aria-hidden={depth !== 0}
+                            className={`absolute inset-0 origin-bottom-left transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${DECK[depth]}`}
                         >
-                            <div className="liquid-glass flex min-h-[18rem] flex-col justify-between rounded-[1.75rem] p-8 sm:p-10">
-                                <span className="text-sm font-semibold tabular-nums text-nyx-muted">
-                                    {String(i + 1).padStart(2, '0')} / {String(FEATURES.length).padStart(2, '0')}
-                                </span>
-                                <div>
-                                    <h2 className="font-display text-6xl uppercase leading-none sm:text-7xl">{f.title}</h2>
-                                    <p className="mt-3 max-w-md text-lg leading-relaxed text-nyx-text/80">{f.text}</p>
-                                </div>
-                            </div>
+                            <PosterCard feature={f} n={i + 1} />
                         </div>
-                    ))}
-                </div>
+                    )
+                })}
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 lg:mr-24">
                 <div className="flex items-center gap-2">
                     {FEATURES.map((f, i) => (
                         <button
