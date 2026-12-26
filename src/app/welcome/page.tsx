@@ -87,7 +87,7 @@ function FeatureCarousel() {
         <section
             aria-roledescription="carousel"
             aria-label="What you can do"
-            className="flex min-w-0 flex-col items-center gap-5"
+            className="flex min-w-0 shrink-0 flex-col items-center gap-5"
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
             onFocus={() => setHovered(true)}
@@ -145,16 +145,17 @@ export default function WelcomePage() {
         <main className="min-h-screen text-nyx-text">
             <AppNav />
 
-            <div className="mx-auto flex max-w-5xl flex-col items-center gap-14 px-4 pb-20 pt-6 text-center sm:px-6 lg:pt-10">
-                <section className="flex flex-col items-center gap-6">
-                    <h1 className="text-balance font-display text-[clamp(2.75rem,min(11vw,11vh),7rem)] uppercase leading-[0.95]">
+            {/* Side by side on wide screens, with the pair centred in the space under the header. */}
+            <div className="mx-auto flex min-h-[calc(100svh-7rem)] max-w-6xl flex-col items-center justify-center gap-14 px-4 pb-16 pt-6 text-center sm:px-6 lg:flex-row lg:gap-20 lg:pb-24 lg:text-left">
+                <section className="flex flex-col items-center gap-6 lg:max-w-xl lg:items-start">
+                    <h1 className="text-balance font-display text-[clamp(2.75rem,min(11vw,11vh),7rem)] uppercase leading-[0.95] lg:text-[clamp(3.5rem,min(6.5vw,12vh),6.5rem)]">
                         Plan projects, assign work.
                     </h1>
                     <p className="max-w-xl text-lg leading-relaxed text-nyx-muted">
                         Whatcha due in? keeps your uni group assignment in one place, so everyone knows what to do and who did
                         what.
                     </p>
-                    <div className="flex flex-wrap items-center justify-center gap-3">
+                    <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                         <Link
                             href="/sign-up"
                             className="inline-flex h-12 items-center rounded-full bg-nyx-ink px-7 text-base font-semibold text-white transition-colors hover:bg-nyx-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink focus-visible:ring-offset-2"
