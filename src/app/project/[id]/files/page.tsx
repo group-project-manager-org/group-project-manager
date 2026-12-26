@@ -168,8 +168,9 @@ export default function FilesPage() {
             <Card className="divide-y divide-nyx-border overflow-hidden">
                 {subfolders.map((folder) => {
                     const count = countIn(folder.id)
-                    // Same rule for rename and delete: the folder's creator or the owner.
-                    const canDelete = folder.user_id === actor?.user_id || myRole === 'owner'
+                    // Only its creator renames a folder; the owner and admins can also delete it.
+                    const canRename = folder.user_id === actor?.user_id
+                    const canDelete = canRename || myRole !== 'member'
                     if (renamingId === folder.id) {
                         return (
                             <div key={folder.id} className="px-4 py-3">
@@ -204,7 +205,7 @@ export default function FilesPage() {
                                 </span>
                                 <RiArrowRightSLine size={18} aria-hidden className="shrink-0 text-nyx-muted" />
                             </button>
-                            {canDelete && (
+                            {canRename && (
                                 <button
                                     type="button"
                                     onClick={() => setRenamingId(folder.id)}
@@ -237,7 +238,7 @@ export default function FilesPage() {
                     </div>
                 ))}
                 {here.map((f) => {
-                    const canDelete = f.user_id === actor?.user_id || myRole === 'owner'
+                    const canDelete = f.user_id === actor?.user_id || myRole !== 'member'
                     return (
                         <div key={f.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 sm:flex-nowrap">
                             <FileIcon fileName={f.file_name} mime={f.mime_type} />

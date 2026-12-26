@@ -74,7 +74,7 @@ export default function NotesPage() {
                         key={note.id}
                         note={note}
                         isMine={note.user_id === actor?.user_id}
-                        canDelete={note.user_id === actor?.user_id || myRole === 'owner'}
+                        canDelete={note.user_id === actor?.user_id || myRole !== 'member'}
                         onTogglePin={togglePin}
                         onSave={async (n, content, color) => replace(await api.updateNote(n.id, { content, color }))}
                         onDelete={setDeleting}

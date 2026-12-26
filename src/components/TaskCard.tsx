@@ -69,8 +69,9 @@ export default function TaskCard({
   const [showComments, setShowComments] = useState(false);
 
   const assignee = task.assignee_id ? membersById.get(task.assignee_id) : undefined;
-  const canManage =
-    myRole === 'owner' || (myUserId !== null && (task.created_by === myUserId || task.assignee_id === myUserId));
+  // Only the creator edits what a task says; the owner and admins can also delete it. Anyone can move its status.
+  const canEdit = myUserId !== null && task.created_by === myUserId;
+  const canDelete = canEdit || myRole !== 'member';
   const isDone = task.status === 'done';
   const priority = PRIORITIES.find((p) => p.key === task.priority) ?? PRIORITIES[1];
   const seed = hash(String(task.id));
@@ -103,12 +104,12 @@ export default function TaskCard({
         <h3 className={cx('flex-1 break-words font-hand text-[24px] leading-8', isDone ? 'text-nyx-muted line-through' : 'text-nyx-ink')}>
           {task.title}
         </h3>
-        {canManage && (
+        {canDelete && (
           <div className="-my-0.5">
             <Menu
               label={`Options for task "${task.title}"`}
               items={[
-                { label: 'Edit', icon: <RiPencilLine />, onSelect: () => onEdit(task) },
+                ...(canEdit ? [{ label: 'Edit', icon: <RiPencilLine />, onSelect: () => onEdit(task) }] : []),
                 { label: 'Delete', icon: <RiDeleteBinLine />, danger: true, onSelect: () => onDelete(task) },
               ]}
             />
@@ -152,7 +153,7 @@ export default function TaskCard({
       </div>
 
       <div className="relative">
-        <SubtaskList task={task} canDelete={canManage} onChange={(subtasks) => onTaskChange({ ...task, subtasks })} />
+        <SubtaskList task={task} canDelete={canDelete} onChange={(subtasks) => onTaskChange({ ...task, subtasks })} />
       </div>
 
       <div className="relative mt-8 flex h-8 items-center justify-between gap-2">

@@ -65,7 +65,7 @@ export async function updateTask(
 export async function deleteTask(sb: SupabaseClient, taskId: ID): Promise<void> {
   const { data, error } = await sb.from('tasks').delete().eq('id', taskId).select('id');
   if (error) throw toDbError(error);
-  if (!data || data.length === 0) throw new DbError('Task not found, or only its creator or the owner can delete it', 'NOT_FOUND');
+  if (!data || data.length === 0) throw new DbError('Task not found, or only its creator, the owner or an admin can delete it', 'NOT_FOUND');
 }
 
 /** Appends to the end of the task's checklist. */

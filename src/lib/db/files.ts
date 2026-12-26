@@ -72,7 +72,7 @@ export async function deleteFile(sb: SupabaseClient, file: ProjectFile): Promise
 
   const { data, error } = await sb.from('files').delete().eq('id', file.id).select('id');
   if (error) throw toDbError(error);
-  if (!data || data.length === 0) throw new DbError('File not found, or only its uploader or the owner can delete it', 'NOT_FOUND');
+  if (!data || data.length === 0) throw new DbError('File not found, or only its uploader, the owner or an admin can delete it', 'NOT_FOUND');
 }
 
 /** Any member. `folderId` null = top level. */
@@ -113,7 +113,7 @@ export async function deleteFolder(sb: SupabaseClient, folder: Folder): Promise<
     if (error.code === '23503') throw new DbError('Move or delete everything inside the folder first', 'FOLDER_NOT_EMPTY');
     throw toDbError(error);
   }
-  if (!data || data.length === 0) throw new DbError('Folder not found, or only its creator or the owner can delete it', 'NOT_FOUND');
+  if (!data || data.length === 0) throw new DbError('Folder not found, or only its creator, the owner or an admin can delete it', 'NOT_FOUND');
 }
 
 /** Creator or owner. Throws DbError code 'FOLDER_EXISTS' when the name is taken in that place (any case). */
@@ -125,6 +125,6 @@ export async function renameFolder(sb: SupabaseClient, folder: Folder, name: str
     if (error.code === '23505') throw new DbError(`There's already a folder called "${clean}" here`, 'FOLDER_EXISTS');
     throw toDbError(error);
   }
-  if (!data) throw new DbError('Folder not found, or only its creator or the owner can rename it', 'NOT_FOUND');
+  if (!data) throw new DbError('Folder not found, or only its creator can rename it', 'NOT_FOUND');
   return data as Folder;
 }

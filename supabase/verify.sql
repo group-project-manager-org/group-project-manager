@@ -1,6 +1,6 @@
 -- verify.sql: run in the Supabase SQL editor after each migration. Returns one table; every row should be PASS.
 -- Changes nothing: the behaviour tests run inside a block that rolls itself back.
--- Covers migrations up to 0014 (task due before project). Later migrations add their own checks here.
+-- Covers migrations up to 0015 (admins delete, authors edit). Later migrations add their own checks here.
 
 create temp table if not exists _verify (n serial, check_name text, ok boolean, detail text);
 truncate _verify;
@@ -57,6 +57,8 @@ where schemaname = 'public' and tablename in ('projects', 'polls', 'poll_options
 -- Constraints and data invariants
 insert into _verify (check_name, ok)
 values
+  ('trigger: tasks_check_update (0015)', exists (select 1 from pg_trigger where tgname = 'tasks_check_update' and not tgisinternal)),
+  ('tasks_delete lets admins delete (0015)', coalesce((select qual like '%is_project_admin%' from pg_policies where schemaname = 'public' and tablename = 'tasks' and policyname = 'tasks_delete'), false)),
   ('trigger: tasks_due_before_project (0014)', exists (select 1 from pg_trigger where tgname = 'tasks_due_before_project' and not tgisinternal)),
   ('notifications allow role_changed (0013)', coalesce((select pg_get_constraintdef(oid) like '%role_changed%' from pg_constraint where conname = 'notifications_type_check'), false)),
   ('constraint: polls_project_id_fkey', exists (select 1 from pg_constraint where conname = 'polls_project_id_fkey')),

@@ -85,7 +85,7 @@ export default function PollsPage() {
                         poll={poll}
                         author={membersById.get(poll.user_id)}
                         membersById={membersById}
-                        canDelete={poll.user_id === actor?.user_id || myRole === 'owner'}
+                        canDelete={poll.user_id === actor?.user_id || myRole !== 'member'}
                         canEdit={poll.user_id === actor?.user_id}
                         onEdit={setEditing}
                         voting={votingId === poll.id}

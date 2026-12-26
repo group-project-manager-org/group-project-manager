@@ -214,6 +214,10 @@
   - `set_member_role` now inserts a `role_changed` notification for the member when their role actually changes (made admin, or admin removed). Same permission rules as 0011. `NotificationType` gains `'role_changed'`.
 - [2026-12-26] **Task due date can't be after the project's.** The user must run `supabase/migrations/0014_task_due_before_project.sql`, then `supabase/verify.sql`.
   - The `tasks_due_before_project` trigger rejects (errcode 23514) a task whose `due_date` is later than its project's. It's checked only on insert or when the task's date changes, so moving a project's date earlier doesn't block edits to other fields. The task form applies the same rule.
+- [2026-12-26] **Admins delete, authors edit.** The user must run `supabase/migrations/0015_admin_delete_author_edit.sql`, then `supabase/verify.sql`.
+  - Delete policies on tasks, notes, polls, files (plus their storage objects) and folders now allow the author or `is_project_admin` (owner or admin). Before, it was the author or the owner only.
+  - Folder rename (`folders_update`) is now creator only; the owner can no longer rename other people's folders.
+  - The `tasks_check_update` trigger lets only the task's creator change `title`, `description`, `priority`, `due_date` or `assignee_id`. Any member can still change `status` and `position`. Updates made by other triggers (such as unassigning a removed member) are let through.
 ## Frontend
 - [2026-11-14] **F0 done.**
   - `src/components/ui/`: Button, Card, AddButton, Modal, Menu, Avatar, AvatarStack, Badge, StatusBadge (also a status dropdown when given `onChange`), PriorityTag, DueBadge, Spinner/LoadingBlock, EmptyState, ErrorBanner, ConfirmDialog. Import from `@/components/ui`.
@@ -287,5 +291,6 @@ Both fixed in F0; `npm run build` passes.
 - Run `supabase/migrations/0012_edit_polls.sql`, then `supabase/verify.sql`. Editing polls needs it.
 - Run `supabase/migrations/0013_role_change_notifications.sql`, then `supabase/verify.sql`. Admin notifications need it; until then, changing a role still works but sends nothing.
 - Run `supabase/migrations/0014_task_due_before_project.sql`, then `supabase/verify.sql`. Until then, only the task form stops late due dates.
+- Run `supabase/migrations/0015_admin_delete_author_edit.sql`, then `supabase/verify.sql`. Admins can't delete others' content until then, and other members can still edit a task's text through the API.
 - After 0001: check that Supabase sees your Clerk id (`supabase/README.md` step 4).
 - `npm run lint` does not work: Next 16 removed `next lint`, and ESLint is not installed. Until that is fixed, `npm run build` is the only check. Proposed fix (needs agreement since `package.json` is shared): add `eslint` + `eslint-config-next` dev deps, an `eslint.config.mjs`, and change the script to `"lint": "eslint ."`.
