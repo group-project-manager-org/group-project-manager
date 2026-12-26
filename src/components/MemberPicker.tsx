@@ -73,7 +73,7 @@ export default function MemberPicker({ value, onChange, selfId }: MemberPickerPr
           id="member-search"
           type="email"
           autoComplete="off"
-          placeholder="Search by email, e.g. classmate@uni.edu"
+          placeholder="Search by email, e.g. teammate@example.com"
           value={text}
           onChange={(e) => {
             setText(e.target.value);

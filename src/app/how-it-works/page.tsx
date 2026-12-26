@@ -176,7 +176,7 @@ export default function HowItWorksPage() {
 
                 <h1 className="mt-6 font-display text-5xl uppercase leading-none sm:text-6xl">How it works</h1>
                 <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-nyx-muted">
-                    Whatcha due in? keeps a uni group assignment in one place: who is doing which task, shared notes, quick
+                    Whatcha due in? keeps a group assignment in one place: who is doing which task, shared notes, quick
                     polls and files. Here is everything you can do, step by step.
                 </p>
 

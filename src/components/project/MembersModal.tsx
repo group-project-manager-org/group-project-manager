@@ -224,7 +224,7 @@ function InviteForm({
   async function invite(target: string) {
     const value = target.trim().toLowerCase();
     if (!EMAIL_RE.test(value)) {
-      setError('Enter a full email address, e.g. alex@uni.edu');
+      setError('Enter a full email address, e.g. alex@example.com');
       return;
     }
     setSending(true);
@@ -259,7 +259,7 @@ function InviteForm({
             id="member-email"
             type="email"
             autoComplete="off"
-            placeholder="classmate@uni.edu"
+            placeholder="teammate@example.com"
             value={email}
             onChange={(e) => {
               setEmail(e.target.value);

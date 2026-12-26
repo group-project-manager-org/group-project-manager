@@ -152,7 +152,7 @@ export default function WelcomePage() {
                         Plan projects, assign work.
                     </h1>
                     <p className="max-w-xl text-lg leading-relaxed text-nyx-muted">
-                        Whatcha due in? keeps your uni group assignment in one place, so everyone knows what to do and who did
+                        Whatcha due in? keeps your group assignment in one place, so everyone knows what to do and who did
                         what.
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
