@@ -34,7 +34,7 @@ function FeatureCarousel() {
         <section
             aria-roledescription="carousel"
             aria-label="What you can do"
-            className="flex flex-col gap-4 lg:pt-4"
+            className="flex min-w-0 flex-col gap-4 lg:pt-4"
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
             onFocus={() => setHovered(true)}
@@ -110,9 +110,9 @@ export default function WelcomePage() {
         <main className="min-h-screen text-nyx-text">
             <AppNav />
 
-            <div className="mx-auto grid max-w-7xl gap-12 px-4 pb-20 pt-6 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:pt-10">
+            <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 pb-20 pt-6 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:pt-6">
                 <section className="flex flex-col items-start gap-6">
-                    <h1 className="text-balance font-display text-[clamp(3rem,13vw,6.5rem)] uppercase leading-[0.95] lg:text-[clamp(5rem,8.5vw,8rem)]">
+                    <h1 className="text-balance font-display text-[clamp(2.75rem,min(13vw,11vh),6.5rem)] uppercase leading-[0.95] lg:text-[clamp(3.5rem,min(8.5vw,12.5vh),8rem)]">
                         Plan projects, assign work.
                     </h1>
                     <p className="max-w-xl text-lg leading-relaxed text-nyx-muted">
