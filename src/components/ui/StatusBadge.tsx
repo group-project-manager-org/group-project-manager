@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from 'react';
 import { useDismiss } from '@/hooks/useDismiss';
+import { RiArrowDownSLine } from 'react-icons/ri';
 import { TONES, type BadgeTone } from './Badge';
 import type { TaskStatus } from '@/lib/types';
 import { cx } from './cx';
@@ -63,14 +64,14 @@ export default function StatusBadge({ status, onChange, disabled, plain = false,
         onClick={() => setOpen((v) => !v)}
         className={cx(
           plain
-            ? 'inline-flex items-center gap-1 rounded text-nyx-ink decoration-dotted underline-offset-4 hover:underline'
+            ? 'inline-flex h-7 items-center gap-1 rounded-md border border-nyx-ink/40 bg-white/50 pl-2 pr-1 text-nyx-ink hover:border-nyx-ink hover:bg-white'
             : cx(PILL, TONES[meta.tone], 'hover:brightness-125'),
           'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink disabled:cursor-not-allowed disabled:opacity-50',
         )}
       >
         {!plain && <span aria-hidden>{meta.icon}</span>}
         {meta.label}
-        <span aria-hidden className={plain ? 'text-[12px] opacity-60' : 'text-[9px] opacity-70'}>▾</span>
+        {plain ? <RiArrowDownSLine aria-hidden size={20} /> : <span aria-hidden className="text-[9px] opacity-70">▾</span>}
       </button>
 
       {open && (
