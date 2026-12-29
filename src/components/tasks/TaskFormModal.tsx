@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Button, ErrorBanner, FIELD_CLASS, Modal, PRIORITIES, cx } from '@/components/ui';
 import { useActor } from '@/hooks/useActor';
 import { useTaskApi } from '@/hooks/useTaskApi';
+import MemberToggleList from '@/components/MemberToggleList';
 import type { Member, Task, TaskPriority } from '@/lib/types';
 
 export interface TaskFormModalProps {
@@ -24,7 +25,7 @@ interface Values {
   description: string;
   priority: TaskPriority;
   due_date: string;
-  assignee_id: string;
+  assignee_ids: string[];
 }
 
 function initialValues(task?: Task | null): Values {
@@ -33,7 +34,7 @@ function initialValues(task?: Task | null): Values {
     description: task?.description ?? '',
     priority: task?.priority ?? 'medium',
     due_date: task?.due_date ?? '',
-    assignee_id: task?.assignee_id ?? '',
+    assignee_ids: task?.assignee_ids ?? [],
   };
 }
 
@@ -98,7 +99,7 @@ export default function TaskFormModal({ open, onClose, task, members, projectDue
       description: values.description.trim() || null,
       priority: values.priority,
       due_date: values.due_date || null,
-      assignee_id: values.assignee_id || null,
+      assignee_ids: values.assignee_ids,
     };
 
     setSaving(true);
@@ -166,7 +167,7 @@ export default function TaskFormModal({ open, onClose, task, members, projectDue
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
             <label htmlFor="task-priority" className="text-sm font-medium text-nyx-text">
               Priority
@@ -207,25 +208,19 @@ export default function TaskFormModal({ open, onClose, task, members, projectDue
             {dueError && <p className="text-xs text-nyx-danger">{dueError}</p>}
           </div>
 
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="task-assignee" className="text-sm font-medium text-nyx-text">
-              Assignee
-            </label>
-            <select
-              id="task-assignee"
-              value={values.assignee_id}
-              onChange={(e) => set('assignee_id', e.target.value)}
-              className={FIELD_CLASS}
-            >
-              <option value="">Unassigned</option>
-              {members.map((m) => (
-                <option key={m.user_id} value={m.user_id}>
-                  {m.display_name}
-                  {m.user_id === actor?.user_id ? ' (you)' : ''}
-                </option>
-              ))}
-            </select>
-          </div>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <span className="text-sm font-medium text-nyx-text">
+            Assign to <span className="font-normal text-nyx-muted">(pick as many as you like, or none)</span>
+          </span>
+          <MemberToggleList
+            label="Assign to"
+            members={members}
+            selected={values.assignee_ids}
+            onChange={(ids) => set('assignee_ids', ids)}
+            myUserId={actor?.user_id}
+          />
         </div>
 
         <ErrorBanner error={error} />

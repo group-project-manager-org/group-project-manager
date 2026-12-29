@@ -24,10 +24,10 @@ export type TaskInput = {
   description?: string;
   priority?: TaskPriority;
   due_date?: string | null;
-  assignee_id?: string | null;
+  assignee_ids?: string[];
 };
 export type TaskPatch = Partial<
-  Pick<Task, 'title' | 'description' | 'status' | 'priority' | 'due_date' | 'assignee_id' | 'position'>
+  Pick<Task, 'title' | 'description' | 'status' | 'priority' | 'due_date' | 'assignee_ids' | 'position'>
 >;
 
 /** Task, subtask and comment calls for the current project (mocked when NEXT_PUBLIC_USE_MOCKS=1). */

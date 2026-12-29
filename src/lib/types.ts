@@ -47,7 +47,8 @@ export interface Task {
   status: TaskStatus;
   priority: TaskPriority;
   due_date: string | null;  // 'YYYY-MM-DD'
-  assignee_id: string | null;
+  /** Everyone the task is assigned to, in the order they were picked. Empty = unassigned. */
+  assignee_ids: string[];
   created_by: string;
   created_by_name: string;
   position: number;
@@ -125,7 +126,7 @@ export interface Poll {
   total_votes: number;
 }
 
-export type NotificationType = 'task_due_soon' | 'task_overdue' | 'project_due_soon' | 'task_assigned' | 'comment_added' | 'project_invite' | 'invite_accepted' | 'invite_declined' | 'role_changed';
+export type NotificationType = 'task_due_soon' | 'task_overdue' | 'project_due_soon' | 'task_assigned' | 'comment_added' | 'project_invite' | 'invite_accepted' | 'invite_declined' | 'role_changed' | 'announcement';
 export interface AppNotification {
   id: ID;
   user_id: string;
@@ -134,6 +135,19 @@ export interface AppNotification {
   type: NotificationType;
   message: string;
   read_at: string | null;
+  created_at: string;
+}
+
+/** A project announcement. Everyone in the project can read it; target_ids get notified. */
+export interface Announcement {
+  id: ID;
+  project_id: ID;
+  user_id: string;
+  user_name: string;
+  title: string;
+  body: string;
+  /** Who it is for. Empty = everyone in the project. */
+  target_ids: string[];
   created_at: string;
 }
 

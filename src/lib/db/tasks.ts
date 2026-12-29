@@ -37,7 +37,7 @@ export async function createTask(
     description?: string;
     priority?: TaskPriority;
     due_date?: string | null;
-    assignee_id?: string | null;
+    assignee_ids?: string[];
   },
   actor: Actor,
 ): Promise<Task> {
@@ -53,7 +53,7 @@ export async function createTask(
 export async function updateTask(
   sb: SupabaseClient,
   taskId: ID,
-  patch: Partial<Pick<Task, 'title' | 'description' | 'status' | 'priority' | 'due_date' | 'assignee_id' | 'position'>>,
+  patch: Partial<Pick<Task, 'title' | 'description' | 'status' | 'priority' | 'due_date' | 'assignee_ids' | 'position'>>,
 ): Promise<Task> {
   const { data, error } = await sb.from('tasks').update(patch).eq('id', taskId).select(TASK_SELECT).maybeSingle();
   if (error) throw toDbError(error);

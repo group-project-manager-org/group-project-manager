@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ID } from '../types';
 
-export type RealtimeTable = 'tasks' | 'comments' | 'notes' | 'votes' | 'files';
+export type RealtimeTable = 'tasks' | 'comments' | 'notes' | 'votes' | 'files' | 'announcements';
 
 /**
  * One channel per project; calls onChange with the tab-level table to reload. Returns an unsubscribe function.
@@ -17,7 +17,7 @@ export function subscribeToProject(
   const byProject = `project_id=eq.${projectId}`;
 
   // Tables with project_id: filter inserts/updates to this project; deletes can't be filtered.
-  const scoped: [string, RealtimeTable][] = [['tasks', 'tasks'], ['notes', 'notes'], ['files', 'files'], ['folders', 'files'], ['polls', 'votes']];
+  const scoped: [string, RealtimeTable][] = [['tasks', 'tasks'], ['notes', 'notes'], ['files', 'files'], ['folders', 'files'], ['polls', 'votes'], ['announcements', 'announcements']];
   for (const [table, tab] of scoped) {
     channel
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table, filter: byProject }, () => onChange(tab))

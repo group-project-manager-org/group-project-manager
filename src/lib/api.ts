@@ -55,3 +55,11 @@ export function searchUsers(q: string): Promise<UserSearchResult[]> {
 export function getMemberSummaries(projectId: ID): Promise<MemberSummariesResponse> {
   return request<MemberSummariesResponse>(`/api/projects/${projectId}/summary`, { method: 'POST' });
 }
+
+/**
+ * Sends device notifications for an announcement you just posted. Only the author, once, within 10 minutes.
+ * `sent` = devices notified; 0 when nobody targeted has turned device notifications on.
+ */
+export function sendAnnouncementPush(announcementId: ID): Promise<{ sent: number }> {
+  return request<{ sent: number }>(`/api/announcements/${announcementId}/push`, { method: 'POST' });
+}

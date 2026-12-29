@@ -98,7 +98,7 @@ export default function TasksPage() {
 
     const visible = useMemo(() => {
         let list = tasks ?? []
-        if (filter === 'mine') list = list.filter((t) => t.assignee_id === actor?.user_id)
+        if (filter === 'mine') list = list.filter((t) => !!actor && t.assignee_ids.includes(actor.user_id))
         else if (filter !== 'all') list = list.filter((t) => t.status === filter)
         return [...list].sort(SORTERS[sort])
     }, [tasks, filter, sort, actor?.user_id])

@@ -68,7 +68,7 @@ export default function TaskCard({
 }: TaskCardProps) {
   const [showComments, setShowComments] = useState(false);
 
-  const assignee = task.assignee_id ? membersById.get(task.assignee_id) : undefined;
+  const assignees = task.assignee_ids.map((id) => (membersById.get(id)?.display_name ?? 'Former member') + (id === myUserId ? ' (you)' : '')).join(', ');
   // Only the creator edits what a task says; the owner and admins can also delete it. Anyone can move its status.
   const canEdit = myUserId !== null && task.created_by === myUserId;
   const canDelete = canEdit || myRole !== 'member';
@@ -142,10 +142,9 @@ export default function TaskCard({
 
       <div className="relative flex h-8 items-center gap-2 font-hand text-[20px] text-nyx-ink">
         <span className="text-nyx-text/70">Assigned to</span>
-        {task.assignee_id ? (
-          <span className="truncate">
-            {assignee?.display_name ?? 'Former member'}
-            {task.assignee_id === myUserId && <span className="text-nyx-text/70"> (you)</span>}
+        {assignees ? (
+          <span className="truncate" title={assignees}>
+            {assignees}
           </span>
         ) : (
           <span>Unassigned</span>

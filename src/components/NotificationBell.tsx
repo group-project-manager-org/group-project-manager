@@ -9,6 +9,7 @@ import {
   RiChat3Line,
   RiErrorWarningLine,
   RiMailLine,
+  RiMegaphoneLine,
   RiNotification3Line,
   RiShieldUserLine,
   RiUserAddLine,
@@ -31,6 +32,7 @@ const TYPE_META: Record<NotificationType, { icon: IconType; color: string }> = {
   invite_accepted: { icon: RiUserFollowLine, color: 'text-nyx-ink' },
   invite_declined: { icon: RiUserUnfollowLine, color: 'text-nyx-danger' },
   role_changed: { icon: RiShieldUserLine, color: 'text-nyx-ink' },
+  announcement: { icon: RiMegaphoneLine, color: 'text-nyx-ink' },
 };
 
 const SHOW_MAX = 20;
@@ -52,6 +54,8 @@ export default function NotificationBell() {
     if (n.type === 'project_invite') {
       window.dispatchEvent(new Event(INVITATIONS_CHANGED)); // refresh the list if home is already open
       router.push('/#invitations-heading');
+    } else if (n.type === 'announcement' && n.project_id !== null) {
+      router.push(`/project/${n.project_id}/announcements`);
     } else if (n.project_id !== null) {
       router.push(`/project/${n.project_id}${n.task_id !== null ? `?task=${n.task_id}` : ''}`);
     }

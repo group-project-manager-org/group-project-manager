@@ -18,6 +18,7 @@ interface Seed {
   priority: TaskPriority;
   due?: number;
   assignee?: number; // index into members
+  alsoAssigned?: number[];
   creator: number; // index into members
   subtasks?: [string, boolean][];
   comments?: [number, string, number][]; // [member index, text, hours ago]
@@ -31,6 +32,7 @@ const SEEDS: Seed[] = [
     priority: 'high',
     due: 1,
     assignee: 1,
+    alsoAssigned: [2],
     creator: 0,
     subtasks: [['Collect pricing pages', true], ['Build comparison table', true], ['Write summary slide', false]],
     comments: [
@@ -65,7 +67,7 @@ function seed(projectId: ID, members: Member[], actor: Actor | null): Task[] {
       status: s.status,
       priority: s.priority,
       due_date: s.due === undefined ? null : ymdFromToday(s.due),
-      assignee_id: pick(s.assignee)?.user_id ?? null,
+      assignee_ids: [s.assignee, ...(s.alsoAssigned ?? [])].map((i) => pick(i)?.user_id).filter((x): x is string => !!x),
       created_by: creator.user_id,
       created_by_name: creator.display_name,
       position: n,
@@ -103,12 +105,12 @@ export async function mockListTasks(projectId: ID, members: Member[], actor: Act
 
 export async function mockCreateTask(
   projectId: ID,
-  input: { title: string; description?: string; priority?: TaskPriority; due_date?: string | null; assignee_id?: string | null },
+  input: { title: string; description?: string; priority?: TaskPriority; due_date?: string | null; assignee_ids?: string[] },
   actor: Actor,
   members: Member[],
 ): Promise<Task> {
   await delay();
-  if (input.assignee_id && !members.some((m) => m.user_id === input.assignee_id)) {
+  if ((input.assignee_ids ?? []).some((a) => !members.some((m) => m.user_id === a))) {
     throw new Error('assignee must be a project member');
   }
   const list = tasks(projectId, members, actor);
@@ -121,7 +123,7 @@ export async function mockCreateTask(
     status: 'not_started',
     priority: input.priority ?? 'medium',
     due_date: input.due_date ?? null,
-    assignee_id: input.assignee_id ?? null,
+    assignee_ids: input.assignee_ids ?? [],
     created_by: actor.user_id,
     created_by_name: actor.display_name,
     position: list.length,
@@ -137,7 +139,7 @@ export async function mockCreateTask(
 
 export async function mockUpdateTask(
   taskId: ID,
-  patch: Partial<Pick<Task, 'title' | 'description' | 'status' | 'priority' | 'due_date' | 'assignee_id' | 'position'>>,
+  patch: Partial<Pick<Task, 'title' | 'description' | 'status' | 'priority' | 'due_date' | 'assignee_ids' | 'position'>>,
 ): Promise<Task> {
   await delay(250);
   const t = findTask(taskId);

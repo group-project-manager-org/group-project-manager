@@ -14,6 +14,7 @@ export default function ProjectTabs({ projectId }: { projectId: ID }) {
 
   const tabs = [
     { href: base, label: 'Tasks', exact: true },
+    { href: `${base}/announcements`, label: 'Announcements' },
     { href: `${base}/notes`, label: 'Notes' },
     { href: `${base}/polls`, label: 'Polls' },
     { href: `${base}/files`, label: 'Files' },

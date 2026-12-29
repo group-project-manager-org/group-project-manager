@@ -9,7 +9,7 @@ const MAX_CHARS = 200;
 
 export interface Activity {
   members: Member[];
-  tasks: { title: string; status: TaskStatus; created_by: string; assignee_id: string | null }[];
+  tasks: { title: string; status: TaskStatus; created_by: string; assignee_ids: string[] }[];
   comments: { user_id: string; content: string }[];
   notes: { user_id: string; content: string }[];
   votes: { user_id: string }[];
@@ -20,7 +20,7 @@ export async function gatherActivity(sb: SupabaseClient, projectId: ID, now = ne
   const since = new Date(now.getTime() - WINDOW_DAYS * 86_400_000).toISOString();
   const [members, tasks, comments, notes, votes] = await Promise.all([
     listMembers(sb, projectId),
-    sb.from('tasks').select('title, status, created_by, assignee_id').eq('project_id', projectId),
+    sb.from('tasks').select('title, status, created_by, assignee_ids').eq('project_id', projectId),
     sb.from('comments').select('user_id, content, tasks!inner(project_id)').eq('tasks.project_id', projectId).gte('created_at', since),
     sb.from('notes').select('user_id, content').eq('project_id', projectId).gte('created_at', since),
     sb.from('votes').select('user_id, polls!inner(project_id)').eq('polls.project_id', projectId).gte('created_at', since),
@@ -43,7 +43,7 @@ const clip = (s: string) => (s.length > MAX_CHARS ? `${s.slice(0, MAX_CHARS)}…
  */
 export function buildSummaryInput(a: Activity) {
   const people = a.members.map((m, i) => {
-    const assigned = a.tasks.filter((t) => t.assignee_id === m.user_id);
+    const assigned = a.tasks.filter((t) => t.assignee_ids.includes(m.user_id));
     const mine = <T extends { user_id: string }>(rows: T[]) => rows.filter((r) => r.user_id === m.user_id);
     return {
       key: `m${i + 1}`,
