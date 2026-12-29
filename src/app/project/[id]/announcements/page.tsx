@@ -1,7 +1,8 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
-import { RiDeleteBinLine, RiMegaphoneLine, RiNotification3Line } from 'react-icons/ri'
+import { RiChat3Line, RiDeleteBinLine, RiMegaphoneLine, RiNotification3Line } from 'react-icons/ri'
+import CommentsSection from '@/components/tasks/CommentsSection'
 import MemberToggleList from '@/components/MemberToggleList'
 import { useProjectContext, useTabStat } from '@/components/project/ProjectContext'
 import { AddButton, Button, Card, ConfirmDialog, EmptyState, ErrorBanner, FIELD_CLASS, LoadingBlock, cx, timeAgo } from '@/components/ui'
@@ -80,6 +81,13 @@ export default function AnnouncementsPage() {
                                     )}
                                 </div>
                                 <p className="mt-3 whitespace-pre-wrap text-[15px] leading-relaxed text-nyx-text [overflow-wrap:anywhere]">{a.body}</p>
+                                <Replies
+                                    announcement={a}
+                                    canDeleteAny={myRole !== 'member'}
+                                    onCountChange={(reply_count) =>
+                                        setData((prev) => prev?.map((x) => (x.id === a.id ? { ...x, reply_count } : x)) ?? prev)
+                                    }
+                                />
                             </Card>
                         </li>
                     )
@@ -248,5 +256,51 @@ function PushCard() {
             {state === 'on' && <Button size="md" variant="ghost" loading={busy} onClick={() => void disable()}>Turn off</Button>}
             {!!error && <ErrorBanner error={error} />}
         </Card>
+    )
+}
+
+/** Reply count toggle; the thread loads when opened. */
+function Replies({
+    announcement: a,
+    canDeleteAny,
+    onCountChange,
+}: {
+    announcement: Announcement
+    canDeleteAny: boolean
+    onCountChange: (count: number) => void
+}) {
+    const api = useAnnouncementApi()
+    const { members } = useProjectContext()
+    const [open, setOpen] = useState(false)
+    const membersById = new Map(members.map((m) => [m.user_id, m]))
+
+    return (
+        <div className="mt-4 border-t border-nyx-border pt-3">
+            <button
+                type="button"
+                onClick={() => setOpen((v) => !v)}
+                aria-expanded={open}
+                aria-controls={`announcement-${a.id}-replies`}
+                className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium text-nyx-muted transition-colors hover:bg-nyx-card-alt hover:text-nyx-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nyx-ink"
+            >
+                <RiChat3Line aria-hidden size={16} />
+                {a.reply_count === 0 ? 'Reply' : `${a.reply_count} ${a.reply_count === 1 ? 'reply' : 'replies'}`}
+            </button>
+            {open && (
+                <div id={`announcement-${a.id}-replies`} className="mt-3">
+                    <CommentsSection
+                        threadId={a.id}
+                        load={() => api.listReplies(a.id)}
+                        add={(content, actor) => api.addReply(a.id, content, actor)}
+                        remove={api.deleteReply}
+                        realtimeTable="announcements"
+                        noun="reply"
+                        membersById={membersById}
+                        canDeleteAny={canDeleteAny}
+                        onCountChange={onCountChange}
+                    />
+                </div>
+            )}
+        </div>
     )
 }

@@ -1,6 +1,6 @@
 -- verify.sql: run in the Supabase SQL editor after each migration. Returns one table; every row should be PASS.
 -- Changes nothing: the behaviour tests run inside a block that rolls itself back.
--- Covers migrations up to 0019 (announcements). Later migrations add their own checks here.
+-- Covers migrations up to 0020 (announcement replies). Later migrations add their own checks here.
 
 create temp table if not exists _verify (n serial, check_name text, ok boolean, detail text);
 truncate _verify;
@@ -8,7 +8,7 @@ truncate _verify;
 -- Tables exist and have RLS on
 insert into _verify (check_name, ok)
 select 'rls on: ' || t, coalesce((select c.relrowsecurity from pg_class c where c.oid = to_regclass('public.' || t)), false)
-from unnest(array['projects', 'project_members', 'polls', 'poll_options', 'votes', 'comments', 'tasks', 'subtasks', 'notes', 'files', 'notifications', 'member_summaries', 'project_invitations', 'folders', 'announcements', 'push_subscriptions']) t;
+from unnest(array['projects', 'project_members', 'polls', 'poll_options', 'votes', 'comments', 'tasks', 'subtasks', 'notes', 'files', 'notifications', 'member_summaries', 'project_invitations', 'folders', 'announcements', 'push_subscriptions', 'announcement_replies']) t;
 
 -- Functions exist
 insert into _verify (check_name, ok)
@@ -47,6 +47,7 @@ from (values
   ('project_invitations', 'project_invitations_select'), ('project_invitations', 'project_invitations_insert'),
   ('project_invitations', 'project_invitations_delete'),
   ('announcements', 'announcements_select'), ('announcements', 'announcements_insert'), ('announcements', 'announcements_delete'),
+  ('announcement_replies', 'announcement_replies_select'), ('announcement_replies', 'announcement_replies_insert'), ('announcement_replies', 'announcement_replies_delete'),
   ('push_subscriptions', 'push_subscriptions_select'), ('push_subscriptions', 'push_subscriptions_delete')
 ) as e (tbl, pol);
 
@@ -63,6 +64,8 @@ values
   ('trigger: announcements_notify (0019)', exists (select 1 from pg_trigger where tgname = 'announcements_notify' and not tgisinternal)),
   ('trigger: announcements_check_targets (0019)', exists (select 1 from pg_trigger where tgname = 'announcements_check_targets' and not tgisinternal)),
   ('announcements in realtime (0019)', exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'announcements')),
+  ('trigger: announcement_replies_notify (0020)', exists (select 1 from pg_trigger where tgname = 'announcement_replies_notify' and not tgisinternal)),
+  ('announcement_replies in realtime (0020)', exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'announcement_replies')),
   ('notification type announcement allowed (0019)', coalesce((select pg_get_constraintdef(oid) like '%announcement%' from pg_constraint where conname = 'notifications_type_check'), false)),
   ('column: tasks.assignee_ids (0018)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'tasks' and column_name = 'assignee_ids')),
   ('trigger: tasks_check_assignees (0018)', exists (select 1 from pg_trigger where tgname = 'tasks_check_assignees' and not tgisinternal)),

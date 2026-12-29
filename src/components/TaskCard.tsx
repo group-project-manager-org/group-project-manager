@@ -6,6 +6,7 @@ import { Menu, PRIORITIES, StatusBadge, cx } from '@/components/ui';
 import { formatDue, isUrgent } from '@/lib/utils/dates';
 import CommentsSection from '@/components/tasks/CommentsSection';
 import SubtaskList from '@/components/tasks/SubtaskList';
+import { useTaskApi } from '@/hooks/useTaskApi';
 import type { Member, MemberRole, Task, TaskStatus } from '@/lib/types';
 
 export interface TaskCardProps {
@@ -67,6 +68,7 @@ export default function TaskCard({
   onTaskChange,
 }: TaskCardProps) {
   const [showComments, setShowComments] = useState(false);
+  const api = useTaskApi();
 
   const assignees = task.assignee_ids.map((id) => (membersById.get(id)?.display_name ?? 'Former member') + (id === myUserId ? ' (you)' : '')).join(', ');
   // Only the creator edits what a task says; the owner and admins can also delete it. Anyone can move its status.
@@ -175,7 +177,10 @@ export default function TaskCard({
       {showComments && (
         <div id={`task-${task.id}-comments`} className="relative mt-3">
           <CommentsSection
-            task={task}
+            threadId={task.id}
+            load={() => api.listComments(task.id)}
+            add={(content, a) => api.addComment(task.id, content, a)}
+            remove={api.deleteComment}
             membersById={membersById}
             canDeleteAny={myRole !== 'member'}
             onCountChange={(comment_count) => onTaskChange({ ...task, comment_count })}

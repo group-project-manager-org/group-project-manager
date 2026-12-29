@@ -43,11 +43,6 @@ export default function TasksPage() {
     const actor = useActor()
     const api = useTaskApi()
 
-    // Off-white page behind the notebook-paper cards; on <html> so it fills the window.
-    useEffect(() => {
-        document.documentElement.classList.add('offwhite')
-        return () => document.documentElement.classList.remove('offwhite')
-    }, [])
     const searchParams = useSearchParams()
 
     const { data: tasks, loading, error, reload, setData } = useAsync(() => api.listTasks(), [project.id], true)

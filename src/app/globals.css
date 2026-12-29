@@ -27,12 +27,6 @@ body {
 html.paper body {
   background-color: transparent;
 }
-/* Tasks tab: off-white (nyx-card-alt) so the notebook paper stands out. */
-html.offwhite,
-html.offwhite body {
-  background-color: #f0eeeb;
-}
-
 /* Square scrollbar over a clear track, so the page background shows behind it (Chromium, Safari). */
 ::-webkit-scrollbar {
   width: 12px;

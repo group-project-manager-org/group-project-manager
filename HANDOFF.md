@@ -262,6 +262,8 @@
   - **Announcements** (`/project/[id]/announcements`, second tab): any member posts a title and message, to everyone or to chosen members. Everyone in the project can read every announcement; ones aimed at you show "For you". Author, owner and admins can delete; nobody can edit. Migration 0019 adds `announcements` (RLS, target check, realtime), an `announcement` notification for each target except the author (the bell opens the tab), `push_subscriptions` and `save_push_subscription`. Data access: `src/lib/db/announcements.ts`, hook `useAnnouncementApi`, mocks in `mockAnnouncements.ts`.
   - **Device notifications:** Web Push. `public/sw.js` shows them; `usePushNotifications` turns them on or off per browser (card at the top of the Announcements tab, hidden when no VAPID key is set). After posting, the page calls `POST /api/announcements/[id]/push`. That route sends only for the author, once (`pushed_at`), within 10 minutes of posting. It reads the targets' devices with `SUPABASE_SECRET_KEY` and removes devices that have unsubscribed. `src/app/manifest.ts` lets phones add the site to the Home Screen; iPhones only allow web push from there (iOS 16.4+).
   - New dependency: `web-push` (plus `@types/web-push`).
+  - **Announcement replies:** a reply thread under each announcement, like task comments (`CommentsSection` now takes `load`/`add`/`remove`, so tasks and announcements share it). Any member replies; author, owner and admins delete; no editing. Migration 0020 adds `announcement_replies` (RLS, realtime) and notifies the announcement's author and earlier repliers (type `announcement`). `Announcement.reply_count` added to the contract.
+  - Tasks tab now uses the same white background as the other pages (the `offwhite` class is gone).
 
 ## Contract change requests
 
@@ -302,7 +304,7 @@ Both fixed in F0; `npm run build` passes.
 - Run `supabase/migrations/0016_admin_delete_comments.sql`, then `supabase/verify.sql`. Admins can't delete other people's comments until then.
 - Run `supabase/migrations/0017_subtask_rename.sql`, then `supabase/verify.sql`. Until then, renaming works but any member could rename subtasks through the API.
 - Run `supabase/migrations/0018_multi_assignees.sql`, then `supabase/verify.sql`. The new task form saves `assignee_ids`, so creating or editing tasks fails until this runs.
-- Run `supabase/migrations/0019_announcements.sql`, then `supabase/verify.sql`. The Announcements tab shows an error until then.
+- Run `supabase/migrations/0019_announcements.sql`, then `0020_announcement_replies.sql`, then `supabase/verify.sql`. The Announcements tab shows an error until both are run.
 - For device notifications: run `npx web-push generate-vapid-keys`. Put `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `VAPID_SUBJECT` (a `mailto:` address) in `.env.local` and in the Vercel env, then redeploy. `SUPABASE_SECRET_KEY` must be set too. Keep the private key out of the browser and out of git.
 - After 0001: check that Supabase sees your Clerk id (`supabase/README.md` step 4).
 - `npm run lint` does not work: Next 16 removed `next lint`, and ESLint is not installed. Until that is fixed, `npm run build` is the only check. Proposed fix (needs agreement since `package.json` is shared): add `eslint` + `eslint-config-next` dev deps, an `eslint.config.mjs`, and change the script to `"lint": "eslint ."`.

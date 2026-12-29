@@ -25,7 +25,7 @@ export function subscribeToProject(
       .on('postgres_changes', { event: 'DELETE', schema: 'public', table }, () => onChange(tab));
   }
   // Child tables: no project_id to filter on.
-  const children: [string, RealtimeTable][] = [['subtasks', 'tasks'], ['comments', 'comments'], ['votes', 'votes']];
+  const children: [string, RealtimeTable][] = [['subtasks', 'tasks'], ['comments', 'comments'], ['votes', 'votes'], ['announcement_replies', 'announcements']];
   for (const [table, tab] of children) {
     channel.on('postgres_changes', { event: '*', schema: 'public', table }, () => onChange(tab));
   }

@@ -100,6 +100,7 @@ const SECTIONS: Section[] = [
             'Click New announcement. Write a title and a message.',
             'Under Send to, keep Everyone or pick specific people. Only they are notified, but everyone in the group can still read it.',
             'Announcements meant for you are marked "For you".',
+            'Click Reply under an announcement to answer it. The author and everyone who already replied get a notification.',
             'Turn on device notifications at the top of the tab to get a phone or desktop notification when an announcement is for you. On iPhone, add the site to your Home Screen first (Share, then Add to Home Screen) and open it from there.',
             "Announcements can't be edited once posted. The author, the owner and admins can delete one.",
         ],
@@ -153,7 +154,7 @@ const SECTIONS: Section[] = [
         title: 'Notifications',
         intro: 'The bell in the top right shows how many notifications you have not read.',
         steps: [
-            'You are notified when you are invited, when someone answers your invitation, when a task is assigned to you, when someone comments on your task, when an announcement is for you, and when you are made an admin or stop being one.',
+            'You are notified when you are invited, when someone answers your invitation, when a task is assigned to you, when someone comments on your task, when an announcement is for you, when someone replies to an announcement you posted or replied to, and when you are made an admin or stop being one.',
             'Every day you also get reminders for open tasks that are due today, due tomorrow or overdue, and for assignments due within 2 days.',
             'Click a notification to go straight to the assignment or task. Invitations take you to your home page.',
             'Click Mark all read to clear the count.',

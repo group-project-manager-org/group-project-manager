@@ -149,6 +149,16 @@ export interface Announcement {
   /** Who it is for. Empty = everyone in the project. */
   target_ids: string[];
   created_at: string;
+  reply_count: number;
+}
+
+export interface AnnouncementReply {
+  id: ID;
+  announcement_id: ID;
+  user_id: string;
+  user_name: string;
+  content: string;
+  created_at: string;
 }
 
 /** A pending invitation; it disappears once accepted, declined or cancelled. */
